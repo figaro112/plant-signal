@@ -148,7 +148,7 @@ The course guide describes a fresh, independent copy of a template. For an alrea
 
 ## Application
 
-The source is `06-STH-Projects/2026_sthdf_class_template`, snapshot `d30dd1dfe166e97d95ad7ffca26d84ca73fa2b64`. Its STHDF generator created the standard hierarchy under `content/docs/en/sthdf/PRJ-TBD-PlantSignal/`.
+The source is `06-STH-Projects/2026_sthdf_class_template`, snapshot `d30dd1dfe166e97d95ad7ffca26d84ca73fa2b64`. Its STHDF generator created the standard hierarchy under `content/docs/en/sthdf/PRJ-TBD-PlantSignal/`, renamed to `content/docs/en/sthdf/PRJ_999_ST010_ST012_ST024/` when the official ID was assigned.
 
 ## Quick guide
 
@@ -164,7 +164,7 @@ Do not rerun the generator in replace mode over filled content. The full one-tim
 
 The seven sections are About Me, Knowledge Contribution, Project Summary, Project Outcomes, Pitch Presentation, Final Presentation and Reflexia. Project work is organized separately into 7Ds, SDLC and Q12. The initial CAD remains in `models/` and its illustrations remain in `assets/`.
 
-`PRJ-TBD-PlantSignal` is explicitly temporary because the team has no official project number. Individual ST roster IDs and personal profiles remain unfilled. The teacher handles import into the class dashboard after receiving the required identifiers and repository link.
+The project first used the temporary name `PRJ-TBD-PlantSignal` because no official project number existed yet. When the official ID `PRJ_999_ST010_ST012_ST024` was assigned, the folder, metadata and links were renamed in one change. Personal profiles remain to be completed by each member. The teacher handles import into the class dashboard after receiving the required identifiers and repository link.
 
 ## Tips and notes
 

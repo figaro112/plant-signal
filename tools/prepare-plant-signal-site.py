@@ -11,8 +11,7 @@ mapping.update({p:DOCS/'knifes'/p.parent.name/'index.md' for p in ROOT.glob('con
 for source,name in [('docs/CONCEPT.en.md','concept.md'),('docs/PROJECT_BRIEF.sk.md','brief.sk.md'),('docs/TEMPLATE_MIGRATION.md','template-migration.md'),('models/README.md','models.md'),('LICENSE','license-code.md'),('LICENSE-DOCS','license-docs.md')]:mapping[ROOT/source]=DOCS/'reference'/name
 for source,name in [('ARCHITECTURE.en.md','architecture.md'),('APP_FEATURES.en.md','mobile-app.md'),('WATERING_CONTROL.en.md','watering.md'),('SCOPE_CHANGELOG.en.md','scope-change-log.md')]:mapping[ROOT/'docs'/source]=DOCS/'reference'/name
 mapping[ROOT/'docs/DESIGN_PREVIEW.en.md']=DOCS/'reference/design-preview.md'
-mapping[ROOT/'models/v3/README.md']=DOCS/'reference/current-cad.md'
-mapping[ROOT/'assets/product/generation-notes.md']=DOCS/'reference/visualization-provenance.md'
+mapping[ROOT/'docs/ELECTRONICS.en.md']=DOCS/'reference/electronics.md'
 def rewrite(source,dest,target):
     if target.startswith(('https://','http://','mailto:','#')):return target
     filepart,sep,anchor=target.partition('#');path=(source.parent/filepart).resolve()
@@ -31,6 +30,6 @@ for source,dest in mapping.items():
     if source==ROOT/'README.md':text='---\nid: home\ntitle: PlantSignal\nslug: /\nsidebar_position: 0\n---\n\n'+text
     if source.name in {'LICENSE','LICENSE-DOCS'}:text='# '+('Code license' if source.name=='LICENSE' else 'Documentation license')+'\n\n'+text
     dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(text,encoding='utf-8')
-for folder in ['prototypes','models/v3','assets/app','assets/product']:
+for folder in ['prototypes','models','assets/app','assets/product']:
     shutil.copytree(ROOT/folder,SITE/'static-plant-signal/project-files'/folder,dirs_exist_ok=True,ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
 print(f'Staged {len(mapping)} project documents and local design previews; no deployment performed.')

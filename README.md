@@ -2,11 +2,11 @@
 
 **Mobile-connected plant care with sensor readings, photo-based guidance and automatic watering.**
 
-**Design 03 — integrated planter and first app screens · 26 October 2026.**
+**Design 04 — base unit beside the pot, parts chosen · 26 November 2026.**
 
-![PlantSignal industrial-design visualization](assets/hero.png)
+![PlantSignal design 04 base unit](assets/product/base-unit.png)
 
-*Studio visualization. [Actual editable CAD and 3D downloads](models/v3/README.md) · [Image provenance](assets/product/generation-notes.md).*
+*Render of the actual CAD. [CAD, STL and GLB downloads](models/README.md) · [Electronics, wiring and shopping list](docs/ELECTRONICS.en.md).*
 
 ## First app screens
 
@@ -15,40 +15,41 @@
 Five initial designs: **My plants, Plant detail, Care assistant, Watering and Plant profile**. The [clickable HTML prototype](prototypes/app/index.html) supports navigation, local profile edits and simulated feedback. [Screens, instructions and verification](docs/DESIGN_PREVIEW.en.md). All data and advice are illustrative; the prototype is not connected to hardware or a provider API.
 
 **Team:** Marek Hužvar · Matuš Plško · Richard Sič  
-**Working project ID:** `PRJ-TBD-PlantSignal` — no official project number assigned yet.  
-**Status:** industrial design, editable CAD and a clickable UI design prototype. Real mobile/backend integration, firmware, irrigation and physical tests are not implemented.
+**Project ID:** `PRJ_999_ST010_ST012_ST024`  
+**Status:** parametric CAD for four printed parts, a chosen parts list and wiring plan, and a clickable UI design prototype. Parts are not yet ordered or printed; firmware, mobile/backend integration, irrigation and physical tests are not implemented.
 
 **Repository:** [figaro112/plant-signal](https://github.com/figaro112/plant-signal), public at the last GitHub verification.
 
-This repository follows the [official STHDF class template](https://github.com/06-STH-Projects/2026_sthdf_class_template) referenced by [K000119 — class repository setup](https://knifes.systemthinking.sk/sk/knifes/K000119-klon-triedneho-repozitara/). PlantSignal's own history is retained; CAD has evolved into integrated design 03. Upstream Git history is not imported.
+This repository follows the [official STHDF class template](https://github.com/06-STH-Projects/2026_sthdf_class_template) referenced by [K000119 — class repository setup](https://knifes.systemthinking.sk/sk/knifes/K000119-klon-triedneho-repozitara/). PlantSignal's own history is retained; CAD has evolved into design 04, and earlier designs are kept in Git history. Upstream Git history is not imported.
 
-**[English project dashboard →](content/docs/en/sthdf/PRJ-TBD-PlantSignal/index.md)** · **[Slovenský rozcestník →](content/docs/sk/sthdf/PRJ-TBD-PlantSignal/index.md)** · **[Slovenské zhrnutie →](docs/PROJECT_BRIEF.sk.md)**
+**[English project dashboard →](content/docs/en/sthdf/PRJ_999_ST010_ST012_ST024/index.md)** · **[Slovenský rozcestník →](content/docs/sk/sthdf/PRJ_999_ST010_ST012_ST024/index.md)** · **[Slovenské zhrnutie →](docs/PROJECT_BRIEF.sk.md)**
 
 ## Seven required sections
 
 | # | Deliverable | Current state |
 |---|---|---|
-| 01 | [About Me](content/docs/en/sthdf/PRJ-TBD-PlantSignal/students/about-me/index.md) | Three member profiles; personal details and ST IDs pending |
-| 02 | [Knowledge Contribution](content/docs/en/sthdf/PRJ-TBD-PlantSignal/students/knowledge-contribution/index.md) | Two local KNIFE drafts |
-| 03 | [Project Summary](content/docs/en/sthdf/PRJ-TBD-PlantSignal/students/project-summary/index.md) | Scope, team, proposed milestones and risks |
-| 04 | [Project Outcomes](content/docs/en/sthdf/PRJ-TBD-PlantSignal/students/project-outcomes/index.md) | Digital outputs; physical results pending |
-| 05 | [Pitch Presentation](content/docs/en/sthdf/PRJ-TBD-PlantSignal/students/pitch-presentation/index.md) | Draft outline; no completed slide deck |
-| 06 | [Final Presentation](content/docs/en/sthdf/PRJ-TBD-PlantSignal/students/final-presentation/index.md) | Not started |
-| 07 | [Reflexia / Reflection](content/docs/en/sthdf/PRJ-TBD-PlantSignal/students/reflexia/index.md) | Prompts for each member; not started |
+| 01 | [About Me](content/docs/en/sthdf/PRJ_999_ST010_ST012_ST024/students/about-me/index.md) | Three member profiles with ST IDs; personal details pending |
+| 02 | [Knowledge Contribution](content/docs/en/sthdf/PRJ_999_ST010_ST012_ST024/students/knowledge-contribution/index.md) | Two local KNIFE drafts |
+| 03 | [Project Summary](content/docs/en/sthdf/PRJ_999_ST010_ST012_ST024/students/project-summary/index.md) | Scope, team, proposed milestones and risks |
+| 04 | [Project Outcomes](content/docs/en/sthdf/PRJ_999_ST010_ST012_ST024/students/project-outcomes/index.md) | Digital outputs; physical results pending |
+| 05 | [Pitch Presentation](content/docs/en/sthdf/PRJ_999_ST010_ST012_ST024/students/pitch-presentation/index.md) | Draft outline; no completed slide deck |
+| 06 | [Final Presentation](content/docs/en/sthdf/PRJ_999_ST010_ST012_ST024/students/final-presentation/index.md) | Not started |
+| 07 | [Reflexia / Reflection](content/docs/en/sthdf/PRJ_999_ST010_ST012_ST024/students/reflexia/index.md) | Prompts for each member; not started |
 
 ## Project work and physical concept
 
-- [7Ds — management and learning](content/docs/en/sthdf/PRJ-TBD-PlantSignal/projects/7ds/index.md)
-- [SDLC — technical lifecycle](content/docs/en/sthdf/PRJ-TBD-PlantSignal/projects/sdlc/index.md)
-- [Q12 — product and value perspectives](content/docs/en/sthdf/PRJ-TBD-PlantSignal/projects/q12/index.md)
+- [7Ds — management and learning](content/docs/en/sthdf/PRJ_999_ST010_ST012_ST024/projects/7ds/index.md)
+- [SDLC — technical lifecycle](content/docs/en/sthdf/PRJ_999_ST010_ST012_ST024/projects/sdlc/index.md)
+- [Q12 — product and value perspectives](content/docs/en/sthdf/PRJ_999_ST010_ST012_ST024/projects/q12/index.md)
 - [Full concept and component list](docs/CONCEPT.en.md)
-- [Integrated 3D model and STL downloads](models/v3/README.md)
+- [Design 04 3D model and STL downloads](models/README.md)
+- [Electronics, wiring and shopping list](docs/ELECTRONICS.en.md)
 - [Interactive 3D viewer](prototypes/model/index.html) · [App design guide](docs/DESIGN_PREVIEW.en.md)
-- [GLB assembly](models/assembly-concept.glb) · [Editable OpenSCAD](models/plant-signal.scad)
+- [GLB base unit](models/base-unit.glb) · [Parametric CAD script](models/build_model.py)
 
-The target system combines a sensor-equipped pot and refillable water reservoir in one integrated enclosure, linked to a mobile app. The device automatically doses water; the normal watering task for the owner is refilling the tank. The app stores a plant species/type profile, readings and history, sends notifications and accepts photos/questions for care guidance through an external API. Product status LEDs and their enclosure openings have been removed.
+The target system is a printed base unit that stands next to any plant pot, linked to a mobile app. It holds a bought water tank, pump and float switch on one side and the electronics behind a dividing wall on the other; only a hose and the soil-sensor cable go into the pot, where a printed sensor cap holds the hose end. The device automatically doses water; the normal watering task for the owner is refilling the tank. The app stores a plant species/type profile, readings and history, sends notifications and accepts photos/questions for care guidance through an external API. There are no status LEDs; a window at the front shows the water level.
 
-Proposed implementation: a Wi-Fi-equipped ESP32 DevKit, soil-moisture and low-water sensing, a pump with suitable driver/power, and a backend for data, push and provider credentials. Watering is controlled locally with calibrated limits, independently of an open phone app or the photo service. Board, framework, providers and dose parameters are unselected.
+Prototype hardware: an ESP32 DevKit V1 (Wi-Fi), a capacitive soil-moisture sensor, an M8 float switch for low water, and a 3–5 V pump switched by a 5 V relay, all powered from one USB charger and wired on a breadboard without soldering. A backend will hold data, push and provider credentials. Watering is controlled locally with calibrated limits, independently of an open phone app or the photo service. Temperature sensing is not part of this build. How data reaches the phone, framework, providers and dose parameters are still open.
 
 - [Proposed architecture](docs/ARCHITECTURE.en.md)
 - [Mobile app features](docs/APP_FEATURES.en.md)
@@ -65,7 +66,7 @@ These are repository-local draft identifiers, not allocated global KNIFE numbers
 ## Repository layout
 
 ```text
-content/docs/en/sthdf/PRJ-TBD-PlantSignal/
+content/docs/en/sthdf/PRJ_999_ST010_ST012_ST024/
   index.md              Project dashboard
   students/             Seven sections and member profiles
   projects/7ds/         Management and learning
@@ -76,9 +77,10 @@ content/docs/sk/sthdf/  Slovak entry point
 core/                  Official tools and source templates
 config/plant-signal/   Project-specific metadata and generator settings
 publishing/docusaurus/ Optional documentation renderer
-models/                Current CAD, five STL parts and GLB assembly
-assets/                Current concept illustrations
-docs/                  Concept, Slovak brief and migration record
+models/                Design 04 CAD script, four STL parts, GLB files, mesh report
+assets/                CAD renders and app screens
+prototypes/            Clickable app prototype and 3D viewer
+docs/                  Concept, electronics, architecture, Slovak brief, records
 ```
 
 Imported examples are reference material, not team achievements. Unstarted project sections are explicitly marked as planning placeholders.
@@ -97,9 +99,9 @@ The optional configuration renders only this project's documentation and does no
 
 ## Next steps
 
-1. Obtain the official project number and individual ST roster IDs; replace temporary identifiers consistently.
-2. Complete personal profiles, agree responsibilities and review project scope.
-3. Choose controller/sensors, pump, tank, mobile framework and API provider; check lab stock and measure actual hardware before printing.
+1. Complete personal profiles, agree responsibilities and review project scope.
+2. Order the [chosen parts](docs/ELECTRONICS.en.md), buy and measure the tank and sensor, update `models/build_model.py` and print the four parts.
+3. Follow the build order: sensor, float switch, relay and pump on the breadboard, then bounded watering, then Wi-Fi. Decide how data reaches the phone, the mobile framework and the API provider.
 4. Implement and test; add real evidence and personal reflections as work progresses.
 5. Share the repository link as instructed. The teacher handles class-dashboard integration; this repository does not push to the template or class repository.
 

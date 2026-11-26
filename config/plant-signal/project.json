@@ -1,11 +1,11 @@
 {
   "name": "PlantSignal",
-  "project_folder": "PRJ-TBD-PlantSignal",
-  "project_number": null,
+  "project_folder": "PRJ_999_ST010_ST012_ST024",
+  "project_number": "PRJ_999_ST010_ST012_ST024",
   "student_roster_ids": {
-    "Marek Hužvar": null,
-    "Matuš Plško": null,
-    "Richard Sič": null
+    "Marek Hužvar": "ST024",
+    "Matuš Plško": "ST010",
+    "Richard Sič": "ST012"
   },
   "repository": "https://github.com/figaro112/plant-signal",
   "primary_locale": "en",
@@ -18,20 +18,30 @@
   "disabled_upstream_workflows": true,
   "visibility_observed": "2026-10-19",
   "visibility_note": "GitHub reported public at post-push verification; this migration did not change repository visibility.",
-  "concept_version": "03",
-  "scope_updated": "2026-10-26",
-  "product": "Mobile-connected plant care with automatic reservoir watering",
+  "concept_version": "04",
+  "scope_updated": "2026-11-26",
+  "product": "Mobile-connected plant care with automatic watering from a base unit beside any pot",
   "features": [
     "plant-type profiles",
     "timestamped sensor data and history",
     "notifications",
     "photos and external plant-care API questions",
-    "automatic watering from a refillable reservoir"
+    "automatic watering from a refillable tank"
   ],
   "removed_features": [
     "external status LEDs"
   ],
-  "implementation_status": "Editable CAD and a clickable HTML UI design prototype with sample data; no integrated mobile app, backend, device control or advice API.",
-  "mechanical_design": "03",
-  "app_design": "01"
+  "implementation_status": "Parametric CAD for four printed parts, a chosen parts list and wiring plan, and a clickable HTML UI design prototype with sample data; parts not yet ordered or printed; no firmware, backend, mobile app or advice API.",
+  "mechanical_design": "04",
+  "app_design": "01",
+  "deferred_features": [
+    "temperature or air-humidity sensing"
+  ],
+  "prototype_hardware": [
+    "ESP32 DevKit V1 30-pin USB-C",
+    "capacitive soil-moisture sensor v2.0",
+    "M8 float switch",
+    "3-5 V submersible pump, 6 x 8 mm silicone hose",
+    "5 V relay module, 1N4148 diode, 470 uF capacitor"
+  ]
 }

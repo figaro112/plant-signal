@@ -1,6 +1,6 @@
 # Migration to the STHDF class template
 
-**Date:** 19 October 2026. **Repository:** [figaro112/plant-signal](https://github.com/figaro112/plant-signal), branch `main`. GitHub reports public visibility at post-push verification; the migration did not change it. **Project:** `PRJ-TBD-PlantSignal`, provisional; project and ST roster numbers are not assigned.
+**Date:** 19 October 2026. **Repository:** [figaro112/plant-signal](https://github.com/figaro112/plant-signal), branch `main`. GitHub reports public visibility at post-push verification; the migration did not change it. **Project:** `PRJ-TBD-PlantSignal` at migration time (provisional); official ID `PRJ_999_ST010_ST012_ST024` adopted on 26 November 2026.
 
 ## Source
 
@@ -41,7 +41,7 @@ GitHub reported public repository visibility at post-push verification; this mig
 
 ## Identifiers and class integration
 
-The team confirmed that no project number has been assigned. `PRJ-TBD-PlantSignal` is temporary, and `K-LOCAL-*` identifiers are local drafts. Once identifiers are allocated, update the folder, `config/plant-signal/project.json`, document metadata and links consistently. The teacher may request separate personal deliverables or repositories; this team scaffold does not assert those are complete.
+At migration no project number had been assigned, so `PRJ-TBD-PlantSignal` was used temporarily. On 26 November 2026 the official ID `PRJ_999_ST010_ST012_ST024` replaced it in the folder names, `config/plant-signal/project.json`, document metadata and links. `K-LOCAL-*` identifiers are still local drafts. The teacher may request separate personal deliverables or repositories; this team scaffold does not assert those are complete.
 
 The teacher handles the class-dashboard import. The team's task is to provide the assigned roster numbers and repository link as instructed. No class-repository synchronization is configured.
 
@@ -49,4 +49,4 @@ The teacher handles the class-dashboard import. The team's task is to provide th
 
 `python tools/check-plant-signal.py` checks seven deliverable paths, localized front matter matching the configured repository visibility, unique GUIDs and project navigation. The migration was additionally checked with `--check-original-assets`, comparing original CAD/image bytes against commit `1315d1f` (text files are compared with normalized line endings). The optional asset check is not required in ongoing CI, so legitimate future CAD revisions remain possible. The checker does not apply the legacy global schema to imported historical examples.
 
-The optional documentation build starts with `python tools/prepare-plant-signal-site.py`. Existing [mesh validation](../models/mesh-validation.json) remains available; digital geometry does not prove physical fit, printability, water resistance or sensor performance.
+The optional documentation build starts with `python tools/prepare-plant-signal-site.py`. The current [mesh report](../models/mesh-report.json) is available; digital geometry does not prove physical fit, printability, water resistance or sensor performance.

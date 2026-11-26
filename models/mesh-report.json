@@ -1,0 +1,73 @@
+{
+  "params": {
+    "tank_w": 110,
+    "tank_d": 110,
+    "tank_h": 120,
+    "tank_clearance": 3,
+    "wall": 2.4,
+    "floor": 2.4,
+    "elec_bay_w": 44,
+    "corner_r": 12,
+    "hose_d": 9.5,
+    "float_hole": 8.5
+  },
+  "sensor": {
+    "board_w": 23.0,
+    "board_t": 1.6,
+    "front_h": 6.5,
+    "back_h": 1.5,
+    "elec_h": 32.0,
+    "head": 6.0,
+    "cover_gap": 2.0,
+    "edge_grip": 1.8,
+    "clear": 0.3,
+    "wall": 1.8,
+    "top": 2.4,
+    "hose_hole": 8.5,
+    "hose_offset": 42.0,
+    "cable_slot": 4.0
+  },
+  "envelope_mm": [
+    167.2,
+    120.8,
+    136.4
+  ],
+  "parts": {
+    "base-shell": {
+      "bounds_mm": [
+        167.2,
+        120.8,
+        130.4
+      ],
+      "volume_cm3": 248.7,
+      "area_cm2": 2076.3
+    },
+    "cover": {
+      "bounds_mm": [
+        167.2,
+        120.8,
+        86.0
+      ],
+      "volume_cm3": 60.8,
+      "area_cm2": 433.2
+    },
+    "refill-lid": {
+      "bounds_mm": [
+        64.0,
+        78.0,
+        6.0
+      ],
+      "volume_cm3": 25.0,
+      "area_cm2": 108.7
+    },
+    "sensor-cap": {
+      "bounds_mm": [
+        61.8,
+        13.8,
+        38.4
+      ],
+      "volume_cm3": 8.8,
+      "area_cm2": 78.5
+    }
+  }
+}

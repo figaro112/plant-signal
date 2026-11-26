@@ -134,41 +134,44 @@ fm_reserved1: ""
 fm_reserved2: ""
 ---
 
-# Preparing a measurable 3D pot concept — design 03
+# Preparing a measurable 3D pot concept — design 04
 
-**K-LOCAL-001, repository-local draft.** Updated 26 October 2026. No allocated global course number, physical fit test or working device is claimed.
+**K-LOCAL-001, repository-local draft.** Updated 26 November 2026. No allocated global course number, physical fit test or working device is claimed.
 
 ## Purpose
 
-Turn a disconnected component sketch into a coherent product concept while retaining actual editable geometry for review.
+Turn a product idea into printable parts that can be refitted quickly once the real bought components are measured.
 
 ## Principle
 
-Use one rounded outer enclosure for the planting chamber, reservoir bay and service area. Separate five mechanical components and keep reference objects distinct from manufacturing parts. Present photorealistic concept art and actual CAD views with clear provenance.
+Design around the parts you buy, not the other way round. Keep every size that depends on a bought part (tank, soil sensor, hose, float switch) in one parameter block, generate all parts from one script, and check each export automatically. Keep reference objects (tank, pump, electronics, pot) separate from the parts you print.
+
+Design 04 also follows a build-risk rule: the integrated planter (design 03) needed about 40 h of printing with supports and put water and electronics in one enclosure, so the team moved the tank and electronics into a base unit beside the pot.
 
 ## Application and quick guide
 
-1. Open [the current model guide](../../../../../models/v3/README.md) and the actual [GLB assembly](../../../../../models/v3/assembly.glb).
-2. Rotate/explode the model in the local viewer and inspect the five STL components.
-3. Review the [exact CAD source](../../../../../models/v3/build_model.py) or the OpenSCAD counterpart.
-4. Measure real tank, pot/liner, controller, pump and connectors, then revise fit and printing strategy.
+1. Read the [model guide](../../../../../models/README.md) and open the [3D viewer](../../../../../prototypes/model/index.html).
+2. Buy the tank and sensor; measure them.
+3. Edit `PARAMS` (tank size, clearance, walls, bay width, hose and float holes) and `SENSOR` (board size, component heights, clearance, hose offset) in [build_model.py](../../../../../models/build_model.py).
+4. Run `python build_model.py`; it rebuilds the four STL files, the GLB files and `mesh-report.json`, and stops if any part is not a closed single solid.
+5. Print the sensor cap first (small, ~1 h) to check clearances before the 9–16 h base shell.
 
 ## Detailed article and observed digital results
 
-The body footprint is 230 × 160 mm with a Ø134 mm planting cavity; the refill lid reaches 162 mm high. The small rear cover adds about 2 mm depth. The design exports main shell, base plinth, refill lid, rear service cover and sensor holder. Product status LEDs remain absent; the narrow front feature is a passive viewing-window concept.
+The base unit envelope is 167 × 121 × 136 mm for a placeholder 110 × 110 × 120 mm tank. It exports base shell, cover (with float-switch hanger), refill lid and sensor cap. The cover, lid and cap are exported upside down so they print without supports. There are no status LEDs; the front slot is a passive water-level window.
 
-Each exported STL was reloaded with positive volume, a closed surface and one connected solid. The actual GLB loaded in a WebGL viewer and the exploded control changed the scene. See [the mesh report](../../../../../models/v3/mesh-validation.json) and [preview verification](../../../../../docs/DESIGN_PREVIEW.en.md).
+Rerunning the script reproduced the committed STL files byte-for-byte, and each part reloaded as a closed, positive-volume single solid. The GLB files loaded in the WebGL viewer in all three modes. See [the mesh report](../../../../../models/mesh-report.json) and [preview verification](../../../../../docs/DESIGN_PREVIEW.en.md).
 
 ## Tips and notes
 
-The studio image was generated with imagegen and is not a literal CAD render or a photo of a built unit. The optional plant, reservoir, water, window, liner, pump and controller meshes are reference objects. Internal tank selection, leak/siphon behavior, fasteners, print supports/orientation and physical operation require experiments. OpenSCAD compilation was not performed; the Boolean Python source produced the exports.
+Sizes in the script are typical values, not measurements. Print clearance (0.3 mm per side for the sensor cap) depends on the printer; adjust after a test print. Leak, siphon and fit behaviour require physical experiments.
 
 ## Value
 
-The team can review a plausible integrated form, inspect real downloadable geometry and see the app design direction without confusing those artifacts with a working connected product.
+The team can change the tank or sensor without redrawing anything, and anyone can regenerate the exact files that were reviewed.
 
 ## References
 
-- [Model guide](../../../../../models/v3/README.md)
-- [Product-image provenance and prompt](../../../../../assets/product/generation-notes.md)
+- [Model guide](../../../../../models/README.md)
+- [Electronics and parts](../../../../../docs/ELECTRONICS.en.md)
 - [Design and scope record](../../../../../docs/SCOPE_CHANGELOG.en.md)

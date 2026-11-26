@@ -1,6 +1,6 @@
 # Automatic watering — proposed control and verification
 
-**Concept 02, 26 October 2026. Not implemented or physically tested.** The refillable reservoir supplies a pump; the user refills it. The controller decides locally when a bounded watering cycle is allowed. The app, push service and photo-advice API are outside the direct pump-control loop.
+**Concept 02, updated 26 November 2026 for design 04. Not implemented or physically tested.** A refillable tank in the base unit beside the pot supplies a pump; the user refills it. The controller decides locally when a bounded watering cycle is allowed. The app, push service and photo-advice API are outside the direct pump-control loop.
 
 ## Operating policy to implement
 
@@ -25,9 +25,9 @@ Do not keep the pump running continuously while waiting for the probe to become 
 
 ## Hardware and calibration work
 
-Choose the pump and a suitable driver/power supply; do not drive a pump directly from a controller GPIO. Measure pump flow into a measuring vessel and estimate delivered volume from the verified operating conditions. Select low-water detection that can reliably inhibit pumping before dry running.
+The prototype uses a 3–5 V submersible pump switched by a 5 V relay module on GPIO26, with a 1N4148 flyback diode across the pump and a 470 µF capacitor on the 5 V supply ([wiring](ELECTRONICS.en.md)); the pump is never driven directly from a GPIO. Measure pump flow into a measuring vessel (ml per 10 s) and estimate delivered volume from the verified operating conditions. An M8 float switch on GPIO18, hung from the cover near the tank bottom, must inhibit pumping before dry running.
 
-Use a bought watertight tank initially. Keep the water route separate from electronics and check tubing retention, leaks, backflow and unwanted siphoning with the pump off. Tank placement, outlet height and any valve/anti-siphon measure must be validated on the real assembly. The render is not a hydraulic design approval.
+The tank is a bought watertight container in the base unit's tank bay; the electronics sit behind a dividing wall, and cables cross only through a notch above the water line. Check hose retention on the pump spout and in the sensor cap, leaks and backflow. **Siphon rule:** the water level in the tank must stay below the hose end in the pot; otherwise water keeps flowing after the pump stops. If that can't be guaranteed, a ~1 mm hole at the hose's highest point breaks the siphon. Tank placement and hose height must be validated on the real assembly; the CAD is not a hydraulic design approval.
 
 ## Planned tests
 
@@ -46,4 +46,4 @@ Use a bought watertight tank initially. Keep the water route separate from elect
 
 These are acceptance-test intentions, not completed results. Also verify that any app-provided settings remain proposals until the controller confirms application.
 
-[Architecture](ARCHITECTURE.en.md) · [App features](APP_FEATURES.en.md) · [Concept](CONCEPT.en.md)
+[Architecture](ARCHITECTURE.en.md) · [Electronics](ELECTRONICS.en.md) · [App features](APP_FEATURES.en.md) · [Concept](CONCEPT.en.md)

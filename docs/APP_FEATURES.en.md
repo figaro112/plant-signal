@@ -1,6 +1,6 @@
 # Mobile app — agreed direction and proposed scope
 
-**Concept 02, 26 October 2026.** A clickable HTML UI design prototype has been built; no integrated mobile app or backend exists. Android/iOS priority and framework are to be selected by the team.
+**Concept 02, 26 October 2026; checked against design 04 on 26 November 2026.** A clickable HTML UI design prototype has been built; no integrated mobile app or backend exists. Android/iOS priority and framework are to be selected by the team.
 
 ## Available design preview
 
@@ -15,7 +15,7 @@
 5. **Photos and care questions:** attach photos, describe symptoms and ask an external API what may be wrong and what actions may help.
 6. **Plant history:** link photos, readings, watering events and previous advice to the relevant plant.
 
-There is no red/green LED interface on the pot. The app is the user-facing status interface.
+There are no status LEDs on the device; the base unit only has a passive water-level window. The app is the user-facing status interface.
 
 ## Suggested screens for team review
 
@@ -39,10 +39,10 @@ If the advice API fails, the app must still show locally stored history and avai
 
 ## Notifications and limits
 
-Proposed events: refill required, unusually dry/wet substrate, blocked watering/fault, offline device and watering completed. Choose severity, deduplication and frequency during design. Push delivery depends on network/platform/permission; the in-app event log is also required. Low-water detection must distinguish “refill needed” from “exact remaining millilitres”.
+Proposed events: refill required, unusually dry/wet substrate, blocked watering/fault, offline device and watering completed. Choose severity, deduplication and frequency during design. Push delivery depends on network/platform/permission; the in-app event log is also required. Low-water detection must distinguish “refill needed” from “exact remaining millilitres”: the float switch only reports nearly empty or not.
 
 ## Decisions still open
 
-First mobile platform, Flutter/React Native/native implementation, backend and account model, device onboarding, species catalogue, photo/advice provider, photo retention, costs and usage limits. Plant-care defaults must be reviewed and calibrated for the actual pot rather than copied blindly from a species name.
+How data first reaches the phone (ESP32 web page, IoT platform such as Blynk/Arduino IoT Cloud, or own app), first mobile platform, Flutter/React Native/native implementation, backend and account model, device onboarding, species catalogue, photo/advice provider, photo retention, costs and usage limits. Plant-care defaults must be reviewed and calibrated for the actual pot rather than copied blindly from a species name.
 
 [Architecture](ARCHITECTURE.en.md) · [Watering policy](WATERING_CONTROL.en.md) · [Concept](CONCEPT.en.md)

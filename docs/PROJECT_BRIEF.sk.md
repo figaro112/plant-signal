@@ -1,38 +1,40 @@
 # PlantSignal — mobilná aplikácia a automatické zalievanie
 
-**Aktualizácia konceptu: 26. októbra 2026.** Tím: Marek Hužvar, Matuš Plško a Richard Sič. Označenie projektu zostáva dočasné: PRJ-TBD-PlantSignal.
+**Aktualizácia: 26. novembra 2026 (dizajn 04).** Tím: Marek Hužvar, Matuš Plško a Richard Sič. ID projektu: `PRJ_999_ST010_ST012_ST024`.
 
-![Koncept 02](../assets/hero.png)
+![Základná jednotka, dizajn 04](../assets/product/base-unit.png)
 
 ## Čo chceme vyrobiť
 
-Kvetináč so senzormi, zásobníkom vody a čerpadlom, prepojený s mobilnou aplikáciou. Systém bude sám dávkovať vodu podľa nastavených a overených podmienok. Pri bežnom zalievaní používateľ iba doplní vodu do nádržky.
+Malú základnú jednotku, ktorá stojí vedľa bežného kvetináča a je prepojená s mobilnou aplikáciou. Systém bude sám dávkovať vodu podľa nastavených a overených podmienok. Pri bežnom zalievaní používateľ iba doplní vodu do nádržky.
 
 V aplikácii bude profil rastliny s jej druhom, aktuálne merania, história a upozornenia. Používateľ pridá fotku a otázku; cez backend sa zavolá externé API a zobrazia sa možné príčiny problému a odporúčané kroky starostlivosti. Iné zásahy do starostlivosti zostávajú na človeku.
 
-**Červenú a zelenú LED na kvetináči rušíme úplne.** Stav a upozornenia budú v aplikácii; 3D veko už nemá otvory na kontrolky.
+Na zariadení nie sú žiadne LED kontrolky. Stav a upozornenia budú v aplikácii; hladinu vody ukazuje okienko na prednej strane.
 
 ## Ako to má spolupracovať
 
-- Snímač vlhkosti a snímanie nedostatku vody poskytujú údaje riadiacej doske.
-- Doska s Wi-Fi, predbežne vhodný ESP32 DevKit, vykonáva lokálne obmedzené zalievanie.
+- Kapacitný snímač vlhkosti pôdy a plavákový spínač v nádržke posielajú údaje do ESP32 DevKit.
+- ESP32 cez relé zapína malé ponorné čerpadlo a vykonáva lokálne obmedzené zalievanie.
 - Backend ukladá údaje, pripravuje notifikácie a sprostredkuje volania externého API.
 - Mobilná aplikácia zobrazuje stav, druh rastliny, fotky, históriu a rady.
 
 Zalievanie nebude závisieť od otvorenej aplikácie. Prázdna nádržka, neplatný snímač alebo prekročený limit dávky zastavia čerpanie. Rada z API nesmie sama prepnúť čerpadlo ani zmeniť limity.
 
-## Čo sa mení na fyzickom prototype
+## Fyzický prototyp
 
-Aktívny dizajn 03 má jedno oblé telo s priestorom na rastlinu, vnútorným zásobníkom a skrytou servisnou časťou. Má vlastné GLB/STL súbory aj otočný náhľad. Čerpadlo, vnútorná nádržka, hadičky a okienko hladiny sú zatiaľ návrhové obálky; vyberieme skutočné diely a overíme ich fit. Produktový obrázok je AI vizualizácia, nie fotka vyrobeného kusu.
+Vytlačená základná jednotka má na jednej strane priestor pre kúpenú nádržku (cca 1 l) s čerpadlom a plavákom a za priečkou oddelený priestor pre elektroniku. Veko s viečkom na dolievanie uzatvára obe časti. Do kvetináča vedie iba silikónová hadička a kábel snímača; na snímači je vytlačená krytka, ktorá chráni jeho elektroniku a drží koniec hadičky. Štyri diely sú v [models/](../models/README.md) a generuje ich jeden Python skript; rozmery nádržky a snímača sú zatiaľ odhad a po kúpe ich premeriame.
+
+Súčiastky sú vybraté (jedna objednávka, bez spájkovania): [zoznam, zapojenie a postup](ELECTRONICS.en.md). Teplotu v tejto verzii nemeriame; snímač DHT22 alebo DS18B20 sa dá doplniť neskôr.
 
 ## Postup
 
-1. Vyberieme dosku, snímače, čerpadlo, nádržku a konkrétny kvetináč; zmeriame ich.
-2. Rozchodíme merania a zobrazíme ich v základnej aplikácii spolu s profilom rastliny.
-3. Zmeriame prietok čerpadla a odladíme dávkovanie, prestávky a zastavenie pri nedostatku vody.
-4. Doplníme backend, históriu, notifikácie a volanie API s fotkami a otázkami.
-5. Upravíme 3D diely, zložíme prototyp, otestujeme aj výpadky a zdokumentujeme výsledky.
+1. Objednáme súčiastky, kúpime a zmeriame nádržku a snímač, upravíme CAD a vytlačíme diely.
+2. Rozchodíme ESP32, snímač vlhkosti a plavák na breadboarde a snímač nakalibrujeme.
+3. Zmeriame prietok čerpadla a odladíme dávkovanie, prestávky, zastavenie pri nedostatku vody a to, že voda po vypnutí ďalej netečie (sifón).
+4. Pošleme údaje cez Wi-Fi a zobrazíme ich spolu s profilom rastliny.
+5. Doplníme backend, históriu, notifikácie a volanie API s fotkami a otázkami; otestujeme aj výpadky a zdokumentujeme výsledky.
 
-Máme aj [päť prvých screenov a klikateľný návrh aplikácie](DESIGN_PREVIEW.en.md). Údaje sú ukážkové; mobilný backend, API ani reálne zalievanie nie sú pripojené. Mobilný framework, prvá platforma, poskytovateľ API, hosting, termíny, rozpočet a finálne roly ešte nie sú dohodnuté. Osobné profily a ST čísla doplnia členovia. Aplikácia ani automatické zalievanie zatiaľ nie sú implementované.
+Máme aj [päť prvých screenov a klikateľný návrh aplikácie](DESIGN_PREVIEW.en.md). Údaje sú ukážkové; mobilný backend, API ani reálne zalievanie nie sú pripojené. Otvorené ostáva, ako sa údaje dostanú do telefónu (webstránka na ESP32, IoT platforma alebo vlastná aplikácia), mobilný framework, poskytovateľ API, hosting, termíny a rozdelenie úloh. Osobné profily a ST čísla doplnia členovia.
 
-[Projektový dashboard](../content/docs/en/sthdf/PRJ-TBD-PlantSignal/index.md) · [Architektúra](ARCHITECTURE.en.md) · [3D modely](../models/README.md)
+[Projektový dashboard](../content/docs/en/sthdf/PRJ_999_ST010_ST012_ST024/index.md) · [Architektúra](ARCHITECTURE.en.md) · [Elektronika](ELECTRONICS.en.md) · [3D modely](../models/README.md)

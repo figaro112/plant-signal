@@ -1,19 +1,20 @@
-# Proposed architecture — concept 02
+# Proposed architecture
 
-**26 October 2026. Proposed design, not an implemented system.** The app framework, backend stack, protocol and external providers remain undecided.
+**Concept 02, updated 26 November 2026 for design 04. Proposed design, not an implemented system.** Prototype hardware is chosen ([ELECTRONICS.en.md](ELECTRONICS.en.md)); the app framework, backend stack, protocol and external providers remain undecided.
 
 ## Boundaries
 
 | Component | Responsibility |
 |---|---|
-| Wi-Fi-capable controller, proposed ESP32 DevKit | Read moisture and low-water state; validate data; apply a stored watering configuration; drive a suitable pump driver; record and synchronize events |
-| Pot, refillable tank, pump and tubing | Supply water in calibrated bursts; keep electronics separate from water and provide service/refill access |
+| ESP32 DevKit V1 (Wi-Fi) | Read the soil-moisture sensor (GPIO34) and float switch (GPIO18); validate data; apply a stored watering configuration; switch the pump through a relay (GPIO26); record and synchronize events |
+| Base unit beside the pot: bought tank, float switch, pump, relay, hose | Supply water in calibrated bursts; keep electronics behind a dividing wall away from water; refill access through the lid; no siphoning into the pot |
+| Any plant pot with soil sensor and sensor cap | Hold the plant; the cap protects the sensor electronics and holds the hose end |
 | Mobile app | Plant/type selection, device association, current readings, timestamps, history, photos, questions, care advice and notification settings |
 | Backend | Authenticate/authorize app and device operations; store plant and device records; mediate configuration; deliver push events; protect external API credentials |
 | External plant-care service | Return information or suggestions supported by its actual API, using the supplied species, photos, question and sensor context |
 | Mobile push service | Deliver notification requests subject to connectivity, permissions and platform behavior |
 
-The original Uno-only configuration is superseded by a proposal for a controller with native Wi-Fi. Verify the exact ESP32 board's features and voltage limits; the family name alone is not a hardware specification. Telemetry transport over TLS (for example HTTPS or MQTT) is a design decision to confirm.
+The original Uno-only configuration is superseded by an ESP32 DevKit V1 with native Wi-Fi. Verify its voltage limits before wiring. How data first reaches the phone (a web page served by the ESP32, an IoT platform such as Blynk or Arduino IoT Cloud, or our own backend and app) is still open; telemetry transport over TLS (for example HTTPS or MQTT) is a design decision to confirm.
 
 ## Intended data flow
 
@@ -44,7 +45,7 @@ Do not display raw probe values as measured volumetric water percentage or low-w
 
 Keep paid/provider secrets in the backend, not in the mobile package, device firmware or Git repository. Associate devices and records with the correct user; review upload limits, image retention/deletion and request costs before implementation. No credentials or provider services are provisioned by this design update.
 
-[Concept](CONCEPT.en.md) · [Watering policy](WATERING_CONTROL.en.md) · [Mobile app](APP_FEATURES.en.md)
+[Concept](CONCEPT.en.md) · [Electronics](ELECTRONICS.en.md) · [Watering policy](WATERING_CONTROL.en.md) · [Mobile app](APP_FEATURES.en.md)
 
 ## Reference examples
 
