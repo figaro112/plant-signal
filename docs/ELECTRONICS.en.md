@@ -114,7 +114,7 @@ Safety: keep water and electronics apart. The base unit's dividing wall and the 
 
 ## Team decisions still open
 
-- [ ] How data reaches the phone: ESP32 web page, an IoT platform (Blynk / Arduino IoT Cloud), or our own app?
+- [x] How data reaches the phone: own app + own backend, ESP32 ↔ self-hosted Mosquitto over MQTT/TLS ([architecture](ARCHITECTURE.en.md)).
 - [ ] Who orders the parts, and who builds which step of the build order?
 - [ ] Pick the tank container, then measure it (and the sensor) so the CAD can be fitted to it.
 

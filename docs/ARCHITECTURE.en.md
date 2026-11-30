@@ -1,53 +1,204 @@
-# Proposed architecture
+# System architecture
 
-**Concept 02, updated 26 November 2026 for design 04. Proposed design, not an implemented system.** Prototype hardware is chosen ([ELECTRONICS.en.md](ELECTRONICS.en.md)); the app framework, backend stack, protocol and external providers remain undecided.
+**Updated 30 November 2026. This is a design, not a built system yet.**
 
-## Boundaries
+**Decided:**
+- One server runs **Mosquitto** (MQTT broker), the **backend** and the **database**.
+- Each ESP32 base unit talks to the server only over **MQTT with TLS**.
+- The mobile app talks only to the backend over **HTTPS REST + WebSocket**.
+- **Bluetooth LE** is used only to give a new base unit the home Wi-Fi details.
 
-| Component | Responsibility |
+**Still open:** backend language/framework, mobile framework, hosting provider, plant-care API provider and exact dose parameters.
+
+![Components](../assets/architecture/components.png)
+
+*Overview: [SVG](../assets/architecture/components.svg) · [PNG](../assets/architecture/components.png). A detailed version with protocols, ports and message types is in [Detailed diagrams](#detailed-diagrams).*
+
+## Why MQTT with a broker
+
+The ESP32 sits behind a home router. The router allows connections **from** the ESP32 to the internet but blocks connections **to** it. So the server cannot call the pot directly to say "water now".
+
+Instead, each ESP32 opens one long-lived, encrypted connection to Mosquitto and keeps it open. The backend can then push settings and commands down that connection immediately. The ESP32 doesn't have to poll the server every few seconds.
+
+MQTT also gives the project four things it would otherwise have to build itself:
+
+| MQTT feature | Used for |
 |---|---|
-| ESP32 DevKit V1 (Wi-Fi) | Read the soil-moisture sensor (GPIO34) and float switch (GPIO18); validate data; apply a stored watering configuration; switch the pump through a relay (GPIO26); record and synchronize events |
-| Base unit beside the pot: bought tank, float switch, pump, relay, hose | Supply water in calibrated bursts; keep electronics behind a dividing wall away from water; refill access through the lid; no siphoning into the pot |
-| Any plant pot with soil sensor and sensor cap | Hold the plant; the cap protects the sensor electronics and holds the hose end |
-| Mobile app | Plant/type selection, device association, current readings, timestamps, history, photos, questions, care advice and notification settings |
-| Backend | Authenticate/authorize app and device operations; store plant and device records; mediate configuration; deliver push events; protect external API credentials |
-| External plant-care service | Return information or suggestions supported by its actual API, using the supplied species, photos, question and sensor context |
-| Mobile push service | Deliver notification requests subject to connectivity, permissions and platform behavior |
+| **Last Will** | Mosquitto publishes `status = offline` when a base unit disappears → "Base unit offline" alert |
+| **Retained messages** | The last settings for each pot stay on the broker; a rebooted or reconnected ESP32 receives them immediately |
+| **QoS 1** | Settings, commands and watering events are delivered at least once, even on unstable Wi-Fi |
+| **Topics + ACL** | Every device can read and write only its own topics |
 
-The original Uno-only configuration is superseded by an ESP32 DevKit V1 with native Wi-Fi. Verify its voltage limits before wiring. How data first reaches the phone (a web page served by the ESP32, an IoT platform such as Blynk or Arduino IoT Cloud, or our own backend and app) is still open; telemetry transport over TLS (for example HTTPS or MQTT) is a design decision to confirm.
+## Components
 
-## Intended data flow
+| Component | Runs on | Responsibility |
+|---|---|---|
+| ESP32 firmware | Base unit | Reads the soil sensor (GPIO34) and float switch (GPIO18), switches the pump relay (GPIO26). **Decides watering locally** with the last confirmed settings, within dose / daily / low-water limits. Sends readings and events, applies settings, runs "Water now" commands. Pump off after every restart. |
+| Mosquitto | Server (Docker) | MQTT broker on port 8883 with TLS. One username + password per device, ACL per device, retained settings, Last Will. |
+| Backend | Server (Docker) | REST API + WebSocket for the app, the only "admin" MQTT client, device claim, statistics, alerts, push notifications, plant-care API calls. Keeps all secrets. |
+| Database | Server (Docker) | Users, pots, devices, settings versions, readings, watering events, alerts. PostgreSQL, or SQLite for the first version. |
+| Reverse proxy (e.g. Caddy) | Server (Docker) | HTTPS certificate for the API on port 443. |
+| Mobile app | Phone | Screens from [app design 02](DESIGN_PREVIEW.en.md). Talks only to the backend, except for Bluetooth during setup. |
+| Push service | FCM (Android) / APNs (iOS) | Delivers alert notifications to the phone. |
+| Plant-care AI API | External provider | Photo + question → advice. Called only by the backend. |
 
-1. The user creates a plant profile and links the correct physical device. The selected plant type provides care context; it is not a universal moisture calibration.
-2. The controller sends timestamped readings and events. The app distinguishes the latest stored value from a fresh live reading.
-3. A confirmed, versioned watering configuration is stored on the device. The app displays desired versus last device-confirmed settings if synchronization is delayed.
-4. The device waters locally only when the policy's conditions and limits allow it. It reports start/stop, amount estimate and stop reason.
-5. The backend creates refill, fault, offline and watering events and requests push delivery. Event history remains visible even if notification permission is denied or push is delayed.
-6. A user submits a photo and question. The backend checks access, adds approved context, calls the selected plant-care API and returns a response or a clear unavailable state.
+## MQTT topics
 
-## Offline and failure behavior
+All topics start with `plantsignal/<deviceId>/`, e.g. `plantsignal/PLANT_4F2A9C/config`. The device ID is also the device's MQTT username.
 
-With valid current sensors and a previously confirmed local policy, bounded watering can continue without the app or backend. If a required sensor/configuration is invalid, the pump remains off. During a network outage, data and relevant events are synchronized later; no immediate remote alert is promised. Cloud errors must not replay a watering action.
+| Topic | Direction | QoS · retained | Content |
+|---|---|---|---|
+| `…/telemetry` | ESP32 → server | 0 · no | Every 5 minutes: time, raw and calibrated moisture, tank OK, Wi-Fi signal, firmware version |
+| `…/event` | ESP32 → server | 1 · no | Watering done / blocked / skipped, tank low, tank refilled, sensor fault. Each event has a unique `id`, so the backend can ignore duplicates |
+| `…/status` | ESP32 → server | 1 · **yes** | `online` on connect; `offline` is the **Last Will**, published by Mosquitto |
+| `…/config` | server → ESP32 | 1 · **yes** | Full settings with a `version` number |
+| `…/config/ack` | ESP32 → server | 1 · no | `{version, ok, error?}`: the device has saved and applied that version |
+| `…/cmd` | server → ESP32 | 1 · **no** | One-off commands such as "Water now", with `id` and `expiresAt` |
 
-Reboots default the pump to off. Duplicate network requests/events need deduplication, and configuration updates need acknowledgment. The proposed command interface must never bypass local dose, cooldown or low-water checks.
+Example settings message (`…/config`, retained):
 
-## Minimal data model to review
+```json
+{
+  "version": 13,
+  "mode": "schedule",
+  "auto":     { "waterBelow": 35, "doseMl": 35, "maxPerDay": 2 },
+  "schedule": { "days": [1, 3, 5], "time": "07:30", "doseMl": 40, "skipIfAbove": 55 },
+  "manual":   { "remindBelow": 30 },
+  "limits":   { "maxRuntimeS": 20, "settleMin": 30 }
+}
+```
 
-- **Plant:** local identifier, owner, display name, selected species/type, notes, device identifier and care-profile version.
-- **Telemetry:** device identifier, observation time, raw moisture reading, relative calibrated moisture index, reservoir low-water state, pump state and validity flags.
-- **Watering event:** unique event identifier, start/stop times, cause, stop reason, configuration version and delivered-volume estimate from calibrated flow.
-- **Photo/advice request:** plant identifier, uploaded photo reference, question, selected contextual observations and provider response/status.
-- **Device configuration:** calibrated ranges, trigger/stop bands, dose/runtime/daily limits and settling delay; exact values require experiments.
+Example events (`…/event`):
 
-Do not display raw probe values as measured volumetric water percentage or low-water detection as an exact remaining volume. Providers and sensor outputs must support any value shown.
+```json
+{ "id": "e-1f9c", "ts": "2026-11-30T08:30:05Z", "type": "watered", "ml": 34, "cause": "cmd", "cmd": "c-781", "stop": "dose_reached" }
+{ "id": "e-1fa0", "ts": "2026-11-30T08:31:10Z", "type": "blocked", "cause": "schedule", "reason": "tank_low" }
+```
+
+Rules:
+- A config the ESP32 can't validate is rejected with `ok: false`, and the device keeps its previous settings.
+- A command whose `expiresAt` has passed is ignored. A "Water now" that was delayed by an outage must not run hours later.
+- Commands never bypass the low-water, dose or daily limits.
+
+## Mosquitto setup
+
+`mosquitto.conf` (sketch):
+
+```conf
+# public, encrypted port for the base units
+listener 8883
+certfile /mosquitto/certs/fullchain.pem
+keyfile  /mosquitto/certs/privkey.pem
+
+# plain port only inside the Docker network, for the backend (not published)
+listener 1883
+
+allow_anonymous false
+password_file /mosquitto/config/passwd
+acl_file      /mosquitto/config/acl
+persistence true
+```
+
+`acl` (`%u` = the connecting username = device ID):
+
+```conf
+user backend
+topic readwrite plantsignal/#
+
+pattern read  plantsignal/%u/config
+pattern read  plantsignal/%u/cmd
+pattern write plantsignal/%u/telemetry
+pattern write plantsignal/%u/event
+pattern write plantsignal/%u/status
+pattern write plantsignal/%u/config/ack
+```
+
+**TLS certificate:**
+- Use a domain name with a Let's Encrypt certificate. Mosquitto must reload when the certificate renews.
+- The firmware needs the root CA (ISRG Root X1) to verify the server; use the `WiFiClientSecure` + MQTT client library.
+- Only ports **443** (API) and **8883** (MQTT) are open in the server firewall.
+
+## Device identity and adding a pot
+
+1. **When a base unit is flashed:**
+   - It gets a device ID (`PLANT_xxxxxx`), a random MQTT password and a pairing code (PoP).
+   - The backend stores the device ID, the MQTT password (as an entry in Mosquitto's password file) and a hash of the PoP.
+   - The QR sticker under the lid holds the device ID + PoP.
+   - Note: the current `prototypes/firmware/ble_provisioning_test` sketch makes its PoP on the device itself; its own comment already notes that a real product would generate it at flashing time.
+2. **In the app:** the user scans the QR code. The app sends the Wi-Fi name + password over Bluetooth LE, encrypted with the PoP (ESP32 Wi-Fi provisioning).
+3. **The ESP32:**
+   - joins Wi-Fi and sets its clock (NTP, needed for schedules)
+   - connects to Mosquitto
+   - publishes `status = online`
+4. **The app** calls `POST /devices/claim` with the device ID, PoP, plant name, species and watering mode. The backend checks the PoP, links the device to the user, creates the pot and publishes the first `config`.
+5. **The ESP32** acknowledges the config, and the app shows the pot. Automatic watering stays off until the soil sensor is calibrated.
+
+A claimed device can't be claimed by another account until its owner removes the pot.
+
+## App ↔ backend API (sketch)
+
+| Method and path | Used by screen |
+|---|---|
+| `POST /auth/login` | Sign in |
+| `GET /pots` | My pots (summary, status, next watering) |
+| `GET /pots/{id}` · `PUT /pots/{id}` · `DELETE /pots/{id}` | Pot overview · pot settings |
+| `PUT /pots/{id}/config` | Watering tab → **Apply** (answers `202`, confirmation comes over the WebSocket) |
+| `POST /pots/{id}/water` | Water now |
+| `GET /pots/{id}/stats?period=week\|month` · `GET /pots/{id}/events` | Statistics tab |
+| `POST /devices/claim` | Add a pot |
+| `GET /alerts` · `POST /alerts/{id}/resolve` | Alerts |
+| `POST /pots/{id}/advice` | Care assistant (photo + question) |
+| `WS /live` | Live updates: new reading, config confirmed, watering done/blocked, online/offline, new alert |
+
+## Detailed diagrams
+
+![Detailed system architecture](../assets/architecture/system-architecture.png)
+
+*Detailed architecture: [SVG](../assets/architecture/system-architecture.svg) · [PNG](../assets/architecture/system-architecture.png)*
+
+![Message flows](../assets/architecture/message-flows.png)
+
+*Message flows: [SVG](../assets/architecture/message-flows.svg) · [PNG](../assets/architecture/message-flows.png). Four flows: adding a pot, applying settings, Water now, readings and going offline.*
+
+"Desired" vs "confirmed" settings: the backend stores each change as a new version. The app shows *Sending to device…* until the matching `config/ack` arrives. For an offline device, the retained config is delivered as soon as it reconnects. This matches the *Apply* and *Confirmed by device* states in the app prototype.
+
+## Offline and failure behaviour
+
+| Situation | What happens |
+|---|---|
+| Server, internet or phone down | The ESP32 keeps watering with its last confirmed settings and limits. It keeps events in a small buffer in flash and publishes them after reconnecting; the backend ignores duplicate event IDs. |
+| Base unit loses Wi-Fi or power | Mosquitto publishes the Last Will (`offline`) after the keep-alive times out (about 90 s). The backend raises an alert if the device is still offline after 30 minutes. |
+| Device restarts | Pump starts **off**. The device reconnects and receives the retained config. Commands that expired in the meantime are ignored. |
+| Duplicate network messages | Commands and events carry unique IDs; neither side acts twice on the same ID. |
+| Invalid sensor reading or config | The pump stays off, and a fault event is sent. |
+| Tank low | The pump is blocked by the float switch. A `blocked` event explains every refused watering. |
+| Plant-care API down | The app shows an "unavailable" state. Watering is not affected. |
+
+## Deployment
+
+One small Linux server (VPS or VM with a public IP and a domain name) running Docker Compose with four services: `caddy` (443), `backend`, `mosquitto` (8883), `postgres`. Only the backend talks to the database and to Mosquitto's internal port. Backups: a daily database dump. Free cloud VMs or a school server work for the prototype, as long as port 8883 can be opened.
+
+## Minimal data model
+
+- **User:** id, e-mail, password hash, push tokens.
+- **Device:** device ID, owner, MQTT credential reference, PoP hash, firmware version, last seen, online state.
+- **Pot:** id, owner, device, display name, species/type, location, good moisture range, calibration values.
+- **Settings version:** pot, version, mode, parameters, created at, confirmed at (empty until acknowledged).
+- **Reading:** device, time, raw value, calibrated relative moisture index, tank OK, Wi-Fi signal.
+- **Watering event:** unique event ID, time, cause (automatic / schedule / Water now), delivered-volume estimate, stop reason or block reason, settings version.
+- **Alert:** pot, type (tank low, offline, dry, fault), created, resolved.
+- **Advice request:** pot, photo reference, question, context sent, provider response or error.
+
+Do not show raw probe values as a measured volumetric water percentage, or the float switch as an exact remaining volume.
 
 ## Credentials and photos
 
-Keep paid/provider secrets in the backend, not in the mobile package, device firmware or Git repository. Associate devices and records with the correct user; review upload limits, image retention/deletion and request costs before implementation. No credentials or provider services are provisioned by this design update.
+Keep provider keys, the database password and Mosquitto's admin password on the server only (environment variables or a secrets file outside Git), never in the app, the firmware source or this repository. Each device has its own MQTT password, so one leaked device can't read the others. Review photo upload limits, retention/deletion and request costs before choosing the plant-care provider.
 
-[Concept](CONCEPT.en.md) · [Electronics](ELECTRONICS.en.md) · [Watering policy](WATERING_CONTROL.en.md) · [Mobile app](APP_FEATURES.en.md)
+[Concept](CONCEPT.en.md) · [Electronics](ELECTRONICS.en.md) · [Watering policy](WATERING_CONTROL.en.md) · [Mobile app](APP_FEATURES.en.md) · [App design](DESIGN_PREVIEW.en.md)
 
 ## Reference examples
 
 - [Espressif documentation](https://www.espressif.com/en/products/socs/esp32/documentation).
-- [Firebase Cloud Messaging architecture](https://firebase.google.com/docs/cloud-messaging/fcm-architecture): trusted server, transport and mobile receiver; an example, not a chosen provider.
+- [Eclipse Mosquitto documentation](https://mosquitto.org/documentation/): broker configuration, password file and ACL.
+- [Firebase Cloud Messaging architecture](https://firebase.google.com/docs/cloud-messaging/fcm-architecture): trusted server, transport and mobile receiver.

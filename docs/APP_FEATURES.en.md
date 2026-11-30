@@ -43,6 +43,6 @@ Proposed events: refill required, unusually dry/wet substrate, blocked watering/
 
 ## Decisions still open
 
-How data first reaches the phone (ESP32 web page, IoT platform such as Blynk/Arduino IoT Cloud, or own app), first mobile platform, Flutter/React Native/native implementation, backend and account model, device onboarding, species catalogue, photo/advice provider, photo retention, costs and usage limits. Plant-care defaults must be reviewed and calibrated for the actual pot rather than copied blindly from a species name.
+Decided: own app and backend, base units on MQTT via self-hosted Mosquitto, Wi-Fi setup over Bluetooth ([architecture](ARCHITECTURE.en.md)). Still open: first mobile platform, Flutter/React Native/native implementation, backend and account model, device onboarding, species catalogue, photo/advice provider, photo retention, costs and usage limits. Plant-care defaults must be reviewed and calibrated for the actual pot rather than copied blindly from a species name.
 
 [Architecture](ARCHITECTURE.en.md) · [Watering policy](WATERING_CONTROL.en.md) · [Concept](CONCEPT.en.md)

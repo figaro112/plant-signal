@@ -49,9 +49,12 @@ This repository follows the [official STHDF class template](https://github.com/0
 
 The target system is a printed base unit that stands next to any plant pot, linked to a mobile app. It holds a bought water tank, pump and float switch on one side and the electronics behind a dividing wall on the other; only a hose and the soil-sensor cable go into the pot, where a printed sensor cap holds the hose end. The device automatically doses water; the normal watering task for the owner is refilling the tank. The app stores a plant species/type profile, readings and history, sends notifications and accepts photos/questions for care guidance through an external API. There are no status LEDs; a window at the front shows the water level.
 
-Prototype hardware: an ESP32 DevKit V1 (Wi-Fi), a capacitive soil-moisture sensor, an M8 float switch for low water, and a 3–5 V pump switched by a 5 V relay, all powered from one USB charger and wired on a breadboard without soldering. A backend will hold data, push and provider credentials. Watering is controlled locally with calibrated limits, independently of an open phone app or the photo service. Temperature sensing is not part of this build. How data reaches the phone, framework, providers and dose parameters are still open.
+Prototype hardware: an ESP32 DevKit V1 (Wi-Fi), a capacitive soil-moisture sensor, an M8 float switch for low water, and a 3–5 V pump switched by a 5 V relay, all powered from one USB charger and wired on a breadboard without soldering. A backend will hold data, push and provider credentials. Watering is controlled locally with calibrated limits, independently of an open phone app or the photo service. Temperature sensing is not part of this build. Data path decided (30 November 2026): each base unit talks MQTT over TLS to a self-hosted Mosquitto broker, which runs on the same server as the backend; the app talks HTTPS + WebSocket to the backend; Bluetooth is used only to set up Wi-Fi. Mobile framework, backend stack, providers and dose parameters are still open.
 
-- [Proposed architecture](docs/ARCHITECTURE.en.md)
+- [System architecture: MQTT topics, message flows, pairing](docs/ARCHITECTURE.en.md)
+
+![PlantSignal components](assets/architecture/components.png)
+
 - [Mobile app features](docs/APP_FEATURES.en.md)
 - [Watering control and planned tests](docs/WATERING_CONTROL.en.md)
 - [Scope change record](docs/SCOPE_CHANGELOG.en.md)
@@ -101,7 +104,7 @@ The optional configuration renders only this project's documentation and does no
 
 1. Complete personal profiles, agree responsibilities and review project scope.
 2. Order the [chosen parts](docs/ELECTRONICS.en.md), buy and measure the tank and sensor, update `models/build_model.py` and print the four parts.
-3. Follow the build order: sensor, float switch, relay and pump on the breadboard, then bounded watering, then Wi-Fi. Decide how data reaches the phone, the mobile framework and the API provider.
+3. Follow the build order: sensor, float switch, relay and pump on the breadboard, then bounded watering, then Wi-Fi. Decide the mobile framework, the backend stack and the API provider; set up Mosquitto + backend on a server ([architecture](docs/ARCHITECTURE.en.md)).
 4. Implement and test; add real evidence and personal reflections as work progresses.
 5. Share the repository link as instructed. The teacher handles class-dashboard integration; this repository does not push to the template or class repository.
 
