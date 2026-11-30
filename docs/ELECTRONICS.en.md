@@ -103,7 +103,7 @@ Keep **GPIO 0, 2, 5, 12 and 15** free. They decide how the chip boots, and a par
 Add one part at a time and test it before adding the next. When something breaks, you then know which part caused it.
 
 1. **ESP32 alone.** Install the Arduino IDE and the "esp32 by Espressif" board package, then pick the board "ESP32 Dev Module". Upload a Wi-Fi test sketch and check that it connects. Use a phone hotspot, because eduroam is hard to use from an ESP32.
-2. **Soil sensor.** Print the GPIO34 reading every 2 s. Write down the value in dry air and the value in a glass of water: those two numbers are your calibration.
+2. **Soil sensor.** Print the GPIO34 reading every 2 s. Write down the value in dry air and the value in a glass of water: those two numbers are your calibration. Done 29 Nov 2026: dry ≈ 3090, wet ≈ 900, see [BENCH_TESTS.en.md](BENCH_TESTS.en.md).
 3. **Float switch.** Print the GPIO18 state, lift the float by hand and check that the reading changes.
 4. **Relay and pump.** Wire the relay and pump, put the pump **in a cup of water**, and switch it on for 2 s from code. Measure how many ml it pumps in 10 s: that is your dose calibration.
 5. **Watering logic.** If the soil is dry and the float says there is water: pump for a short dose, wait about 10 minutes, check again. Never run the pump if the float says the tank is empty. Full rules: [WATERING_CONTROL.en.md](WATERING_CONTROL.en.md).
@@ -118,4 +118,4 @@ Safety: keep water and electronics apart. The base unit's dividing wall and the 
 - [ ] Who orders the parts, and who builds which step of the build order?
 - [ ] Pick the tank container, then measure it (and the sensor) so the CAD can be fitted to it.
 
-[Concept](CONCEPT.en.md) · [Watering policy](WATERING_CONTROL.en.md) · [3D model](../models/README.md)
+[Concept](CONCEPT.en.md) · [Bench tests](BENCH_TESTS.en.md) · [Watering policy](WATERING_CONTROL.en.md) · [3D model](../models/README.md)

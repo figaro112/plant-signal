@@ -1,0 +1,75 @@
+# PlantSignal — bench test log
+
+Results from testing each part on the breadboard, one at a time, following the build order in [ELECTRONICS.en.md](ELECTRONICS.en.md#build-order).
+
+## Setup
+
+- ESP32-DevKitV1 30-pin (USB-C), Arduino IDE 2.3.11, board "ESP32 Dev Module", COM3, 115200 baud.
+- 750-pin breadboard = two 30-row boards plus three separate rail strips. Each rail strip runs the full length (no break in the middle).
+- The ESP32 sits across **both** boards, over the middle rail (the middle rail is not used). On one board alone, the ESP32 covers every free hole next to its pins.
+- Rails: left = **3V3 (+) / GND (−)**, right = **5 V from VIN (+) / GND (−)**. The rails are identical; only the wiring decides which voltage they carry. Never join a left + to a right +.
+
+## Step 2 — Soil moisture sensor (29 Nov 2026) ✅
+
+Wiring: VCC → left + (3V3), GND → left −, AOUT → D34 (GPIO34). Cable: two 40 cm M-F jumpers chained per wire, joints taped.
+
+Test sketch: [`prototypes/firmware/soil_sensor_test/soil_sensor_test.ino`](../prototypes/firmware/soil_sensor_test/soil_sensor_test.ino) (raw `analogRead(34)` every 2 s).
+
+| Condition | Raw readings | Average |
+| --- | --- | --- |
+| In air (dry) | 3023–3152 | **≈ 3090** |
+| In water, up to the line on the sensor | 849–946 | **≈ 900** |
+| Partly in water | 990–1195 | ≈ 1100 |
+
+**Calibration:** `DRY = 3090`, `WET = 900`. About 2200 steps between dry and wet.
+
+Findings:
+
+- The sensor works. Higher number = drier.
+- Noise in air is about ±60 raw (≈ 3 % of the range). Average about 10 readings per measurement.
+- Insertion depth changes the reading (half in water ≈ 1100, fully in ≈ 900). In the pot, always insert to the same depth, up to the marked line.
+- Values like 1800–2500 appear while the sensor is moved in or out of water, or is still wet. They are transitions, not faults.
+- Air and water are only the extremes. The watering threshold must come from real soil: record the value when the soil needs water and right after watering.
+
+Conversion used in code:
+
+```cpp
+int percent = constrain(map(raw, 3090, 900, 0, 100), 0, 100);
+```
+
+## Step 3 — Float switch (29 Nov 2026) ✅
+
+Wiring: one wire → D18 (GPIO18), other wire → left − (GND), through a screw terminal. `INPUT_PULLUP`, no resistor.
+
+Test sketch: [`prototypes/firmware/float_switch_test/float_switch_test.ino`](../prototypes/firmware/float_switch_test/float_switch_test.ino) (prints only when the state changes).
+
+Result: **works.** The reading changes when the float is moved up and down by hand.
+
+Findings:
+
+- The switch has exactly two states: closed (GPIO18 reads `0` / LOW) and open (`1` / HIGH). It is a reed switch, operated by a magnet in the float. It says only "water above or below this point", not how much water there is.
+- Which state means "tank empty" depends on which way the float sits on its stem. It is set by the mounting, not the wiring: record which reading appears with the float **down** (empty), and use that in the code. Flipping the float on its stem swaps the two states.
+- Measured with the float hanging as in the tank (cable at the top): **float down (tank empty) = `0` (LOW, switch closed)**, **float up (water present) = `1` (HIGH, switch open)**.
+- In code: `bool tankHasWater = digitalRead(18) == HIGH;`
+- Watch out: if the float wire breaks or falls out of the terminal, the pull-up makes the pin read `1` = "water present". That failure would allow pumping, so check the float wiring when assembling the final build. Flipping the float on its stem makes a broken wire read as "empty" instead (safer); if you flip it, swap the two values above.
+- In the watering logic, treat the "empty" state (and any unexpected reading) as **do not pump**.
+
+## Step 4 — Relay and pump (29 Nov 2026) ✅
+
+Wiring (right board, 5 V side): VIN → right +, GND → right −, 470 µF capacitor across the right rails (long leg +). Relay DC+ → right +, DC− → right −, IN → D26 (GPIO26), jumper on H. Relay COM → right +, NO → pump red (screw terminal, row 20). Pump black (row 21) → right −. 1N4148 across the pump: black band on pump red.
+
+Test sketch: [`prototypes/firmware/relay_pump_test/relay_pump_test.ino`](../prototypes/firmware/relay_pump_test/relay_pump_test.ino) (`p` = 2 s, `t` = 10 s).
+
+Notes from wiring: the 470 µF capacitor's legs are longer than the breadboard needs. Bend them so the tips line up with the rail holes, or trim them, keeping the + leg longer (the stripe on the body marks −). The diode can go from row 20 to row 21 or from row 20 to the − rail: both are the pump's − side.
+
+Result: **works.** The relay switches from GPIO26 (3.3 V signal, jumper on H) and the pump runs from 5 V USB through VIN, for 2 s on `p` and 10 s on `t`, and stops on its own.
+
+Findings:
+
+- The pump was always fully under water before starting. Unplug USB first, then take it out of the water.
+- The flow is weak, as expected:
+  - The pump is rated 120 L/h (≈ 33 ml/s) only with no hose and no height to lift. The hose and every centimetre of lift reduce that.
+  - It runs at about 4.7 V on VIN (USB 5 V minus the board's diode), the low end of its 3–5 V range.
+  - For watering a pot this is fine: a small, slow dose is what the watering policy wants.
+- No brownout: the ESP32 did not restart when the pump started (no second `ready` in the Serial Monitor). USB power through VIN with the 470 µF capacitor is enough; no separate pump supply needed.
+- _To record:_ flow in ml per 10 s (pump in the cup, hose into a measuring glass, same height difference as in the final build).
