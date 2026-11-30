@@ -8,11 +8,11 @@
 
 *Render of the actual CAD. [CAD, STL and GLB downloads](models/README.md) · [Electronics, wiring and shopping list](docs/ELECTRONICS.en.md).*
 
-## First app screens
+## App screens — design 02 (multiple pots)
 
-![PlantSignal first app designs](assets/app/app-screens-v1.png)
+![PlantSignal app design 02](assets/app/app-screens-v2.png)
 
-Five initial designs: **My plants, Plant detail, Care assistant, Watering and Plant profile**. The [clickable HTML prototype](prototypes/app/index.html) supports navigation, local profile edits and simulated feedback. [Screens, instructions and verification](docs/DESIGN_PREVIEW.en.md). All data and advice are illustrative; the prototype is not connected to hardware or a provider API.
+Ten screens: **My pots, pot overview, watering mode, statistics, alerts**, a four-step **add-a-pot flow** (scan the QR sticker → Wi-Fi over Bluetooth → plant details → watering mode) and the **care assistant**. Each pot has one of three watering modes: *Automatic* (soil sensor), *Schedule* or *Manual*. The [clickable HTML prototype](prototypes/app/index.html) supports navigation, mode changes with simulated device confirmation, *Water now*, week/month statistics and adding a pot. [Screens, instructions and verification](docs/DESIGN_PREVIEW.en.md). All data and advice are illustrative; the prototype is not connected to hardware, a backend or a provider API. The first single-plant designs are kept as [app-screens-v1.png](assets/app/app-screens-v1.png).
 
 **Team:** Marek Hužvar · Matuš Plško · Richard Sič  
 **Project ID:** `PRJ_999_ST010_ST012_ST024`  

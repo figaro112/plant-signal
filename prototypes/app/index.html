@@ -1,8 +1,120 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PlantSignal · App design</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PlantSignal · App design 02</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#e9eee5;color:#193d31;font-family:Inter,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #94b478;outline-offset:3px}svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.icon{width:22px;height:22px;flex-shrink:0}.stage{min-height:100vh;display:flex;align-items:center;justify-content:center;gap:72px;padding:36px}.intro{width:265px}.wordmark{font-weight:750;letter-spacing:-1.3px;font-size:28px;display:flex;align-items:center;gap:9px}.wordmark .icon{width:32px;height:32px}.eyebrow{font-size:11px;letter-spacing:2px;font-weight:700;color:#718374;text-transform:uppercase}.intro h1{font-size:48px;line-height:1.08;letter-spacing:-2px;margin:24px 0}.intro p{font-size:15px;color:#66796b;line-height:1.7}.preview-nav{display:grid;gap:9px;margin:28px 0}.preview-nav button{border:1px solid #d0dbca;background:transparent;text-align:left;border-radius:12px;padding:11px 14px;color:#385442}.preview-nav button.active{background:#183e30;color:white;border-color:#183e30}.preview-note{font-size:12px!important;border-top:1px solid #cbd7c7;padding-top:20px}.phone{width:390px;height:844px;flex-shrink:0;border:8px solid #142b22;border-radius:45px;background:#fafbf7;box-shadow:0 32px 70px #142d2426,0 4px 10px #142d2420;position:relative;overflow:hidden}.status{height:32px;display:flex;justify-content:space-between;align-items:center;padding:8px 22px 0;font-size:11px;font-weight:700;color:#152b21}.status-right{display:flex;gap:5px;align-items:center}.battery{width:18px;height:8px;border:1px solid #20382a;border-radius:2px;padding:1px;position:relative}.battery:before{content:'';display:block;height:4px;width:12px;background:#20382a;border-radius:1px}.screen{position:absolute;inset:32px 0 68px;overflow-y:auto;scrollbar-width:none;padding:16px 21px 18px;display:none}.screen.active{display:block}.screen::-webkit-scrollbar{display:none}.topline{height:34px;display:flex;align-items:center;justify-content:space-between;margin-bottom:19px}.brand{display:flex;align-items:center;gap:7px;font-size:17px;font-weight:750;letter-spacing:-.6px}.brand .icon{width:24px;height:24px}.icon-button{width:34px;height:34px;border:0;background:#edf2e9;display:grid;place-items:center;border-radius:50%;color:#284b37}.icon-button .icon{width:18px;height:18px}.greeting{font-size:12px;color:#7a897b;margin:0 0 6px}h2{font-size:29px;line-height:1.12;letter-spacing:-1.1px;margin:0 0 7px;font-weight:700}.muted{font-size:12px;color:#7a897b;line-height:1.55;margin:0}.heading-row{display:flex;justify-content:space-between;align-items:center;margin:19px 0 11px}.heading-row h3{font-size:15px;margin:0;letter-spacing:-.35px}.text-button{background:none;border:0;color:#48764d;font-size:11px;font-weight:700;padding:4px}.plant-hero{height:239px;border-radius:24px;position:relative;overflow:hidden;background:#dfdfce;margin-top:18px;border:0;display:block;width:100%;text-align:left;padding:0;color:inherit}.plant-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 53%}.hero-bottom{position:absolute;bottom:0;left:0;right:0;padding:30px 17px 14px;background:linear-gradient(transparent,#0d251ab8);color:white}.hero-bottom strong{font-size:22px;letter-spacing:-.6px;display:block}.hero-bottom span{font-size:10px;opacity:.85}.hero-badge{position:absolute;top:14px;left:14px;padding:6px 9px;border-radius:20px;background:#fcfff4e6;backdrop-filter:blur(10px);display:flex;align-items:center;gap:5px;font-size:9px;font-weight:700;color:#254a35}.hero-badge .icon{width:12px;height:12px}.hero-arrow{position:absolute;right:14px;bottom:20px;width:28px;height:28px;border-radius:50%;background:#ffffff30;display:grid;place-items:center}.hero-arrow .icon{width:15px;height:15px}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.metric{border:1px solid #e4eade;border-radius:17px;padding:12px;background:white;min-height:95px}.metric-label{font-size:10px;color:#839180;display:flex;gap:5px;align-items:center}.metric-label .icon{width:13px;height:13px}.metric-value{font-size:28px;letter-spacing:-1px;margin-top:9px;line-height:1}.metric-value small{font-size:12px;color:#92a08d;letter-spacing:0}.metric-foot{font-size:9px;color:#7c8f77;margin-top:6px}.status-value{font-size:18px;letter-spacing:-.5px;margin-top:15px}.small-dot{width:5px;height:5px;background:#6b9851;border-radius:50%;display:inline-block;margin-right:4px}.watering-card{margin-top:13px;border-radius:18px;background:#eaf0de;display:flex;align-items:center;gap:12px;padding:14px}.round-icon{width:38px;height:38px;border-radius:12px;background:#dce9cb;display:grid;place-items:center;flex-shrink:0}.round-icon .icon{width:19px;height:19px}.watering-card strong{display:block;font-size:12px;margin-bottom:4px}.watering-card p{font-size:10px;color:#6d7d61;margin:0;line-height:1.4}.watering-card button{margin-left:auto;background:none;border:0;color:#486542}.bottom-nav{position:absolute;bottom:0;left:0;right:0;height:68px;background:#fafbf7f5;border-top:1px solid #e6ebdf;display:flex;align-items:center;justify-content:space-around;padding:4px 11px 8px}.bottom-nav button{border:0;background:transparent;color:#9aa695;display:flex;align-items:center;flex-direction:column;gap:4px;font-size:9px;padding:5px 12px;border-radius:12px}.bottom-nav button .icon{width:20px;height:20px}.bottom-nav button.active{color:#28553a;background:#eaf0e3}.subhead{font-size:12px;font-weight:600}.back{display:flex;align-items:center;gap:9px;background:transparent;border:0;padding:0;color:#284d36;font-size:12px}.back .icon{width:19px;height:19px}.pill{font-size:9px;font-weight:650;padding:6px 9px;border-radius:20px;background:#eaf1df;color:#577644}.plant-title{margin-top:8px;display:flex;justify-content:space-between;align-items:center}.plant-title h2{font-size:31px}.latin{font-style:italic;font-size:12px;color:#84917c;margin:0}.plant-image-detail{height:185px;margin:17px 0 0;overflow:hidden;border-radius:22px;background:#e5e3d8}.plant-image-detail img{height:100%;width:100%;object-fit:cover;object-position:50% 52%}.mini-line{display:flex;justify-content:space-between;margin-top:10px;font-size:9px;color:#8b9a83}.chart{margin-top:14px;border:1px solid #e5eadf;border-radius:19px;padding:13px 13px 10px;background:white}.chart-top{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:650}.chart-top span{font-size:9px;color:#84937a;font-weight:400}.chart svg{display:block;height:88px;width:100%;margin-top:5px}.chart-axis{display:flex;justify-content:space-between;font-size:8px;color:#9aa58f}.primary{width:100%;border:0;border-radius:15px;color:white;background:#204a34;height:46px;font-size:12px;font-weight:650;display:flex;justify-content:center;gap:7px;align-items:center}.primary .icon{width:16px;height:16px}.secondary{width:100%;border:1px solid #dae4d1;border-radius:14px;color:#49633d;background:#f6f9f0;height:42px;font-size:11px;font-weight:600}.action-space{margin-top:16px}.section-title{font-size:21px;letter-spacing:-.6px;line-height:1.2;margin:8px 0}.subtitle{font-size:11px;line-height:1.55;color:#7b8c71;margin:0}.photo-upload{height:120px;border-radius:18px;background:#e8e8dd;position:relative;margin-top:15px;overflow:hidden}.photo-upload img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;opacity:.9}.photo-upload label{position:absolute;right:10px;bottom:10px;background:#fffdf4ed;display:flex;gap:5px;align-items:center;border-radius:10px;padding:7px 9px;font-size:9px;font-weight:650;cursor:pointer}.photo-upload .icon{width:12px;height:12px}.question{width:100%;resize:none;background:white;border:1px solid #e0e8d8;border-radius:14px;padding:12px;font-size:11px;line-height:1.5;height:64px;color:#35523c;margin:11px 0 9px}.assistant-answer{background:#edf3e4;border:1px solid #e2ebd8;border-radius:18px;padding:14px;margin-top:14px}.answer-title{display:flex;gap:7px;align-items:center;font-size:12px;font-weight:700}.answer-title .icon{width:18px;height:18px}.answer-label{font-size:8px;text-transform:uppercase;letter-spacing:1px;color:#849873;margin:5px 0 9px}.assistant-answer p{font-size:11px;color:#57704a;line-height:1.6;margin:0}.assistant-answer ul{padding-left:15px;font-size:10px;color:#57704a;line-height:1.65;margin:8px 0 0}.context-row{display:flex;gap:6px;margin-top:12px}.context-row span{font-size:9px;padding:5px 7px;border-radius:8px;background:#eff3e9;color:#68805b}.water-hero{height:150px;display:flex;align-items:center;justify-content:center;gap:28px;background:#edf3e5;border-radius:21px;margin:17px 0 14px}.tank{width:68px;height:100px;border:2px solid #b2c1a7;border-radius:16px 16px 20px 20px;position:relative;background:#fbfff1;overflow:hidden}.tank:before{content:'';position:absolute;bottom:0;left:0;right:0;height:65%;background:#aacdc4;border-top:3px solid #80aaa0}.tank:after{content:'';position:absolute;left:10px;top:13px;width:6px;height:64px;border-radius:5px;background:#ffffff70}.water-copy strong{font-size:23px;letter-spacing:-.7px;display:block;margin-bottom:8px}.water-copy p{font-size:10px;color:#7c9270;margin:0 0 6px}.water-copy span{font-size:9px;color:#577c47;display:flex;align-items:center;gap:4px}.water-copy .icon{width:11px;height:11px}.setting-group{border:1px solid #e2e9da;border-radius:18px;background:white;padding:0 13px;margin-top:12px}.setting-row{display:flex;align-items:center;justify-content:space-between;min-height:53px;border-bottom:1px solid #edf0e8;font-size:11px}.setting-row:last-child{border:0}.setting-row small{font-size:9px;color:#8c9c80;display:block;margin-top:4px}.setting-row strong{font-weight:650;font-size:11px}.setting-row .icon{height:15px;width:15px}.switch{width:36px;height:21px;border:0;background:#6a8a4a;border-radius:20px;position:relative;padding:0}.switch:after{content:'';position:absolute;right:3px;top:3px;width:15px;height:15px;background:white;border-radius:50%;transition:.2s}.switch[aria-checked=false]{background:#c4cebc}.switch[aria-checked=false]:after{right:18px}.timeline{border-left:1px solid #d5e0cc;margin:16px 0 0 7px;padding-left:18px}.event{position:relative;margin-bottom:15px}.event:before{content:'';position:absolute;left:-22px;top:3px;border-radius:50%;width:6px;height:6px;background:#91a87c;border:2px solid #fafbf7}.event strong{display:block;font-size:11px}.event p{font-size:9px;color:#8c9b80;margin:5px 0 0}.field{display:block;font-size:10px;color:#778b69;margin-top:17px;font-weight:600}.field input,.field select{display:block;width:100%;margin-top:7px;border:1px solid #dfe7d5;background:white;border-radius:13px;padding:13px;color:#325137;font-size:12px}.profile-photo{height:118px;border-radius:19px;overflow:hidden;margin-top:17px}.profile-photo img{height:100%;width:100%;object-fit:cover;object-position:50% 35%}.toast{position:absolute;left:20px;right:20px;bottom:82px;background:#173d2ff2;color:#fff;padding:13px 16px;font-size:10px;line-height:1.5;border-radius:14px;box-shadow:0 5px 20px #12332133;z-index:5;display:none}.toast.show{display:block}.sample-tag{font-size:8px;color:#8a9a7e;margin-top:9px}.notification-sheet{position:absolute;inset:94px 16px auto;background:#fffef9;border:1px solid #dce6d2;border-radius:20px;padding:18px;box-shadow:0 15px 35px #12312235;z-index:6;display:none}.notification-sheet.open{display:block}.notification-sheet h3{font-size:16px;margin:0 0 17px}.notification-sheet p{font-size:11px;color:#718465;line-height:1.65}.notification-sheet button{float:right}.footer-mark{height:4px;width:100px;position:absolute;bottom:4px;left:calc(50% - 50px);background:#1e3529;border-radius:3px;z-index:9}.export .intro{display:none}.export .stage{display:block;padding:0;min-height:0}.export{background:transparent}.export .phone{box-shadow:none}.low-water .tank:before{height:10%;background:#d6b77d}.low-water .water-copy span{color:#a47737}
-@media(max-width:780px){.stage{gap:24px;flex-direction:column;padding:20px}.intro{width:390px;max-width:100%}.intro h1,.intro p:not(.preview-note){display:none}.preview-nav{display:flex;flex-wrap:wrap;margin:12px 0}.preview-nav button{font-size:11px;padding:8px}.preview-note{font-size:10px!important;margin:10px 0}.phone{max-width:100%}}
+*{box-sizing:border-box}body{margin:0;background:#e9eee5;color:#193d31;font-family:Inter,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #94b478;outline-offset:3px}svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.icon{width:22px;height:22px;flex-shrink:0}.stage{min-height:100vh;display:flex;align-items:center;justify-content:center;gap:72px;padding:36px}.intro{width:265px}.wordmark{font-weight:750;letter-spacing:-1.3px;font-size:28px;display:flex;align-items:center;gap:9px}.wordmark .icon{width:32px;height:32px}.eyebrow{font-size:13px;letter-spacing:2px;font-weight:700;color:#5e6d61;text-transform:uppercase}.intro h1{font-size:48px;line-height:1.08;letter-spacing:-2px;margin:24px 0}.intro p{font-size:15px;color:#5d6e61;line-height:1.7}.preview-nav{display:grid;gap:9px;margin:28px 0}.preview-nav button{border:1px solid #d0dbca;background:transparent;text-align:left;border-radius:12px;padding:11px 14px;color:#385442}.preview-nav button.active{background:#183e30;color:white;border-color:#183e30}.preview-note{font-size:14px!important;border-top:1px solid #cbd7c7;padding-top:20px}.phone{width:390px;height:844px;flex-shrink:0;border:8px solid #142b22;border-radius:45px;background:#fafbf7;box-shadow:0 32px 70px #142d2426,0 4px 10px #142d2420;position:relative;overflow:hidden}.status{height:32px;display:flex;justify-content:space-between;align-items:center;padding:8px 22px 0;font-size:13px;font-weight:700;color:#152b21}.status-right{display:flex;gap:5px;align-items:center}.battery{width:18px;height:8px;border:1px solid #20382a;border-radius:2px;padding:1px;position:relative}.battery:before{content:'';display:block;height:4px;width:12px;background:#20382a;border-radius:1px}.screen{position:absolute;inset:32px 0 68px;overflow-y:auto;scrollbar-width:none;padding:16px 21px 18px;display:none}.screen.active{display:block}.screen::-webkit-scrollbar{display:none}.topline{height:34px;display:flex;align-items:center;justify-content:space-between;margin-bottom:19px}.brand{display:flex;align-items:center;gap:7px;font-size:17px;font-weight:750;letter-spacing:-.6px}.brand .icon{width:24px;height:24px}.icon-button{width:34px;height:34px;border:0;background:#edf2e9;display:grid;place-items:center;border-radius:50%;color:#284b37}.icon-button .icon{width:18px;height:18px}.greeting{font-size:14px;color:#5f6c60;margin:0 0 6px}h2{font-size:29px;line-height:1.12;letter-spacing:-1.1px;margin:0 0 7px;font-weight:700}.muted{font-size:14px;color:#5f6c60;line-height:1.55;margin:0}.heading-row{display:flex;justify-content:space-between;align-items:center;margin:19px 0 11px}.heading-row h3{font-size:15px;margin:0;letter-spacing:-.35px}.text-button{background:none;border:0;color:#48764d;font-size:13px;font-weight:700;padding:4px}.plant-hero{height:239px;border-radius:24px;position:relative;overflow:hidden;background:#dfdfce;margin-top:18px;border:0;display:block;width:100%;text-align:left;padding:0;color:inherit}.plant-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 53%}.hero-bottom{position:absolute;bottom:0;left:0;right:0;padding:30px 17px 14px;background:linear-gradient(transparent,#0d251ab8);color:white}.hero-bottom strong{font-size:22px;letter-spacing:-.6px;display:block}.hero-bottom span{font-size:12px;opacity:.85}.hero-badge{position:absolute;top:14px;left:14px;padding:6px 9px;border-radius:20px;background:#fcfff4e6;backdrop-filter:blur(10px);display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#254a35}.hero-badge .icon{width:12px;height:12px}.hero-arrow{position:absolute;right:14px;bottom:20px;width:28px;height:28px;border-radius:50%;background:#ffffff30;display:grid;place-items:center}.hero-arrow .icon{width:15px;height:15px}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.metric{border:1px solid #e4eade;border-radius:17px;padding:12px;background:white;min-height:95px}.metric-label{font-size:12px;color:#606c5e;display:flex;gap:5px;align-items:center}.metric-label .icon{width:13px;height:13px}.metric-value{font-size:28px;letter-spacing:-1px;margin-top:9px;line-height:1}.metric-value small{font-size:14px;color:#5f6d5a;letter-spacing:0}.metric-foot{font-size:11px;color:#5f6e5b;margin-top:6px}.status-value{font-size:18px;letter-spacing:-.5px;margin-top:15px}.small-dot{width:5px;height:5px;background:#6b9851;border-radius:50%;display:inline-block;margin-right:4px}.watering-card{margin-top:13px;border-radius:18px;background:#eaf0de;display:flex;align-items:center;gap:12px;padding:14px}.round-icon{width:38px;height:38px;border-radius:12px;background:#dce9cb;display:grid;place-items:center;flex-shrink:0}.round-icon .icon{width:19px;height:19px}.watering-card strong{display:block;font-size:14px;margin-bottom:4px}.watering-card p{font-size:12px;color:#606f56;margin:0;line-height:1.4}.watering-card button{margin-left:auto;background:none;border:0;color:#486542}.bottom-nav{position:absolute;bottom:0;left:0;right:0;height:68px;background:#fafbf7f5;border-top:1px solid #e6ebdf;display:flex;align-items:center;justify-content:space-around;padding:4px 11px 8px}.bottom-nav button{border:0;background:transparent;color:#626e5d;display:flex;align-items:center;flex-direction:column;gap:4px;font-size:11px;padding:5px 12px;border-radius:12px}.bottom-nav button .icon{width:20px;height:20px}.bottom-nav button.active{color:#28553a;background:#eaf0e3}.subhead{font-size:14px;font-weight:600}.back{display:flex;align-items:center;gap:9px;background:transparent;border:0;padding:0;color:#284d36;font-size:14px}.back .icon{width:19px;height:19px}.pill{font-size:11px;font-weight:650;padding:6px 9px;border-radius:20px;background:#eaf1df;color:#527040}.plant-title{margin-top:8px;display:flex;justify-content:space-between;align-items:center}.plant-title h2{font-size:31px}.latin{font-style:italic;font-size:14px;color:#616b5a;margin:0}.plant-image-detail{height:185px;margin:17px 0 0;overflow:hidden;border-radius:22px;background:#e5e3d8}.plant-image-detail img{height:100%;width:100%;object-fit:cover;object-position:50% 52%}.mini-line{display:flex;justify-content:space-between;margin-top:10px;font-size:11px;color:#606d59}.chart{margin-top:14px;border:1px solid #e5eadf;border-radius:19px;padding:13px 13px 10px;background:white}.chart-top{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:650}.chart-top span{font-size:11px;color:#616d59;font-weight:400}.chart svg{display:block;height:88px;width:100%;margin-top:5px}.chart-axis{display:flex;justify-content:space-between;font-size:11px;color:#626d57}.primary{width:100%;border:0;border-radius:15px;color:white;background:#204a34;height:46px;font-size:14px;font-weight:650;display:flex;justify-content:center;gap:7px;align-items:center}.primary .icon{width:16px;height:16px}.secondary{width:100%;border:1px solid #dae4d1;border-radius:14px;color:#49633d;background:#f6f9f0;height:42px;font-size:13px;font-weight:600}.action-space{margin-top:16px}.section-title{font-size:21px;letter-spacing:-.6px;line-height:1.2;margin:8px 0}.subtitle{font-size:13px;line-height:1.55;color:#606d58;margin:0}.photo-upload{height:120px;border-radius:18px;background:#e8e8dd;position:relative;margin-top:15px;overflow:hidden}.photo-upload img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;opacity:.9}.photo-upload label{position:absolute;right:10px;bottom:10px;background:#fffdf4ed;display:flex;gap:5px;align-items:center;border-radius:10px;padding:7px 9px;font-size:11px;font-weight:650;cursor:pointer}.photo-upload .icon{width:12px;height:12px}.question{width:100%;resize:none;background:white;border:1px solid #e0e8d8;border-radius:14px;padding:12px;font-size:13px;line-height:1.5;height:64px;color:#35523c;margin:11px 0 9px}.assistant-answer{background:#edf3e4;border:1px solid #e2ebd8;border-radius:18px;padding:14px;margin-top:14px}.answer-title{display:flex;gap:7px;align-items:center;font-size:14px;font-weight:700}.answer-title .icon{width:18px;height:18px}.answer-label{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#5e6e51;margin:5px 0 9px}.assistant-answer p{font-size:13px;color:#57704a;line-height:1.6;margin:0}.assistant-answer ul{padding-left:15px;font-size:12px;color:#57704a;line-height:1.65;margin:8px 0 0}.context-row{display:flex;gap:6px;margin-top:12px}.context-row span{font-size:11px;padding:5px 7px;border-radius:8px;background:#eff3e9;color:#596e4e}.water-hero{height:150px;display:flex;align-items:center;justify-content:center;gap:28px;background:#edf3e5;border-radius:21px;margin:17px 0 14px}.tank{width:68px;height:100px;border:2px solid #b2c1a7;border-radius:16px 16px 20px 20px;position:relative;background:#fbfff1;overflow:hidden}.tank:before{content:'';position:absolute;bottom:0;left:0;right:0;height:65%;background:#aacdc4;border-top:3px solid #80aaa0}.tank:after{content:'';position:absolute;left:10px;top:13px;width:6px;height:64px;border-radius:5px;background:#ffffff70}.water-copy strong{font-size:23px;letter-spacing:-.7px;display:block;margin-bottom:8px}.water-copy p{font-size:12px;color:#5c6d53;margin:0 0 6px}.water-copy span{font-size:11px;color:#507241;display:flex;align-items:center;gap:4px}.water-copy .icon{width:11px;height:11px}.setting-group{border:1px solid #e2e9da;border-radius:18px;background:white;padding:0 13px;margin-top:12px}.setting-row{display:flex;align-items:center;justify-content:space-between;min-height:53px;border-bottom:1px solid #edf0e8;font-size:13px}.setting-row:last-child{border:0}.setting-row small{font-size:11px;color:#616f56;display:block;margin-top:4px}.setting-row strong{font-weight:650;font-size:13px}.setting-row .icon{height:15px;width:15px}.switch{width:36px;height:21px;border:0;background:#6a8a4a;border-radius:20px;position:relative;padding:0}.switch:after{content:'';position:absolute;right:3px;top:3px;width:15px;height:15px;background:white;border-radius:50%;transition:.2s}.switch[aria-checked=false]{background:#c4cebc}.switch[aria-checked=false]:after{right:18px}.timeline{border-left:1px solid #d5e0cc;margin:16px 0 0 7px;padding-left:18px}.event{position:relative;margin-bottom:15px}.event:before{content:'';position:absolute;left:-22px;top:3px;border-radius:50%;width:6px;height:6px;background:#91a87c;border:2px solid #fafbf7}.event strong{display:block;font-size:13px}.event p{font-size:11px;color:#616e56;margin:5px 0 0}.field{display:block;font-size:12px;color:#5e6e53;margin-top:17px;font-weight:600}.field input,.field select{display:block;width:100%;margin-top:7px;border:1px solid #dfe7d5;background:white;border-radius:13px;padding:13px;color:#325137;font-size:14px}.profile-photo{height:118px;border-radius:19px;overflow:hidden;margin-top:17px}.profile-photo img{height:100%;width:100%;object-fit:cover;object-position:50% 35%}.toast{position:absolute;left:20px;right:20px;bottom:82px;background:#173d2ff2;color:#fff;padding:13px 16px;font-size:12px;line-height:1.5;border-radius:14px;box-shadow:0 5px 20px #12332133;z-index:5;display:none}.toast.show{display:block}.sample-tag{font-size:11px;color:#5f6c55;margin-top:9px}.notification-sheet{position:absolute;inset:94px 16px auto;background:#fffef9;border:1px solid #dce6d2;border-radius:20px;padding:18px;box-shadow:0 15px 35px #12312235;z-index:6;display:none}.notification-sheet.open{display:block}.notification-sheet h3{font-size:16px;margin:0 0 17px}.notification-sheet p{font-size:13px;color:#5d6d53;line-height:1.65}.notification-sheet button{float:right}.footer-mark{height:4px;width:100px;position:absolute;bottom:4px;left:calc(50% - 50px);background:#1e3529;border-radius:3px;z-index:9}.export .intro{display:none}.export .stage{display:block;padding:0;min-height:0}.export{background:transparent}.export .phone{box-shadow:none}.low-water .tank:before{height:10%;background:#d6b77d}.low-water .water-copy span{color:#85612d}
+@media(max-width:780px){.stage{gap:24px;flex-direction:column;padding:20px}.intro{width:390px;max-width:100%}.intro h1,.intro p:not(.preview-note){display:none}.preview-nav{display:flex;flex-wrap:wrap;margin:12px 0}.preview-nav button{font-size:13px;padding:8px}.preview-note{font-size:12px!important;margin:10px 0}.phone{max-width:100%}}
+/* ---------- design 02 additions ---------- */
+.screen{padding-bottom:26px}
+.bottom-nav{justify-content:space-evenly}.bottom-nav button{position:relative;min-width:76px}
+.nav-badge{position:absolute;top:2px;right:20px;min-width:14px;height:14px;border-radius:8px;background:#c4862f;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 3px}
+.summary-row{display:flex;gap:8px;margin:16px 0 4px}.summary{flex:1;border-radius:15px;background:#eef3e7;padding:10px 11px}.summary b{display:block;font-size:19px;letter-spacing:-.6px}.summary span{font-size:11px;color:#5e6e56}.summary.warn{background:#f7efdf}.summary.warn b{color:#8f6220}
+.attention{display:flex;gap:11px;align-items:center;border:1px solid #eedcb8;background:#fbf4e6;border-radius:17px;padding:12px;margin-top:12px;width:100%;text-align:left;color:inherit}.attention .round-icon{background:#f3e2bf;color:#895f1f}.attention strong{font-size:13.5px;display:block}.attention p{margin:3px 0 0;font-size:11.5px;color:#7a6647;line-height:1.4}.attention>.icon{margin-left:auto;width:16px;height:16px;color:#81663a}
+.pot-card{display:grid;grid-template-columns:78px 1fr;gap:12px;width:100%;text-align:left;border:1px solid #e4eade;background:white;border-radius:21px;padding:9px 12px 9px 9px;margin-bottom:10px;color:inherit;position:relative}
+.pot-thumb{width:78px;height:86px;border-radius:15px;overflow:hidden;background:#e5e3d8}.pot-thumb img{width:100%;height:100%;object-fit:cover;object-position:36% 62%;transform:scale(1.55);transform-origin:40% 60%}
+.pot-head{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}.pot-name{font-size:15px;font-weight:700;letter-spacing:-.4px}.pot-sub{font-size:11.5px;color:#626e5d;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}.pill{white-space:nowrap}
+.moist{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:11px;color:#5e6c5a}.moist b{font-size:14px;color:#193d31;min-width:18px}.bar{flex:1;height:5px;border-radius:5px;background:#edf1e7;overflow:hidden}.bar i{display:block;height:100%;border-radius:5px;background:#6b9851}.bar.dry i{background:#c99a4e}
+.chips{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap}.chip{font-size:11px;font-weight:600;padding:4px 7px;border-radius:8px;background:#eff3e9;color:#56704c;display:inline-flex;gap:4px;align-items:center}.chip .icon{width:11px;height:11px}.chip.warn{background:#f6ecd8;color:#8b601d}.chip.off{background:#eeefeb;color:#646a62}
+.pill.warn{background:#f6ecd8;color:#8b601d}.pill.off{background:#eceeea;color:#636c62}.pill.dry{background:#f6ecd8;color:#8b601d}
+.add-card{width:100%;border:1.5px dashed #c9d7c0;background:transparent;border-radius:21px;height:62px;display:flex;align-items:center;justify-content:center;gap:9px;color:#3f6a48;font-size:14px;font-weight:650}.add-card .icon{width:18px;height:18px}
+.title-row{display:flex;justify-content:space-between;align-items:center;margin-top:4px}.title-row h2{font-size:29px;margin:0}
+.pot-hero{height:138px;margin:14px 0 0;overflow:hidden;border-radius:22px;background:#e5e3d8;position:relative}.pot-hero img{height:100%;width:100%;object-fit:cover;object-position:50% 60%}
+.seg{display:flex;background:#edf2e9;border-radius:14px;padding:3px;margin:14px 0 2px;position:sticky;top:-16px;z-index:3}.seg button{flex:1;border:0;background:transparent;height:32px;border-radius:11px;font-size:13px;font-weight:650;color:#5c6d56}.seg button.on{background:white;color:#1d4332;box-shadow:0 1px 4px #1a3d2a1a}
+.panel{display:none}.panel.on{display:block}
+.device-row{display:flex;align-items:center;gap:10px;margin-top:12px;border:1px solid #e4eade;border-radius:16px;background:white;padding:11px 12px;font-size:12px}.device-row .icon{width:16px;height:16px;color:#56704e}.device-row b{font-size:13px}.device-row span{color:#626e5d}.device-row .right{margin-left:auto;font-size:11px}
+.label-up{font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:#5f6d56;font-weight:700;margin:18px 0 8px}
+.mode-list{display:grid;gap:8px}.mode-opt{display:grid;grid-template-columns:36px 1fr 18px;gap:11px;align-items:center;width:100%;text-align:left;border:1.5px solid #e2e9da;background:white;border-radius:17px;padding:11px 12px;color:inherit}.mode-opt .round-icon{width:36px;height:36px;border-radius:11px;background:#eef3e7}.mode-opt .round-icon .icon{width:18px;height:18px}.mode-opt strong{font-size:14px;display:block}.mode-opt small{font-size:11.5px;color:#626e5d;display:block;margin-top:3px;line-height:1.35}.radio{width:18px;height:18px;border-radius:50%;border:1.5px solid #c3cfba}.mode-opt.on{border-color:#3e6b45;background:#f4f8ee}.mode-opt.on .round-icon{background:#204a34;color:white}.mode-opt.on .radio{border:5px solid #2f5d3c}
+.sync{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#526f45;margin:10px 2px 0}.sync .dot{width:6px;height:6px;border-radius:50%;background:#6b9851}.sync.pending{color:#895f1f}.sync.pending .dot{background:#d1a04b;animation:blink 1s infinite}@keyframes blink{50%{opacity:.3}}
+.stepper{display:flex;align-items:center;gap:8px}.stepper button{width:26px;height:26px;border-radius:9px;border:1px solid #dce5d3;background:#f6f9f1;color:#355a3f;font-size:14px;line-height:1;padding:0}.stepper b{min-width:44px;text-align:center;font-size:14px}
+.days{display:flex;gap:5px;padding:12px 0 2px}.days button{flex:1;height:30px;border-radius:10px;border:1px solid #dce5d3;background:white;font-size:12px;font-weight:650;color:#5f6e58;padding:0}.days button.on{background:#204a34;border-color:#204a34;color:white}
+.time-input{border:1px solid #dce5d3;border-radius:9px;padding:5px 8px;font-size:14px;color:#244a34;background:#f6f9f1;width:86px}
+.note{font-size:11.5px;color:#606d58;line-height:1.5;margin:10px 2px 0}.note.warn{color:#8b601d}
+.water-now{margin-top:12px;border-radius:19px;background:#eaf0de;padding:14px}.water-now .top{display:flex;align-items:center;gap:11px;margin-bottom:12px}.water-now strong{font-size:14px;display:block}.water-now p{font-size:11.5px;color:#606f56;margin:3px 0 0}.water-now .stepper{margin-left:auto}
+.primary:disabled{background:#c4cfbd;cursor:not-allowed}
+.tank-row{display:flex;align-items:center;gap:12px;margin-top:12px;border:1px solid #e4eade;border-radius:17px;background:white;padding:10px 12px}.mini-tank{width:24px;height:36px;border:1.5px solid #b2c1a7;border-radius:6px 6px 8px 8px;position:relative;overflow:hidden;background:#fbfff1;flex-shrink:0}.mini-tank i{position:absolute;left:0;right:0;bottom:0;height:68%;background:#aacdc4}.mini-tank.low i{height:12%;background:#d6b77d}.tank-row strong{font-size:13.5px;display:block}.tank-row small{font-size:11px;color:#626e5d;display:block;margin-top:3px;line-height:1.4}
+.period{display:flex;justify-content:space-between;align-items:center;margin:16px 0 10px}.period h3{font-size:15px;margin:0;letter-spacing:-.3px}.mini-seg{display:flex;background:#edf2e9;border-radius:10px;padding:2px}.mini-seg button{border:0;background:transparent;font-size:11.5px;font-weight:650;color:#5c6d56;padding:5px 10px;border-radius:8px}.mini-seg button.on{background:white;color:#1d4332}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tile{border:1px solid #e4eade;border-radius:16px;background:white;padding:11px 12px}.tile span{font-size:11px;color:#606c5e}.tile b{display:block;font-size:22px;letter-spacing:-.8px;margin-top:6px;line-height:1}.tile b small{font-size:12px;color:#5f6d5a;letter-spacing:0;font-weight:500}.tile em{font-style:normal;font-size:11px;color:#5f6e5b;display:block;margin-top:5px}
+.chart .legend{display:flex;gap:10px;font-size:11px;color:#616d59;margin-top:6px}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.chart svg.tall{height:112px}.empty{border:1px dashed #d4dfcb;border-radius:17px;padding:22px 16px;text-align:center;font-size:12.5px;color:#5f6e58;line-height:1.55;margin-top:12px}
+.ev-list{margin-top:4px}.ev{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #edf0e8}.ev:last-child{border:0}.ev .ico{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;background:#eef3e7;color:#4b7444;flex-shrink:0}.ev .ico .icon{width:14px;height:14px}.ev .ico.warn{background:#f6ecd8;color:#895f1f}.ev .ico.off{background:#eeefeb;color:#656c64}.ev strong{font-size:13px;display:block}.ev p{font-size:11px;color:#616e56;margin:3px 0 0}
+.steps{display:flex;gap:5px;align-items:center}.steps i{width:18px;height:4px;border-radius:3px;background:#dbe4d3}.steps i.on{background:#2f5d3c}
+.viewfinder{height:300px;border-radius:26px;background:radial-gradient(circle at 50% 45%,#40564a,#17271f);margin-top:16px;position:relative;overflow:hidden;display:grid;place-items:center}
+.vf-frame{width:176px;height:176px;position:relative}.vf-frame:before,.vf-frame:after,.vf-frame i:before,.vf-frame i:after{content:'';position:absolute;width:34px;height:34px;border:4px solid #d8f0b8}.vf-frame:before{top:0;left:0;border-right:0;border-bottom:0;border-radius:14px 0 0 0}.vf-frame:after{top:0;right:0;border-left:0;border-bottom:0;border-radius:0 14px 0 0}.vf-frame i:before{bottom:0;left:0;border-right:0;border-top:0;border-radius:0 0 0 14px}.vf-frame i:after{bottom:0;right:0;border-left:0;border-top:0;border-radius:0 0 14px 0}
+.vf-sticker{position:absolute;inset:26px;background:#f6f2ea;border-radius:12px;padding:12px;display:grid;place-items:center;box-shadow:0 8px 24px #0005;transform:rotate(-4deg)}.vf-sticker svg{width:100%;height:100%;stroke:none}
+.vf-scan{position:absolute;left:18px;right:18px;height:2px;background:#bfe59a;box-shadow:0 0 12px #bfe59a;top:30%;animation:scan 2.2s ease-in-out infinite alternate}@keyframes scan{to{top:72%}}
+.vf-hint{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:12px;color:#d6e3cf}
+.found{display:flex;gap:12px;align-items:center;border-radius:18px;background:#eaf0de;padding:13px;margin-top:16px}.found .round-icon{background:#204a34;color:#fff}.found strong{font-size:14.5px;display:block}.found p{font-size:11.5px;color:#5c6e53;margin:3px 0 0}
+.checklist{margin:12px 0 0;padding:0;list-style:none}.checklist li{display:flex;gap:8px;align-items:center;font-size:12.5px;color:#4e6a49;padding:5px 0}.checklist .icon{width:14px;height:14px;color:#4c743b}.checklist li.wait{color:#626d57}.checklist li.wait .icon{color:#c3cdb9}
+.net{display:flex;align-items:center;gap:10px;min-height:44px;border-bottom:1px solid #edf0e8;font-size:13.5px;width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left;color:inherit;padding:0}.net:last-child{border-bottom:0}.net .icon{width:16px;height:16px;color:#56704e}.net small{margin-left:auto;font-size:11px;color:#626d57}.net .radio{margin-left:8px}.net.on .radio{border:5px solid #2f5d3c}
+.field input[type=password]{letter-spacing:2px}
+.alert-row{display:flex;gap:11px;align-items:center;width:100%;text-align:left;border:1px solid #e4eade;background:white;border-radius:17px;padding:11px 12px;margin-bottom:8px;color:inherit}.alert-row .ico{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#eef3e7;color:#4b7444;flex-shrink:0}.alert-row .ico.warn{background:#f6ecd8;color:#895f1f}.alert-row .ico.off{background:#eeefeb;color:#656c64}.alert-row strong{font-size:13.5px;display:block}.alert-row p{font-size:11.5px;color:#626e5d;margin:3px 0 0;line-height:1.35}.alert-row>.icon{margin-left:auto;width:15px;height:15px;color:#626e5d}
+.danger{width:100%;border:0;background:none;color:#a0543b;font-size:13px;font-weight:650;margin-top:12px;padding:8px}
+.thumb-mini{width:30px;height:30px;border-radius:9px;overflow:hidden;flex-shrink:0}.thumb-mini img{width:100%;height:100%;object-fit:cover;object-position:40% 60%;transform:scale(1.6)}
+
+/* ---------- UX fixes: ranges, next watering, apply bar, tap targets ---------- */
+.phone{--tr:#e4e9df;--bd:#c6ddb4}
+.context-row{flex-wrap:wrap}.context-row span{white-space:nowrap}
+.bar{position:relative;overflow:visible;height:8px;background:var(--tr)}.bar .band{position:absolute;top:0;bottom:0;background:var(--bd);border-radius:5px}.bar .mk{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#3f7a35;border:2px solid #fff;box-shadow:0 0 0 1px #0002}.bar.dry .mk{background:#b57a1f}.bar.wet .mk{background:#2f7fa3}
+.moist{gap:9px}.moist b{min-width:20px}.mword{font-size:13px;font-weight:700;color:#3f6e33;white-space:nowrap}.mword.dry{color:#8a5c14}.mword.wet{color:#256c8c}
+.next-line{display:flex;align-items:center;gap:5px;font-size:13px;color:#4d5e49;margin-top:8px;font-weight:600}.next-line .icon{width:14px;height:14px}
+.watering-card .last2{margin-top:4px!important;opacity:.85}
+.next-box{display:flex;gap:10px;align-items:flex-start;margin-top:12px;border-radius:16px;background:#eaf0de;padding:12px 13px}.next-box .icon{width:18px;height:18px;margin-top:1px;color:#2f5d3c}.next-box b{display:block;font-size:13px}.next-box span{display:block;font-size:13px;color:#4f6046;margin-top:3px;line-height:1.4}
+.cur-tag{font-size:12px;font-weight:700;padding:2px 7px;border-radius:7px;background:#eceee8;color:#55624f;margin-left:5px;vertical-align:1px}
+.slider-row{display:block!important;padding:13px 0 11px}.sl-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.sl-head strong{white-space:nowrap}.sl-scale{display:flex;justify-content:space-between;font-size:13px;color:#55664f;margin-top:2px}
+.range{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;margin:8px 0 0;padding:0}
+.range::-webkit-slider-runnable-track{height:10px;border-radius:6px;background:linear-gradient(to right,var(--tr) var(--lo),var(--bd) var(--lo),var(--bd) var(--hi),var(--tr) var(--hi))}
+.range::-moz-range-track{height:10px;border-radius:6px;background:linear-gradient(to right,var(--tr) var(--lo),var(--bd) var(--lo),var(--bd) var(--hi),var(--tr) var(--hi))}
+.range::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#204a34;border:4px solid #fff;box-shadow:0 1px 6px #0003;margin-top:-10px;cursor:grab}
+.range::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#204a34;border:4px solid #fff;box-shadow:0 1px 6px #0003}
+.apply-bar{position:sticky;bottom:-26px;margin:16px -21px -26px;padding:12px 21px 16px;background:#fafbf7f5;border-top:1px solid #e1e8d9;display:none;align-items:center;gap:8px;z-index:4;backdrop-filter:blur(6px)}.apply-bar.show{display:flex}.apply-bar span{font-size:13px;font-weight:650;flex:1}.apply{height:44px;padding:0 24px;border:0;border-radius:14px;background:#204a34;color:#fff;font-weight:700;font-size:14px}
+.sheet-bg{position:absolute;inset:0;background:#0d1f1666;display:none;align-items:flex-end;z-index:20}.sheet-bg.open{display:flex}.sheet{background:#fffef9;width:100%;border-radius:28px 28px 0 0;padding:24px 21px 34px;box-shadow:0 -10px 30px #0002}.sheet h3{font-size:20px;letter-spacing:-.5px;margin:12px 0 8px}.sheet p{font-size:14px;line-height:1.55;color:#4d5e49;margin:0 0 18px}.sheet .secondary{margin-top:8px}.sheet-icon{width:44px;height:44px;border-radius:14px;background:#f6ecd8;color:#8a5c14;display:grid;place-items:center}.sheet-icon .icon{width:22px;height:22px}
+/* tap targets (>= 40-44 px) */
+.stepper{gap:6px}.stepper button{width:38px;height:38px;border-radius:12px;font-size:18px}
+.days{gap:6px}.days button{height:42px;border-radius:12px;font-size:13px}
+.mini-seg button{padding:0 16px;height:40px}.danger{min-height:44px}.switch:before{content:'';position:absolute;inset:-8px -2px}.stepper button{width:40px;height:40px}.seg button{height:42px}
+.icon-button{width:42px;height:42px}.back{min-height:44px;padding-right:10px}
+.switch{width:48px;height:28px;flex-shrink:0}.switch:after{width:22px;height:22px}.switch[aria-checked=false]:after{right:23px}
+.text-button{padding:12px 8px;min-height:44px}
+.time-input{height:42px;width:128px}
+.net{min-height:52px}.setting-row{min-height:60px;gap:10px}
+.pot-card{grid-template-columns:82px 1fr}.pot-thumb{width:82px;height:auto;min-height:100px}
+/* dark variants */
+.phone.dark{--tr:#26332c;--bd:#35573f}
+.dark .bar .mk{border-color:#1a241f;background:#8fc27a}.dark .bar.dry .mk{background:#e0a94f}.dark .bar.wet .mk{background:#6bbbe0}
+.dark .mword{color:#a9d08f}.dark .mword.dry{color:#eac27a}.dark .mword.wet{color:#1c7195}.dark .next-line{color:#586f50}
+.dark .next-box{background:#1d2c22}.dark .next-box .icon{color:#a9d08f}.dark .next-box span{color:#5c7056}.dark .cur-tag{background:#2a362f;color:#5a6f53}
+.dark .sl-scale{color:#5b6f55}.dark .sync{color:#a9d08f}.dark .sync.pending{color:#eac27a}.dark .next-box span{color:#5a7151}.dark .next-line{color:#c2d2bc}.dark .range::-webkit-slider-thumb{background:#8fc27a;border-color:#1a241f}.dark .range::-moz-range-thumb{background:#8fc27a;border-color:#1a241f}
+.dark .apply-bar{background:#111915f2;border-color:#26332c}.dark .apply{background:#7fb36a;color:#0f1a12}
+.dark .sheet{background:#18221d}.dark .sheet p{color:#586f50}.dark .sheet-icon{background:#41331a;color:#eac27a}
+
+/* ---------- dark mode ---------- */
+.phone{transition:background .25s}
+.phone.dark{background:#111915;border-color:#070b09;color:#e3ebe0}
+.dark .status,.dark .status-right{color:#dfe8dc}.dark .battery{border-color:#cfdacb}.dark .battery:before{background:#cfdacb}.dark .footer-mark{background:#cfdacb}
+.dark h2,.dark h3,.dark .pot-name,.dark .metric-value,.dark .tile b,.dark .summary b,.dark .moist b{color:#eef4ea}
+.dark .muted,.dark .greeting,.dark .subtitle,.dark .latin,.dark .pot-sub,.dark .metric-label,.dark .metric-foot,.dark .tile span,.dark .tile em,.dark .setting-row small,.dark .mode-opt small,.dark .alert-row p,.dark .ev p,.dark .sample-tag,.dark .note,.dark .chart-axis,.dark .chart-top span,.dark .legend,.dark .label-up,.dark .summary span,.dark .device-row span,.dark .tank-row small,.dark .found p,.dark .water-now p,.dark .watering-card p,.dark .net small,.dark .field{color:#a9b9a4}
+.dark .metric,.dark .chart,.dark .setting-group,.dark .pot-card,.dark .tile,.dark .mode-opt,.dark .alert-row,.dark .device-row,.dark .tank-row,.dark .question,.dark .field input,.dark .field select{background:#1a241f;border-color:#29362f;color:#e3ebe0}
+.dark .setting-row,.dark .ev,.dark .net{border-color:#26332c}
+.dark .icon-button,.dark .seg,.dark .mini-seg,.dark .summary,.dark .chip,.dark .context-row span,.dark .ev .ico,.dark .alert-row .ico,.dark .mode-opt .round-icon{background:#202d26;color:#b9d2ad}
+.dark .seg button.on,.dark .mini-seg button.on{background:#33453b;color:#f0f6ec;box-shadow:none}.dark .seg button,.dark .mini-seg button{color:#9fb398}
+.dark .back,.dark .brand,.dark .text-button{color:#d6e6cf}
+.dark .pill{background:#24362b;color:#a9d08f}.dark .pill.warn,.dark .pill.dry,.dark .chip.warn{background:#3b2f19;color:#e8bd6f}.dark .pill.off,.dark .chip.off{background:#262b28;color:#9aa39a}
+.dark .watering-card,.dark .water-now,.dark .found,.dark .assistant-answer{background:#1d2c22;border-color:#28392e}.dark .round-icon{background:#2a3d30;color:#bfe0a8}
+.dark .assistant-answer p,.dark .assistant-answer ul{color:#b5c8ad}
+.dark .attention,.dark .summary.warn{background:#2b2416;border-color:#4a3b1d}.dark .attention p{color:#c9ad7c}.dark .attention .round-icon,.dark .ev .ico.warn,.dark .alert-row .ico.warn{background:#41331a;color:#eac27a}.dark .summary.warn b{color:#eac27a}
+.dark .ev .ico.off,.dark .alert-row .ico.off{background:#262b28;color:#9aa39a}
+.dark .mode-opt.on{background:#1f3126;border-color:#7fb36a}.dark .mode-opt.on .round-icon{background:#7fb36a;color:#10190f}.dark .radio{border-color:#4a5c50}.dark .mode-opt.on .radio,.dark .net.on .radio{border-color:#8fc27a}
+.dark .primary{background:#7fb36a;color:#0f1a12}.dark .primary:disabled{background:#2b362f;color:#6f7d70}
+.dark .secondary{background:#1a241f;border-color:#2f3d35;color:#bcd5b0}.dark .add-card{border-color:#3a4c40;color:#a9d08f}
+.dark .days button,.dark .stepper button,.dark .time-input{background:#1f2a24;border-color:#33443a;color:#c9dbc0}.dark .days button.on{background:#7fb36a;border-color:#7fb36a;color:#0f1a12}
+.dark .switch[aria-checked=false]{background:#3a463f}.dark .switch{background:#7fb36a}
+.dark .bar{background:#27342c}.dark .mini-tank{background:#1a241f;border-color:#4a5c50}
+.dark .bottom-nav{background:#111915f2;border-color:#222e27}.dark .bottom-nav button{color:#7f907c}.dark .bottom-nav button.active{background:#1f2e25;color:#bfe0a8}
+.dark .toast{background:#e6efe0;color:#15281d}
+.dark .chart path[stroke="#eef1e8"]{stroke:#26332c}.dark .chart path[stroke="#618846"]{stroke:#8fc27a}.dark .chart rect[fill="#2f5d3c"]{fill:#8fc27a}.dark .chart rect[fill="#a9c79a"]{fill:#4f6e48}.dark .chart text{fill:#9fb398}
+.dark .pot-thumb,.dark .pot-hero,.dark .plant-image-detail,.dark .photo-upload,.dark .profile-photo{filter:brightness(.88)}
+.dark .empty{border-color:#33443a;color:#a9b9a4}.dark .danger{color:#e08a6c}
+.dark .photo-upload label{color:#15281d}.dark .steps i{background:#33443a}.dark .steps i.on{background:#8fc27a}
+.dark .viewfinder{box-shadow:inset 0 0 0 1px #2c3a32}
 </style></head><body>
 <svg style="display:none" aria-hidden="true"><defs>
 <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 4C10 2 3 7 5 14c2 6 12 5 15-10Z"/><path d="M3 21 16 8M9 15v-4m3 1h4"/></symbol>
@@ -17,26 +129,457 @@
 <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 7h5l2-3h4l2 3h5v13H3V7Z"/><circle cx="12" cy="13" r="4"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
 <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3 8a14 14 0 0 1 18 0M6 12a9 9 0 0 1 12 0m-9 4a4 4 0 0 1 6 0"/><circle cx="12" cy="20" r=".5"/></symbol>
+<symbol id="i-auto" viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0"/><path d="m12 17 4-5"/><circle cx="12" cy="17" r="1"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4m8-4v4"/><circle cx="12" cy="15" r="1"/></symbol>
+<symbol id="i-hand" viewBox="0 0 24 24"><path d="M9 12V5a1.8 1.8 0 0 1 3.6 0v6m0-1.5a1.8 1.8 0 0 1 3.6 0V14a6 6 0 0 1-6 6h-.7a5 5 0 0 1-4-2l-2.7-3.7a1.7 1.7 0 0 1 2.6-2.1L9 14"/></symbol>
+<symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3m4-3v.01M14 21h.01M17 21h4v-4"/></symbol>
+<symbol id="i-bt" viewBox="0 0 24 24"><path d="m7 7 10 10-5 4V3l5 4L7 17"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4L12 4Z"/><path d="M12 10v4m0 3v.01"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3m0 13v3M2.5 12h3m13 0h3M5.3 5.3l2.1 2.1m9.2 9.2 2.1 2.1M5.3 18.7l2.1-2.1m9.2-9.2 2.1-2.1"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-4m5 4V7m5 9v-6"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-off" viewBox="0 0 24 24"><path d="M3 8a14 14 0 0 1 4-2.4M11 4.6A14 14 0 0 1 21 8M6 12a9 9 0 0 1 3-1.8m5.5-.1A9 9 0 0 1 18 12m-9 4a4 4 0 0 1 6 0M3 3l18 18"/></symbol>
+<symbol id="i-pot" viewBox="0 0 24 24"><path d="M5 11h14l-1.6 9H6.6L5 11Z"/><path d="M12 11V6m0 0c0-2 1.5-3 4-3 0 2.4-1.5 3.6-4 3Zm0 0c0-2-1.5-3-4-3 0 2.4 1.5 3.6 4 3Z"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></symbol>
 </defs></svg>
-<main class="stage"><aside class="intro"><div class="wordmark"><svg class="icon"><use href="#i-leaf"/></svg>PlantSignal</div><p class="eyebrow" style="margin-top:36px">Mobile design · 01</p><h1>A little care.<br>A lot of life.</h1><p>One calm place for your plants,<br>their water and a helping hand.</p><nav class="preview-nav" aria-label="Prototype screens"><button data-screen="home">01 · My plants</button><button data-screen="plant">02 · Plant detail</button><button data-screen="care">03 · Care assistant</button><button data-screen="watering">04 · Watering</button><button data-screen="add">05 · Add a plant</button></nav><p class="preview-note">Interactive design preview · sample data.<br>No live device, watering command or AI API is connected.</p></aside>
+<main class="stage"><aside class="intro"><div class="wordmark"><svg class="icon"><use href="#i-leaf"/></svg>PlantSignal</div><p class="eyebrow" style="margin-top:36px">Mobile design · 02</p><h1>Every pot,<br>one calm place.</h1><p>All your pots at a glance, each with its own watering mode and statistics.</p>
+<nav class="preview-nav" aria-label="Prototype screens">
+<button data-go="pots">01 · My pots</button>
+<button data-go="pot:monstera:overview">02 · Pot · overview</button>
+<button data-go="pot:monstera:watering">03 · Pot · watering mode</button>
+<button data-go="pot:monstera:stats">04 · Pot · statistics</button>
+<button data-go="add:1">05 · Add a pot (QR)</button>
+<button data-go="alerts">06 · Alerts</button>
+<button data-go="care">07 · Care assistant</button>
+<button data-go="settings">08 · Settings</button>
+</nav><p class="preview-note">Interactive design preview · sample data.<br>No live device, watering command or AI API is connected. Device confirmations are simulated.</p></aside>
 <div class="phone" aria-label="PlantSignal mobile app prototype"><div class="status"><span>9:41</span><div class="status-right"><svg style="height:12px;width:12px"><use href="#i-wifi"/></svg><span>▴▴▴</span><div class="battery"></div></div></div>
-<section id="home" class="screen active" aria-label="My plants"><div class="topline"><div class="brand"><svg class="icon"><use href="#i-leaf"/></svg>PlantSignal</div><button class="icon-button" id="notifications" aria-label="Notifications"><svg class="icon"><use href="#i-bell"/></svg></button></div><p class="greeting">Your green corner</p><h2>A good day to grow.</h2><p class="muted">One plant. A little less to worry about.</p><button class="plant-hero" data-screen="plant"><img src="../../assets/app/sample-plant.svg" alt="Illustrated Monstera in a pot with the PlantSignal base unit beside it"><span class="hero-badge"><svg class="icon"><use href="#i-check"/></svg><span id="auto-badge">Automatic watering on</span></span><span class="hero-bottom"><strong class="plant-name">Monstera</strong><span>Living room · <span class="plant-species">Monstera deliciosa</span></span></span><span class="hero-arrow"><svg class="icon"><use href="#i-arrow"/></svg></span></button><div class="metrics"><div class="metric"><div class="metric-label"><svg class="icon"><use href="#i-drop"/></svg>Soil moisture</div><div class="metric-value">42 <small>/ 100</small></div><div class="metric-foot">Calibrated relative index</div></div><div class="metric"><div class="metric-label"><svg class="icon"><use href="#i-drop"/></svg>Water reservoir</div><div class="status-value" id="home-tank">Ready to water</div><div class="metric-foot"><span class="small-dot"></span>Enough water detected</div></div></div><div class="watering-card"><div class="round-icon"><svg class="icon"><use href="#i-drop"/></svg></div><div><strong>Watered this morning</strong><p>08:30 · Estimated dose 35 ml</p></div><button data-screen="watering" aria-label="Open watering history"><svg class="icon"><use href="#i-arrow"/></svg></button></div><div class="heading-row"><h3>Need a second opinion?</h3><button class="text-button" data-screen="care">Ask PlantSignal →</button></div><p class="muted" style="font-size:10px">Add a photo and get a helpful next step.</p><div class="mini-line"><span><span class="small-dot"></span>Device connected</span><span>Updated 2 min ago · sample</span></div></section>
-<section id="plant" class="screen" aria-label="Plant detail"><div class="topline"><button class="back" data-screen="home"><svg class="icon"><use href="#i-back"/></svg>My plants</button><button class="icon-button" data-screen="add" aria-label="Edit plant profile"><svg class="icon"><use href="#i-settings"/></svg></button></div><div class="plant-title"><h2 class="plant-name">Monstera</h2><span class="pill">Moisture in range</span></div><p class="latin plant-species">Monstera deliciosa</p><div class="plant-image-detail"><img src="../../assets/app/sample-plant.svg" alt="Illustrated Monstera with the PlantSignal base unit"></div><div class="metrics"><div class="metric"><div class="metric-label">Soil moisture</div><div class="metric-value">42 <small>/ 100</small></div><div class="metric-foot">Relative index · sample</div></div><div class="metric"><div class="metric-label">Last watering</div><div class="status-value">08:30</div><div class="metric-foot">35 ml estimated · today</div></div></div><div class="chart"><div class="chart-top">Moisture through the day <span>Today</span></div><svg viewBox="0 0 300 90" role="img" aria-label="Example relative soil-moisture trend"><defs><linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb978" stop-opacity=".35"/><stop offset="1" stop-color="#8fb978" stop-opacity="0"/></linearGradient></defs><path d="M0 70H300M0 38H300" stroke="#edf1e6" stroke-width="1"/><path d="M0 61C30 60 30 58 52 59S84 65 105 40 122 16 148 30 180 41 208 42 260 47 300 51V90H0Z" fill="url(#shade)" stroke="none"/><path d="M0 61C30 60 30 58 52 59S84 65 105 40 122 16 148 30 180 41 208 42 260 47 300 51" stroke="#618846" stroke-width="2.5"/><circle cx="208" cy="42" r="4" fill="#638947" stroke="white" stroke-width="2"/></svg><div class="chart-axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span></div></div><button class="primary action-space" data-screen="care"><svg class="icon"><use href="#i-care"/></svg>Ask about this plant</button></section>
-<section id="care" class="screen" aria-label="Care assistant"><div class="topline"><button class="back" data-screen="plant"><svg class="icon"><use href="#i-back"/></svg>Monstera</button><span class="pill">Care assistant</span></div><h2>Let's take a look.</h2><p class="subtitle">A photo, a question, a clearer next step.</p><div class="photo-upload"><img id="care-photo" src="../../assets/app/sample-plant.svg" alt="Example plant photo"><label for="photo-file"><svg class="icon"><use href="#i-camera"/></svg>Change photo</label><input id="photo-file" type="file" accept="image/*" hidden></div><div class="context-row"><span class="plant-species">Monstera deliciosa</span><span>Moisture 42 / 100</span></div><textarea id="question" class="question" aria-label="Question about your plant">Does my plant look okay? What should I check next?</textarea><button id="ask" class="primary"><svg class="icon"><use href="#i-care"/></svg><span>Ask PlantSignal</span></button><div class="assistant-answer" id="advice"><div class="answer-title"><svg class="icon"><use href="#i-leaf"/></svg>A useful place to start</div><div class="answer-label">Illustrative response · not an API result</div><p>The sample photo shows no obvious damage. The example moisture reading is within the configured range.</p><ul><li>Check the underside of the leaves.</li><li>Note recent changes in colour or growth.</li><li>Add a close-up if a particular spot worries you.</li></ul></div><p class="sample-tag">Care advice never changes watering settings on its own.</p></section>
-<section id="watering" class="screen" aria-label="Automatic watering"><div class="topline"><button class="back" data-screen="plant"><svg class="icon"><use href="#i-back"/></svg>Monstera</button><span class="pill">Watering</span></div><h2>A little, when needed.</h2><p class="subtitle">Your plant's watering, all in one place.</p><div class="water-hero" id="water-hero"><div class="tank" aria-hidden="true"></div><div class="water-copy"><p>Reservoir status</p><strong id="tank-label">Enough water</strong><span id="tank-detail"><svg class="icon"><use href="#i-check"/></svg>Ready for the next cycle</span></div></div><div class="setting-group"><div class="setting-row"><div><strong>Automatic watering</strong><small id="policy-status">Device-confirmed · example</small></div><button class="switch" id="auto-toggle" role="switch" aria-checked="true" aria-label="Automatic watering"></button></div><div class="setting-row"><div>Watering mode<small>Responds to soil moisture</small></div><strong>Sensor based</strong></div><div class="setting-row"><div>Maximum dose<small>Illustrative calibrated setting</small></div><strong>35 ml</strong></div></div><div class="heading-row"><h3>Recent watering</h3><span class="muted" style="font-size:9px">Example events</span></div><div class="timeline"><div class="event"><strong>Watering completed</strong><p>Today, 08:30 · 35 ml estimated</p></div><div class="event"><strong>Reservoir refilled</strong><p>Yesterday, 17:45 · low-water state cleared</p></div></div><button class="secondary" id="refill">I refilled the reservoir</button><p class="sample-tag">The device verifies refill and keeps local dose limits.</p></section>
-<section id="add" class="screen" aria-label="Plant profile"><div class="topline"><button class="back" data-screen="home"><svg class="icon"><use href="#i-back"/></svg>My plants</button><span class="pill">Plant profile</span></div><h2>Make it feel at home.</h2><p class="subtitle">A name, a plant type and a place to grow.</p><div class="profile-photo"><img src="../../assets/app/sample-plant.svg" alt="Plant profile photo"></div><label class="field">Plant name<input id="plant-name-input" value="Monstera" maxlength="32"></label><label class="field">Plant species / type<select id="species"><option>Monstera deliciosa</option><option>Epipremnum aureum</option><option>Dracaena trifasciata</option><option>Other / not sure yet</option></select></label><label class="field">Location<input id="location" value="Living room" maxlength="40"></label><div class="setting-group"><div class="setting-row"><div>Linked base unit<small>PlantSignal device · example</small></div><span class="pill">Connected</span></div></div><button class="primary action-space" id="save-plant"><svg class="icon"><use href="#i-check"/></svg>Save plant profile</button><p class="sample-tag">Species gives care context. Watering still needs device calibration.</p></section>
-<nav class="bottom-nav" aria-label="App navigation"><button data-screen="home"><svg class="icon"><use href="#i-home"/></svg>Home</button><button data-screen="plant"><svg class="icon"><use href="#i-leaf"/></svg>Plant</button><button data-screen="care"><svg class="icon"><use href="#i-care"/></svg>Care</button><button data-screen="watering"><svg class="icon"><use href="#i-drop"/></svg>Water</button></nav><div id="toast" class="toast" role="status" aria-live="polite"></div><div class="notification-sheet" id="notification-sheet"><button class="text-button" id="close-notifications">Close</button><h3>Notifications</h3><p><strong>Watering completed</strong><br>Today, 08:30 · example event</p><p><strong>Reservoir refill acknowledged</strong><br>Yesterday, 17:45 · resolved example</p><p style="font-size:9px">Design preview; no push service is connected.</p></div><div class="footer-mark"></div></div></main>
+
+<!-- 01 POTS -->
+<section id="pots" class="screen" aria-label="My pots">
+<div class="topline"><div class="brand"><svg class="icon"><use href="#i-leaf"/></svg>PlantSignal</div><button class="icon-button" data-go="add:1" aria-label="Add a pot"><svg class="icon"><use href="#i-plus"/></svg></button></div>
+<p class="greeting">Your green corner</p><h2 id="pots-headline">A good day to grow.</h2><p class="muted" id="pots-sub"></p>
+<div class="summary-row" id="summary"></div>
+<div id="attention"></div>
+<div class="heading-row"><h3>My pots</h3><span class="muted" style="font-size:11px" id="pots-updated">Updated 2 min ago · sample</span></div>
+<div id="pot-list"></div>
+<button class="add-card" data-go="add:1"><svg class="icon"><use href="#i-plus"/></svg>Add a pot</button>
+</section>
+
+<!-- 02 POT -->
+<section id="pot" class="screen" aria-label="Pot detail">
+<div class="topline"><button class="back" data-go="pots"><svg class="icon"><use href="#i-back"/></svg>My pots</button><button class="icon-button" data-go="edit" aria-label="Pot settings"><svg class="icon"><use href="#i-edit"/></svg></button></div>
+<div class="title-row"><h2 class="pot-name-el"></h2><span class="pill" id="pot-pill"></span></div>
+<p class="latin" id="pot-latin"></p>
+<div class="pot-hero"><img id="pot-img" alt=""><span class="hero-badge"><svg class="icon" id="pot-badge-icon"><use href="#i-auto"/></svg><span id="pot-badge"></span></span></div>
+<div class="seg" role="tablist"><button data-tab="overview">Overview</button><button data-tab="watering">Watering</button><button data-tab="stats">Statistics</button></div>
+
+<div class="panel" id="tab-overview">
+ <div class="metrics"><div class="metric"><div class="metric-label"><svg class="icon"><use href="#i-drop"/></svg>Soil moisture</div><div class="metric-value" id="ov-moist"></div><div class="metric-foot" id="ov-moist-foot">Calibrated relative index</div></div>
+ <div class="metric"><div class="metric-label"><svg class="icon"><use href="#i-drop"/></svg>Water tank</div><div class="status-value" id="ov-tank"></div><div class="metric-foot" id="ov-tank-foot"></div></div></div>
+ <button class="watering-card" data-tab="watering" style="width:100%;border:0;text-align:left;color:inherit"><div class="round-icon"><svg class="icon"><use href="#i-clock"/></svg></div><div><strong id="ov-last"></strong><p id="ov-last-sub"></p><p id="ov-last2" class="last2"></p></div><svg class="icon" style="margin-left:auto;width:18px;height:18px;color:#486542"><use href="#i-arrow"/></svg></button>
+ <div class="chart" id="ov-chart"></div>
+ <div class="device-row" id="ov-device"></div>
+ <button class="primary action-space" data-go="care"><svg class="icon"><use href="#i-care"/></svg>Ask about this plant</button>
+</div>
+
+<div class="panel" id="tab-watering">
+ <div class="label-up">Watering mode</div>
+ <div class="mode-list" id="mode-list"></div>
+ <div class="next-box" id="wt-next"></div>
+ <div class="sync" id="sync"><span class="dot"></span><span></span></div>
+ <div class="label-up" id="mode-settings-title">Settings</div>
+ <div class="setting-group" id="mode-settings"></div>
+ <p class="note" id="mode-note"></p>
+ <div class="water-now"><div class="top"><div class="round-icon"><svg class="icon"><use href="#i-drop"/></svg></div><div><strong>Water now</strong><p id="wn-sub">One dose, within the device's limits</p></div><div class="stepper" data-key="manualDose" data-step="5" data-min="10" data-max="100" data-unit=" ml"></div></div><button class="primary" id="water-now"><svg class="icon"><use href="#i-drop"/></svg><span>Water now</span></button></div>
+ <div class="tank-row" id="tank-row"></div>
+ <div class="apply-bar" id="apply-bar"><span>Unsaved changes</span><button class="text-button" id="discard">Discard</button><button class="apply" id="apply">Apply</button></div>
+</div>
+
+<div class="panel" id="tab-stats">
+ <div class="period"><h3 id="st-title">This week</h3><div class="mini-seg"><button data-period="week">Week</button><button data-period="month">Month</button></div></div>
+ <div id="stats-body"></div>
+</div>
+</section>
+
+<!-- CARE -->
+<section id="care" class="screen" aria-label="Care assistant"><div class="topline"><button class="back" data-go="pot"><svg class="icon"><use href="#i-back"/></svg><span class="pot-name-el"></span></button><span class="pill">Care assistant</span></div><h2>Let's take a look.</h2><p class="subtitle">A photo, a question, a clearer next step.</p><div class="photo-upload"><img id="care-photo" alt="Example plant photo"><label for="photo-file"><svg class="icon"><use href="#i-camera"/></svg>Change photo</label><input id="photo-file" type="file" accept="image/*" hidden></div><div class="context-row"><span id="care-species"></span><span id="care-moist"></span><span id="care-mode"></span></div><textarea id="question" class="question" aria-label="Question about your plant">Does my plant look okay? What should I check next?</textarea><button id="ask" class="primary"><svg class="icon"><use href="#i-care"/></svg><span>Ask PlantSignal</span></button><div class="assistant-answer" id="advice"><div class="answer-title"><svg class="icon"><use href="#i-leaf"/></svg>A useful place to start</div><div class="answer-label">Illustrative response · not an API result</div><p>The sample photo shows no obvious damage. The example moisture reading is within the configured range.</p><ul><li>Check the underside of the leaves.</li><li>Note recent changes in colour or growth.</li><li>Add a close-up if a particular spot worries you.</li></ul></div><p class="sample-tag">Care advice never changes watering settings on its own.</p></section>
+
+<!-- ADD A POT -->
+<section id="add" class="screen" aria-label="Add a pot">
+<div class="topline"><button class="back" id="add-back"><svg class="icon"><use href="#i-back"/></svg><span id="add-back-label">My pots</span></button><div class="steps" id="steps"><i></i><i></i><i></i><i></i></div></div>
+<div class="add-step" data-step="1">
+ <h2>Scan your base unit.</h2><p class="subtitle">The QR sticker is under the refill lid. It tells the app which device to pair with, and its pairing code.</p>
+ <div class="viewfinder"><div class="vf-frame"><i></i><div class="vf-sticker"><svg viewBox="0 0 29 29" id="qr-svg"></svg></div></div><div class="vf-scan"></div><div class="vf-hint">Hold the code inside the frame</div></div>
+ <button class="primary action-space" id="simulate-scan"><svg class="icon"><use href="#i-qr"/></svg>Simulate a scan</button>
+ <button class="secondary" style="margin-top:8px" id="manual-code">Enter the code by hand</button>
+ <p class="sample-tag">Power the base unit first. A new unit waits for pairing over Bluetooth.</p>
+</div>
+<div class="add-step" data-step="2">
+ <h2>Connect it to Wi-Fi.</h2><p class="subtitle">The app sends your Wi-Fi details to the device over Bluetooth, encrypted with the code from the sticker.</p>
+ <div class="found"><div class="round-icon"><svg class="icon"><use href="#i-bt"/></svg></div><div><strong>PLANT_7C31E0</strong><p>Base unit found nearby · Bluetooth</p></div><span class="pill" style="margin-left:auto">Paired</span></div>
+ <div class="label-up">Choose a network</div>
+ <div class="setting-group" id="nets"><button class="net on"><svg class="icon"><use href="#i-wifi"/></svg>HomeWIFI<small>Strong</small><span class="radio"></span></button><button class="net" disabled style="opacity:.45;cursor:not-allowed"><svg class="icon"><use href="#i-wifi"/></svg>HomeWIFI_5G<small>5 GHz · not supported</small><span class="radio"></span></button><button class="net"><svg class="icon"><use href="#i-wifi"/></svg>OfficeWIFI<small>Weak</small><span class="radio"></span></button></div>
+ <label class="field">Wi-Fi password<input type="password" value="examplepass" id="wifi-pass"></label>
+ <ul class="checklist" id="conn-list"><li><svg class="icon"><use href="#i-check"/></svg>Device found and paired</li><li class="wait"><svg class="icon"><use href="#i-check"/></svg>Device joins Wi-Fi</li><li class="wait"><svg class="icon"><use href="#i-check"/></svg>Device registered to your account</li></ul>
+ <button class="primary action-space" id="connect-wifi"><svg class="icon"><use href="#i-wifi"/></svg><span>Connect device</span></button>
+ <p class="sample-tag">ESP32 supports 2.4 GHz Wi-Fi only.</p>
+</div>
+<div class="add-step" data-step="3">
+ <h2>Tell us about the plant.</h2><p class="subtitle">A name, a plant type and a place to grow.</p>
+ <div class="profile-photo" style="height:104px"><img src="../../assets/app/sample-plant.svg" alt="Plant photo placeholder"></div>
+ <label class="field">Plant name<input id="new-name" placeholder="e.g. Peace lily" maxlength="32" value="Peace lily"></label>
+ <label class="field">Plant species / type<select id="new-species"><option>Spathiphyllum wallisii</option><option>Monstera deliciosa</option><option>Epipremnum aureum</option><option>Ocimum basilicum</option><option>Dracaena trifasciata</option><option>Other / not sure yet</option></select></label>
+ <label class="field">Location<input id="new-room" value="Bedroom" maxlength="40"></label>
+ <button class="primary action-space" id="to-step4"><svg class="icon"><use href="#i-arrow"/></svg>Continue</button>
+</div>
+<div class="add-step" data-step="4">
+ <h2>How should it be watered?</h2><p class="subtitle">You can change this anytime on the pot's page.</p>
+ <div class="label-up">Watering mode</div>
+ <div class="mode-list" id="new-mode-list"></div>
+ <div class="setting-group" style="margin-top:14px"><div class="setting-row"><div>Soil sensor calibration<small>Dry soil, then freshly watered · about 2 minutes</small></div><span class="pill">After setup</span></div></div>
+ <button class="primary action-space" id="finish-add"><svg class="icon"><use href="#i-check"/></svg>Add pot</button>
+ <p class="sample-tag">Until the sensor is calibrated, automatic watering stays off.</p>
+</div>
+</section>
+
+<!-- EDIT POT -->
+<section id="edit" class="screen" aria-label="Pot settings">
+<div class="topline"><button class="back" data-go="pot"><svg class="icon"><use href="#i-back"/></svg><span class="pot-name-el"></span></button><span class="pill">Pot settings</span></div>
+<h2>Pot settings</h2><p class="subtitle">Plant details and the linked base unit.</p>
+<label class="field">Plant name<input id="edit-name" maxlength="32"></label>
+<label class="field">Plant species / type<select id="edit-species"><option>Monstera deliciosa</option><option>Ocimum basilicum</option><option>Epipremnum aureum</option><option>Spathiphyllum wallisii</option><option>Dracaena trifasciata</option><option>Other / not sure yet</option></select></label>
+<label class="field">Location<input id="edit-room" maxlength="40"></label>
+<div class="setting-group" id="edit-device"></div>
+<button class="secondary" style="margin-top:12px" id="recal">Recalibrate soil sensor</button>
+<button class="primary action-space" id="save-edit"><svg class="icon"><use href="#i-check"/></svg>Save changes</button>
+<button class="danger" id="remove-pot">Remove pot</button>
+</section>
+
+<!-- ALERTS -->
+<section id="alerts" class="screen" aria-label="Alerts">
+<div class="topline"><div class="brand"><svg class="icon"><use href="#i-bell"/></svg>Alerts</div></div>
+<h2>What needs you.</h2><p class="subtitle">Things you need to do come first, then recent activity.</p>
+<div class="label-up">Needs action</div><div id="alerts-action"></div>
+<div class="label-up">Recent activity</div><div id="alerts-recent"></div>
+<p class="sample-tag">Push notifications can be delayed. This list is the full record.</p>
+</section>
+
+<!-- SETTINGS -->
+<section id="settings" class="screen" aria-label="Settings">
+<div class="topline"><div class="brand"><svg class="icon"><use href="#i-gear"/></svg>Settings</div></div>
+<div class="setting-group"><div class="setting-row"><div style="display:flex;gap:10px;align-items:center"><div class="round-icon" style="width:34px;height:34px"><svg class="icon"><use href="#i-user"/></svg></div><div><strong>User</strong><small>Signed in · example account</small></div></div><svg class="icon"><use href="#i-arrow"/></svg></div></div>
+<div class="label-up">Appearance</div>
+<div class="setting-group"><div class="setting-row"><div style="display:flex;gap:10px;align-items:center"><div class="round-icon" style="width:34px;height:34px"><svg class="icon"><use href="#i-moon"/></svg></div><div><strong>Dark mode</strong><small id="theme-sub">Easier on the eyes in the evening</small></div></div><button class="switch" role="switch" aria-checked="false" id="dark-toggle" aria-label="Dark mode"></button></div></div>
+<div class="label-up">Notify me when</div>
+<div class="setting-group"><div class="setting-row"><div>Water tank is low<small>Pump is blocked until you refill it</small></div><button class="switch" role="switch" aria-checked="true" aria-label="Tank low"></button></div><div class="setting-row"><div>Soil is getting dry<small>Manual-mode pots, or if automatic watering can't help</small></div><button class="switch" role="switch" aria-checked="true" aria-label="Dry soil"></button></div><div class="setting-row"><div>A base unit goes offline<small>After 30 minutes without contact</small></div><button class="switch" role="switch" aria-checked="true" aria-label="Offline"></button></div><div class="setting-row"><div>Watering completed<small>Every dose, any mode</small></div><button class="switch" role="switch" aria-checked="false" aria-label="Watering completed"></button></div></div>
+<div class="label-up">Base units</div>
+<div class="setting-group" id="settings-devices"></div>
+<p class="sample-tag">Design preview · sample data · no account or push service connected.</p>
+</section>
+
+<nav class="bottom-nav" aria-label="App navigation"><button data-go="pots" data-nav="pots"><svg class="icon"><use href="#i-pot"/></svg>Pots</button><button data-go="alerts" data-nav="alerts"><svg class="icon"><use href="#i-bell"/></svg>Alerts<span class="nav-badge" id="nav-badge"></span></button><button data-go="settings" data-nav="settings"><svg class="icon"><use href="#i-gear"/></svg>Settings</button></nav>
+<div class="sheet-bg" id="sheet-bg"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title"><div class="sheet-icon"><svg class="icon"><use href="#i-hand"/></svg></div><h3 id="sheet-title"></h3><p id="sheet-text"></p><button class="primary" id="sheet-ok"></button><button class="secondary" id="sheet-cancel">Keep current mode</button></div></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div><div class="footer-mark"></div></div></main>
 <script>
 const qs=new URLSearchParams(location.search);if(qs.get('export')==='1')document.body.classList.add('export');
-let current='home',auto=true;let toastTimer;
-function show(screen){if(!document.getElementById(screen)?.classList.contains('screen'))return;current=screen;document.querySelectorAll('.screen').forEach(el=>{el.classList.toggle('active',el.id===screen);el.scrollTop=0});document.querySelectorAll('[data-screen]').forEach(el=>el.classList.toggle('active',el.dataset.screen===screen));document.getElementById('notification-sheet').classList.remove('open');window.dispatchEvent(new CustomEvent('screenchange',{detail:screen}));}
-document.querySelectorAll('[data-screen]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.screen)));
-function toast(text){const el=document.getElementById('toast');el.textContent=text;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3200)}
-document.getElementById('notifications').onclick=()=>document.getElementById('notification-sheet').classList.add('open');document.getElementById('close-notifications').onclick=()=>document.getElementById('notification-sheet').classList.remove('open');
-document.getElementById('auto-toggle').onclick=()=>{auto=!auto;document.getElementById('auto-toggle').setAttribute('aria-checked',auto);document.getElementById('auto-badge').textContent=auto?'Automatic watering on':'Automatic watering paused';document.getElementById('policy-status').textContent=auto?'Example enabled state':'Example paused state';toast('Design preview only — no device command was sent.')};
-document.getElementById('refill').onclick=()=>toast('Example refill acknowledgment. A real device must verify its water-level sensor.');
-document.getElementById('ask').onclick=()=>{if(!document.getElementById('question').value.trim()){toast('Add a question about your plant first.');return}const b=document.getElementById('ask');b.disabled=true;b.querySelector('span').textContent='Preparing example…';setTimeout(()=>{b.disabled=false;b.querySelector('span').textContent='Ask PlantSignal';document.getElementById('advice').style.display='block';toast('Illustrative response only. No external API was called.')},450)};
-document.getElementById('photo-file').onchange=e=>{if(e.target.files[0]){document.getElementById('care-photo').src=URL.createObjectURL(e.target.files[0]);toast('Photo preview stays in this browser; it is not uploaded.')}};
-document.getElementById('save-plant').onclick=()=>{const name=document.getElementById('plant-name-input').value.trim();if(!name){toast('Please give the plant a name.');return}document.querySelectorAll('.plant-name').forEach(el=>el.textContent=name);document.querySelectorAll('.plant-species').forEach(el=>el.textContent=document.getElementById('species').value);show('plant');toast('Profile updated in this design preview only.')};
-window.PlantSignalPrototype={show,get screen(){return current}};show(qs.get('screen')||'home');
+const $=id=>document.getElementById(id);
+const IMG='../../assets/app/';
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const STEPS_PER_DAY=8,SIM_DAYS=28,NOW_STEP=SIM_DAYS*STEPS_PER_DAY-5; // today, 09:00 step (status bar shows 9:41)
+const MODES={auto:{name:'Automatic',icon:'i-auto',desc:'Waters when the soil sensor says it is dry',badge:'Automatic watering'},
+ schedule:{name:'Schedule',icon:'i-cal',desc:'Waters on chosen days and time',badge:'Scheduled watering'},
+ manual:{name:'Manual',icon:'i-hand',desc:'Never waters on its own. You tap "Water now"',badge:'Manual watering'}};
+
+const BANDS={'Monstera deliciosa':[30,55],'Ocimum basilicum':[45,70],'Epipremnum aureum':[30,50],'Spathiphyllum wallisii':[40,65],'Dracaena trifasciata':[15,35]};
+const band=p=>BANDS[p.species]||[30,60];
+function moistWord(v,b){return v<b[0]-10?'Very dry':v<b[0]?'Dry':v<=b[1]?'Good':v<=b[1]+12?'Moist':'Wet'}
+function moistCls(v,b){return v<b[0]?'dry':v>b[1]?'wet':''}
+function nextWatering(p){
+ if(p.fresh)return{t:'After calibration',short:'after calibration',s:'Calibrate the soil sensor to start'};
+ if(p.tankLowAt!==null)return{t:'Paused',short:'paused',s:'Refill the water tank to resume'};
+ if(!p.online)return{t:'Unknown',short:'unknown',s:'The base unit is offline'};
+ const c=p.cfg;
+ if(p.mode==='schedule'){for(let k=0;k<8;k++){const wd=k%7;if(c.days.includes(wd)&&(k>0||c.time>'09:41')){const d=k===0?'Today':k===1?'Tomorrow':DAYS[wd];return{t:`${d}, ${c.time}`,short:`${d.toLowerCase()}, ${c.time}`,s:`${c.dose2} ml on schedule${c.skipWet?' · skipped if the soil is still wet':''}`}}}}
+ if(p.mode==='auto'){const m=p.moisture,thr=c.threshold;if(m<thr)return{t:'Within 30 min',short:'within 30 min',s:`Soil is below ${thr}, your watering point`};
+  const seg=p.series.slice(-17);let drop=0;for(let i=1;i<seg.length;i++)drop+=Math.max(0,seg[i-1]-seg[i]);const h=(m-thr)/Math.max(.2,drop/48),dd=Math.max(1,Math.round(h/24));
+  const t=h<1?'Within the hour':h<20?`In about ${Math.round(h)} h`:`In about ${dd} day${dd>1?'s':''}`;
+  return{t,short:t.replace('In about','in about').replace('Within','within'),s:`When the soil drops below ${thr} (now ${m}) · estimate`}}
+ return{t:'When you tap Water now',short:'when you water',s:c.remind?`Reminder when the soil drops below ${band(p)[0]} (now ${p.moisture})`:'Dry reminders are off'};
+}
+const pots=[
+ {id:'monstera',name:'Monstera',species:'Monstera deliciosa',room:'Living room',img:'sample-plant.svg',device:'PLANT_4F2A9C',wifi:'HomeWIFI',online:true,seen:'2 min ago',tankLowAt:null,
+  mode:'auto',cfg:{threshold:35,dose:35,maxDay:2,days:[1,3,5],time:'07:30',dose2:40,skipWet:true,manualDose:35,remind:true},decay:1.15,seed:1},
+ {id:'basil',name:'Basil',species:'Ocimum basilicum',room:'Kitchen window',img:'plant-basil.svg',device:'PLANT_91B0D4',wifi:'HomeWIFI',online:true,seen:'5 min ago',tankLowAt:SIM_DAYS*8-11,
+  mode:'schedule',cfg:{threshold:45,dose:30,maxDay:3,days:[0,1,2,3,4,5,6],time:'07:30',dose2:30,skipWet:true,manualDose:30,remind:true},decay:2.2,seed:2},
+ {id:'pothos',name:'Golden pothos',species:'Epipremnum aureum',room:'Office desk',img:'plant-pothos.svg',device:'PLANT_2D77A1',wifi:'OfficeWIFI',online:false,seen:'3 h ago',tankLowAt:null,
+  mode:'manual',cfg:{threshold:30,dose:40,maxDay:2,days:[2,5],time:'18:00',dose2:50,skipWet:true,manualDose:60,remind:true},decay:0.95,seed:3,manualAt:[3*8+6,10*8+6,17*8+6,24*8+6]}
+];
+let cur=pots[0],tab='overview',period='week',screen='pots',addStep=1,newMode='auto';
+const fresh=p=>p.fresh;
+
+/* ---- deterministic 28-day simulation so readings, events and statistics agree ---- */
+function dayOf(s){return Math.floor(s/STEPS_PER_DAY)}
+function weekdayOf(s){return (dayOf(s)-(SIM_DAYS-1)+0+700)%7} // last sim day = Monday (index 0)
+function fmtTime(s){const h=(s%STEPS_PER_DAY)*3,m=[30,15,45,0,20,10,40,5][(s*7)%8];const d=dayOf(s),today=SIM_DAYS-1;const t=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');return (d===today?'Today':d===today-1?'Yesterday':DAYS[weekdayOf(s)])+', '+t}
+function simulate(p){
+ let m=52;const pts=[],ev=[];let dayCount=0,lastDay=-1;const end=p.online?NOW_STEP:NOW_STEP-1;
+ const schedStep=Math.floor(parseInt(p.cfg.time)/3);
+ for(let s=0;s<=end;s++){
+  const d=dayOf(s);if(d!==lastDay){dayCount=0;lastDay=d}
+  const hour=(s%STEPS_PER_DAY)*3,daytime=hour>=9&&hour<=18;
+  m-=p.decay*(daytime?1.35:.7)*(1+.25*Math.sin(s*1.7+p.seed));
+  const tankLow=p.tankLowAt!==null&&s>=p.tankLowAt;
+  if(p.tankLowAt===s)ev.push({s,type:'low'});
+  let want=false,cause='';
+  if(p.mode==='auto'&&m<p.cfg.threshold&&dayCount<p.cfg.maxDay){want=true;cause='Automatic · soil was dry'}
+  if(p.mode==='schedule'&&s%STEPS_PER_DAY===schedStep&&p.cfg.days.includes(weekdayOf(s))){
+   if(p.cfg.skipWet&&m>65){ev.push({s,type:'skip',why:'soil still wet'})}else{want=true;cause='Schedule · '+p.cfg.time}}
+  if(p.mode==='manual'&&p.manualAt&&p.manualAt.includes(s)){want=true;cause='Manual · Water now'}
+  const dose=p.mode==='schedule'?p.cfg.dose2:p.mode==='manual'?p.cfg.manualDose:p.cfg.dose;
+  if(want){if(tankLow){ev.push({s,type:'blocked'})}else{m=Math.min(82,m+dose*.62);dayCount++;ev.push({s,type:'water',ml:dose,cause})}}
+  m=Math.max(8,m);pts.push(Math.round(m));
+ }
+ if(!p.online)ev.push({s:NOW_STEP-1,type:'offline'});
+ p.series=pts;p.events=ev;p.moisture=pts[pts.length-1];
+}
+pots.forEach(simulate);
+
+const waterings=(p,from)=>p.events.filter(e=>e.type==='water'&&e.s>=from);
+function status(p){
+ if(p.fresh)return{k:'ok',t:'Calibrate sensor',cls:''};
+ if(p.tankLowAt!==null)return{k:'warn',t:'Refill tank',cls:'warn'};
+ if(!p.online)return{k:'off',t:'Offline',cls:'off'};
+ if(p.mode==='manual'&&p.moisture<band(p)[0])return{k:'dry',t:'Getting dry',cls:'dry'};
+ return{k:'ok',t:'All good',cls:''};
+}
+function lastWater(p){const w=p.events.filter(e=>e.type==='water');return w[w.length-1]}
+
+/* ---- pots list ---- */
+function renderPots(){
+ const need=pots.filter(p=>['warn','off','dry'].includes(status(p).k));
+ $('pots-headline').textContent=need.length?`${pots.length} pots, ${need.length} need${need.length===1?'s':''} you.`:'A good day to grow.';
+ $('pots-sub').textContent=need.length?'Everything else is taken care of.':'All pots are watered and online.';
+ const ml=pots.reduce((a,p)=>a+waterings(p,NOW_STEP-7*8+1).reduce((x,e)=>x+e.ml,0),0);
+ $('summary').innerHTML=`<div class="summary"><b>${pots.length}</b><span>Pots</span></div><div class="summary ${need.length?'warn':''}"><b>${need.length}</b><span>Need attention</span></div><div class="summary"><b>${ml}<small style="font-size:12px"> ml</small></b><span>Water this week</span></div>`;
+ const first=need[0];
+ $('attention').innerHTML=first?`<button class="attention" data-go="pot:${first.id}:${status(first).k==='warn'?'watering':'overview'}"><div class="round-icon"><svg class="icon"><use href="#i-alert"/></svg></div><div><strong>${first.name}: ${status(first).k==='warn'?'water tank is low':status(first).t.toLowerCase()}</strong><p>${status(first).k==='warn'?'Watering is paused until you refill. The device will notice the refill.':'Check the base unit.'}</p></div><svg class="icon"><use href="#i-arrow"/></svg></button>`:'';
+ $('pot-list').innerHTML=pots.map(p=>{const st=status(p),M=MODES[p.mode],b=band(p),nw=nextWatering(p),mc=moistCls(p.moisture,b);
+  return `<button class="pot-card" data-go="pot:${p.id}:overview"><div class="pot-thumb"><img src="${IMG+p.img}" alt=""></div><div><div class="pot-head"><div><div class="pot-name">${p.name}</div><div class="pot-sub">${p.room} · <i>${p.species}</i></div></div><span class="pill ${st.cls}">${st.t}</span></div>
+  <div class="moist"><b>${p.fresh?'–':p.moisture}</b><div class="bar ${mc}" title="Good range ${b[0]}–${b[1]}"><span class="band" style="left:${b[0]}%;width:${b[1]-b[0]}%"></span>${p.fresh?'':`<i class="mk" style="left:${p.moisture}%"></i>`}</div><span class="mword ${mc}">${p.fresh?'–':moistWord(p.moisture,b)}</span></div>
+  <div class="chips"><span class="chip"><svg class="icon"><use href="#${M.icon}"/></svg>${M.name}</span>${p.tankLowAt!==null?'<span class="chip warn">Tank low</span>':'<span class="chip">Tank OK</span>'}${p.online?'':'<span class="chip off"><svg class="icon"><use href="#i-off"/></svg>'+p.seen+'</span>'}</div><div class="next-line"><svg class="icon"><use href="#i-clock"/></svg>Next watering: ${nw.short}</div></div></button>`}).join('');
+ bind($('pots'));
+}
+
+/* ---- charts ---- */
+function linePath(vals,w,h,lo=0,hi=100){const n=vals.length;return vals.map((v,i)=>`${i?'L':'M'}${(i/(n-1)*w).toFixed(1)} ${(h-(v-lo)/(hi-lo)*h).toFixed(1)}`).join(' ')}
+function moistChart(p,from,to,step,labels,title,sub){
+ const vals=[];for(let s=from;s<=Math.min(to,p.series.length-1);s+=step)vals.push(p.series[s]);
+ const thr=p.mode==='auto'?p.cfg.threshold:null,b=band(p);
+ const lo=Math.max(0,Math.floor((Math.min(...vals,b[0])-8)/10)*10),hi=Math.min(100,Math.ceil((Math.max(...vals,b[1])+8)/10)*10);
+ const W=300,H=100,n=vals.length,lp=linePath(vals,W,H,lo,hi);
+ const xs=s=>((s-from)/step/(n-1))*W,ys=v=>H-(v-lo)/(hi-lo)*H;
+ const marks=p.events.filter(e=>e.type==='water'&&e.s>=from&&e.s<=to).map(e=>{const v=p.series[e.s];return `<line x1="${xs(e.s)}" x2="${xs(e.s)}" y1="${ys(v)}" y2="${H}" stroke="#7fb0c4" stroke-width="1" stroke-dasharray="2 2"/><circle cx="${xs(e.s)}" cy="${ys(v)}" r="3.6" fill="#5aa0bd" stroke="white" stroke-width="1.5"/>`}).join('');
+ const thrLine=thr?`<line x1="0" x2="${W}" y1="${ys(thr)}" y2="${ys(thr)}" stroke="#d1a04b" stroke-width="1" stroke-dasharray="4 3"/>`:'';
+ return `<div class="chart-top">${title}<span>${sub}</span></div><svg class="tall" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Soil moisture with watering events"><defs><linearGradient id="sh-${from}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb978" stop-opacity=".32"/><stop offset="1" stop-color="#8fb978" stop-opacity="0"/></linearGradient></defs><path d="M0 25H${W}M0 50H${W}M0 75H${W}" stroke="#eef1e8" stroke-width="1"/><text x="2" y="9" font-size="10" fill="#6f7f69" style="stroke:none">${hi}</text><text x="2" y="97" font-size="10" fill="#6f7f69" style="stroke:none">${lo}</text><rect x="0" y="${ys(b[1])}" width="${W}" height="${ys(b[0])-ys(b[1])}" fill="#8fb978" opacity=".16" style="stroke:none"/>${thrLine}<path d="${lp} L${W} ${H} L0 ${H}Z" fill="url(#sh-${from})" stroke="none"/><path d="${lp}" stroke="#618846" stroke-width="2" vector-effect="non-scaling-stroke"/>${marks}</svg><div class="chart-axis">${labels.map(l=>`<span>${l}</span>`).join('')}</div><div class="legend"><span><i style="background:#618846"></i>Soil moisture</span><span><i style="background:#5aa0bd"></i>Watering</span><span><i style="background:#cfe3bf"></i>Good range</span>${thr?`<span><i style="background:#d1a04b"></i>Waters below ${thr}</span>`:''}</div>`;
+}
+function barChart(vals,labels,unit){
+ const W=300,H=96,max=Math.max(...vals,1),n=vals.length,bw=W/n*.52;
+ const bars=vals.map((v,i)=>{const x=(i+.5)*W/n-bw/2,h=v/max*(H-16);const last=i===n-1;return `<rect x="${x}" y="${H-h}" width="${bw}" height="${Math.max(h,1.5)}" rx="5" fill="${last?'#2f5d3c':'#a9c79a'}"/>${v?`<text x="${x+bw/2}" y="${H-h-4}" text-anchor="middle" font-size="11" fill="#4f6447" style="stroke:none">${v}</text>`:''}`}).join('');
+ return `<svg viewBox="0 0 ${W} ${H}" style="height:100px" role="img" aria-label="Water used">${bars}</svg><div class="chart-axis" style="justify-content:space-around">${labels.map(l=>`<span>${l}</span>`).join('')}</div>`;
+}
+
+/* ---- pot page ---- */
+function renderPot(){
+ const p=cur,st=status(p),M=MODES[p.mode];
+ document.querySelectorAll('.pot-name-el').forEach(e=>e.textContent=p.name);
+ $('pot-pill').textContent=st.t;$('pot-pill').className='pill '+st.cls;
+ $('pot-latin').textContent=`${p.species} · ${p.room}`;
+ $('pot-img').src=IMG+p.img;$('pot-img').alt=`Illustration of ${p.name} with its base unit`;
+ $('pot-badge').textContent=M.badge;$('pot-badge-icon').innerHTML=`<use href="#${M.icon}"/>`;
+ document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+ ['overview','watering','stats'].forEach(t=>$('tab-'+t).classList.toggle('on',t===tab));
+ renderOverview();renderWatering();renderStats();
+}
+function renderOverview(){
+ const p=cur,lw=lastWater(p),low=p.tankLowAt!==null;
+ $('ov-moist').innerHTML=p.fresh?'– <small>/ 100</small>':`${p.moisture} <small>/ 100</small>`;
+ const b=band(p),nw=nextWatering(p);
+ $('ov-moist-foot').innerHTML=p.fresh?'Waiting for calibration':`<span class="mword ${moistCls(p.moisture,b)}">${moistWord(p.moisture,b)}</span> · range ${b[0]}–${b[1]}${p.online?'':' · last value'}`;
+ $('ov-tank').textContent=low?'Refill needed':'Enough water';$('ov-tank').style.color=low?'#93661f':'';
+ $('ov-tank-foot').innerHTML=low?'<span class="small-dot" style="background:#d1a04b"></span>Pump blocked since '+fmtTime(p.tankLowAt).toLowerCase():'<span class="small-dot"></span>Float switch: above minimum';
+ $('ov-last').textContent='Next watering: '+nw.t;$('ov-last-sub').textContent=nw.s;
+ $('ov-last2').textContent=lw?`Last: ${fmtTime(lw.s).toLowerCase()} · ${lw.ml} ml`:'Not watered yet';
+ $('ov-chart').innerHTML=p.fresh?'<div class="chart-top">Soil moisture<span>Last 2 days</span></div><div class="empty" style="margin:8px 0 2px">Collecting the first readings…</div>':moistChart(p,NOW_STEP-15,NOW_STEP,1,['2 days ago','Yesterday','Today'],'Soil moisture','Last 2 days');
+ $('ov-device').innerHTML=`<svg class="icon"><use href="#${p.online?'i-wifi':'i-off'}"/></svg><div><b>${p.device}</b><br><span>${p.online?'Online':'Offline'} · ${p.wifi}</span></div><span class="right ${p.online?'':'muted'}"><span class="small-dot" style="${p.online?'':'background:#b4bcb2'}"></span>${p.online?'Updated '+p.seen:'Last seen '+p.seen}</span>`;
+}
+function stepper(key,val,unit){return `<div class="stepper" data-key="${key}"><button data-d="-1" aria-label="Decrease">−</button><b>${val}${unit}</b><button data-d="1" aria-label="Increase">+</button></div>`}
+const LIM={threshold:[10,80,5,' / 100'],dose:[10,100,5,' ml'],maxDay:[1,4,1,'×'],dose2:[10,100,5,' ml'],manualDose:[10,100,5,' ml']};
+const view=p=>p.draft||{mode:p.mode,cfg:p.cfg};
+function dirty(p){if(!p.draft)return false;return p.draft.mode!==p.mode||JSON.stringify({...p.draft.cfg,manualDose:0})!==JSON.stringify({...p.cfg,manualDose:0})}
+function edit(p){if(!p.draft)p.draft={mode:p.mode,cfg:JSON.parse(JSON.stringify(p.cfg))};return p.draft}
+function updateApply(){const p=cur,v=view(p),d=dirty(p),nw=nextWatering({...p,mode:v.mode,cfg:v.cfg});
+ $('apply-bar').classList.toggle('show',d);
+ $('wt-next').innerHTML=`<svg class="icon"><use href="#i-clock"/></svg><div><b>Next watering${d?' after you apply':''}: ${nw.t}</b><span>${nw.s}</span></div>`}
+function renderWatering(){
+ const p=cur,v=view(p),c=v.cfg,b=band(p);
+ $('mode-list').innerHTML=Object.entries(MODES).map(([k,m])=>`<button class="mode-opt ${v.mode===k?'on':''}" data-mode="${k}"><div class="round-icon"><svg class="icon"><use href="#${m.icon}"/></svg></div><div><strong>${m.name}${p.mode===k&&v.mode!==k?' <span class="cur-tag">Current</span>':''}</strong><small>${m.desc}</small></div><span class="radio"></span></button>`).join('');
+ const sync=$('sync');sync.classList.toggle('pending',!!p.pending);
+ sync.lastElementChild.textContent=p.pending?(p.online?`Sending to ${p.device}…`:`Saved. Applies when ${p.device} is back online`):`Current settings confirmed by ${p.device} · ${p.confirmed||'yesterday, 21:04'}`;
+ let rows='',note='';
+ if(v.mode==='auto'){$('mode-settings-title').textContent='Automatic settings';
+  rows=`<div class="setting-row slider-row"><div class="sl-head"><div>Water when the soil gets<small>Good range for ${p.species}: ${b[0]}–${b[1]}</small></div><strong id="thr-word">${moistWord(c.threshold,b)} · ${c.threshold}</strong></div><input class="range" type="range" min="10" max="80" step="1" value="${c.threshold}" id="thr" aria-label="Watering point" style="--lo:${(b[0]-10)/70*100}%;--hi:${(b[1]-10)/70*100}%"><div class="sl-scale"><span>Drier</span><span>Good range shaded</span><span>Wetter</span></div></div><div class="setting-row"><div>Dose per watering<small>Estimated from pump flow</small></div>${stepper('dose',c.dose,' ml')}</div><div class="setting-row"><div>At most per day<small>Safety limit on the device</small></div>${stepper('maxDay',c.maxDay,'×')}</div>`;
+  note='After each dose the device waits 30 minutes before reading the soil again.';}
+ if(v.mode==='schedule'){$('mode-settings-title').textContent='Schedule';
+  rows=`<div class="setting-row" style="display:block;padding-top:4px"><div class="days">${['M','T','W','T','F','S','S'].map((d,i)=>`<button class="${c.days.includes(i)?'on':''}" data-day="${i}" aria-label="${DAYS[i]}" aria-pressed="${c.days.includes(i)}">${d}</button>`).join('')}</div></div><div class="setting-row"><div>Time<small>Device local time</small></div><input class="time-input" type="time" value="${c.time}" id="sched-time"></div><div class="setting-row"><div>Dose<small>Estimated from pump flow</small></div>${stepper('dose2',c.dose2,' ml')}</div><div class="setting-row"><div>Skip if soil is still wet<small>Above ${b[1]}, the top of the good range</small></div><button class="switch" role="switch" aria-checked="${c.skipWet}" id="skip-wet" aria-label="Skip if wet"></button></div>`;
+  note=`${c.days.length===7?'Every day':c.days.length+' day'+(c.days.length>1?'s':'')+' a week'} at ${c.time}.`;}
+ if(v.mode==='manual'){$('mode-settings-title').textContent='Manual';
+  rows=`<div class="setting-row"><div>Remind me when the soil is dry<small>Below ${b[0]}, the bottom of the good range</small></div><button class="switch" role="switch" aria-checked="${c.remind}" id="remind" aria-label="Dry reminder"></button></div>`;
+  note='PlantSignal will not water this pot on its own. Use "Water now" below.';}
+ $('mode-settings').innerHTML=rows;
+ const low=p.tankLowAt!==null;
+ $('mode-note').textContent=low?'The water tank is low, so the device will skip watering until you refill it.':note;$('mode-note').className='note'+(low?' warn':'');
+ document.querySelector('.water-now .stepper').outerHTML=stepper('manualDose',p.cfg.manualDose,' ml');
+ const wn=$('water-now');wn.disabled=low||!p.online||p.fresh;
+ $('wn-sub').textContent=low?'Refill the tank first':!p.online?'Base unit is offline':p.fresh?'Calibrate the sensor first':'One dose, within the device\'s limits';
+ $('tank-row').innerHTML=`<div class="mini-tank ${low?'low':''}"><i></i></div><div><strong>${low?'Water tank low':'Water tank OK'}</strong><small>${low?'Refill through the lid. The float switch detects the refill and watering resumes.':'The float switch only knows whether there is enough water for the pump, not exactly how much.'}</small></div>`;
+ updateApply();
+}
+function renderStats(){
+ const p=cur,b=$('stats-body');
+ document.querySelectorAll('.mini-seg button').forEach(x=>x.classList.toggle('on',x.dataset.period===period));
+ $('st-title').textContent=period==='week'?'Last 7 days':'Last 4 weeks';
+ if(p.fresh){b.innerHTML='<div class="empty">No statistics yet.<br>They start after the first day of readings and the first watering.</div>';return}
+ const days=period==='week'?7:28,from=Math.max(0,NOW_STEP-days*8+1);
+ const ws=waterings(p,from),ml=ws.reduce((a,e)=>a+e.ml,0);
+ const seg=p.series.slice(Math.max(0,from)),avg=Math.round(seg.reduce((a,v)=>a+v,0)/seg.length);
+ const gap=ws.length>1?((ws[ws.length-1].s-ws[0].s)/(ws.length-1)*3):null;
+ const gapTxt=gap===null?'–':gap>=24?(gap/24).toFixed(1)+'<small> days</small>':Math.round(gap)+'<small> h</small>';
+ const lows=p.events.filter(e=>(e.type==='low'||e.type==='blocked')&&e.s>=from).length;
+ let vals,labels;
+ if(period==='week'){vals=[];labels=[];for(let d=SIM_DAYS-7;d<SIM_DAYS;d++){vals.push(ws.filter(e=>dayOf(e.s)===d).reduce((a,e)=>a+e.ml,0));labels.push(DAYS[weekdayOf(d*8)][0])}}
+ else{vals=[0,1,2,3].map(w=>ws.filter(e=>Math.floor(dayOf(e.s)/7)===w).reduce((a,e)=>a+e.ml,0));labels=['3–9 Nov','10–16 Nov','17–23 Nov','24–30 Nov']}
+ const axis=period==='week'?[...Array(7)].map((_,i)=>DAYS[weekdayOf((SIM_DAYS-7+i)*8)]):['3 Nov','10 Nov','17 Nov','24 Nov','30 Nov'];
+ const evs=p.events.filter(e=>e.s>=from).slice(-5).reverse();
+ b.innerHTML=`<div class="tiles"><div class="tile"><span>Water used</span><b>${ml}<small> ml</small></b><em>Estimated from pump flow</em></div><div class="tile"><span>Waterings</span><b>${ws.length}</b><em>${lows?lows+' blocked · tank low':p.mode==='manual'?'All by "Water now"':MODES[p.mode].name+' mode'}</em></div><div class="tile"><span>Avg. time between</span><b>${gapTxt}</b><em>Between doses</em></div><div class="tile"><span>Avg. soil moisture</span><b>${avg}<small> / 100</small></b><em>${moistWord(avg,band(p))} · range ${band(p)[0]}–${band(p)[1]}</em></div></div>
+ <div class="chart"><div class="chart-top">Water used<span>${period==='week'?'ml per day':'ml per week'}</span></div>${barChart(vals,labels)}</div>
+ <div class="chart">${moistChart(p,from,NOW_STEP,period==='week'?1:4,axis,'Moisture and watering',period==='week'?'Every 3 h':'Every 12 h')}</div>
+ <div class="heading-row"><h3>Recent events</h3><span class="muted" style="font-size:11px">Sample data</span></div>
+ <div class="ev-list">${evs.map(evRow).join('')||'<p class="muted">No events in this period.</p>'}</div>`;
+}
+function evRow(e){
+ const t=fmtTime(e.s);
+ if(e.type==='water')return `<div class="ev"><div class="ico"><svg class="icon"><use href="#i-drop"/></svg></div><div><strong>Watered · ${e.ml} ml</strong><p>${t} · ${e.cause}</p></div></div>`;
+ if(e.type==='skip')return `<div class="ev"><div class="ico"><svg class="icon"><use href="#i-cal"/></svg></div><div><strong>Scheduled watering skipped</strong><p>${t} · ${e.why}</p></div></div>`;
+ if(e.type==='low')return `<div class="ev"><div class="ico warn"><svg class="icon"><use href="#i-alert"/></svg></div><div><strong>Water tank low</strong><p>${t} · pump blocked by float switch</p></div></div>`;
+ if(e.type==='blocked')return `<div class="ev"><div class="ico warn"><svg class="icon"><use href="#i-drop"/></svg></div><div><strong>Watering blocked</strong><p>${t} · tank low</p></div></div>`;
+ if(e.type==='offline')return `<div class="ev"><div class="ico off"><svg class="icon"><use href="#i-off"/></svg></div><div><strong>Base unit went offline</strong><p>${t} · no contact since</p></div></div>`;
+ return '';
+}
+
+/* ---- alerts / settings / care / edit ---- */
+function renderAlerts(){
+ const act=[],rec=[];
+ pots.forEach(p=>{const ico=`<div class="thumb-mini"><img src="${IMG+p.img}" alt=""></div>`;
+  if(p.tankLowAt!==null)act.push(`<button class="alert-row" data-go="pot:${p.id}:watering"><div class="ico warn"><svg class="icon"><use href="#i-alert"/></svg></div><div><strong>${p.name}: refill the water tank</strong><p>Since ${fmtTime(p.tankLowAt).toLowerCase()}. Watering is paused until then.</p></div><svg class="icon"><use href="#i-arrow"/></svg></button>`);
+  if(!p.online)act.push(`<button class="alert-row" data-go="pot:${p.id}:overview"><div class="ico off"><svg class="icon"><use href="#i-off"/></svg></div><div><strong>${p.name}: base unit offline</strong><p>Last seen ${p.seen}. Check power and Wi-Fi (${p.wifi}).</p></div><svg class="icon"><use href="#i-arrow"/></svg></button>`);
+  if(p.mode==='manual'&&p.moisture<band(p)[0])act.push(`<button class="alert-row" data-go="pot:${p.id}:watering"><div class="ico warn"><svg class="icon"><use href="#i-drop"/></svg></div><div><strong>${p.name}: soil is getting dry</strong><p>Moisture ${p.moisture} / 100 · manual mode.</p></div><svg class="icon"><use href="#i-arrow"/></svg></button>`);
+  const lw=lastWater(p);if(lw)rec.push({s:lw.s,h:`<button class="alert-row" data-go="pot:${p.id}:stats">${ico}<div><strong>${p.name} watered · ${lw.ml} ml</strong><p>${fmtTime(lw.s)} · ${lw.cause}</p></div><svg class="icon"><use href="#i-arrow"/></svg></button>`});
+ });
+ $('alerts-action').innerHTML=act.join('')||'<p class="muted">Nothing right now.</p>';
+ $('alerts-recent').innerHTML=rec.sort((a,b)=>b.s-a.s).map(r=>r.h).join('');
+ $('settings-devices').innerHTML=pots.map(p=>`<div class="setting-row"><div>${p.device}<small>${p.name} · ${p.online?'Online':'Offline'} · ${p.wifi}</small></div><span class="pill ${p.online?'':'off'}">${p.online?'Online':'Offline'}</span></div>`).join('');
+ bind($('alerts'));
+}
+function renderCare(){const p=cur;$('care-photo').src=$('care-photo').dataset.user||IMG+p.img;$('care-species').textContent=p.species;$('care-moist').textContent=p.fresh?'Moisture –':`Moisture ${p.moisture} / 100`;$('care-mode').textContent=MODES[p.mode].name+' watering';document.querySelectorAll('.pot-name-el').forEach(e=>e.textContent=p.name)}
+function renderEdit(){const p=cur;$('edit-name').value=p.name;$('edit-room').value=p.room;const sel=$('edit-species');if(![...sel.options].some(o=>o.text===p.species))sel.add(new Option(p.species));sel.value=p.species;
+ $('edit-device').innerHTML=`<div class="setting-row"><div>Linked base unit<small>${p.device} · ${p.wifi}</small></div><span class="pill ${p.online?'':'off'}">${p.online?'Online':'Offline'}</span></div><div class="setting-row"><div>Change Wi-Fi network<small>Re-pair over Bluetooth</small></div><svg class="icon"><use href="#i-arrow"/></svg></div>`}
+
+/* ---- add-pot wizard ---- */
+function qrSvg(){let s='',r=7;const on=(x,y)=>{s+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#1d3a2c"/>`};
+ const finder=(ox,oy)=>{for(let y=0;y<7;y++)for(let x=0;x<7;x++)if(x===0||y===0||x===6||y===6||(x>1&&x<5&&y>1&&y<5))on(ox+x,oy+y)};finder(0,0);finder(22,0);finder(0,22);
+ for(let y=0;y<29;y++)for(let x=0;x<29;x++){if((x<8&&y<8)||(x>20&&y<8)||(x<8&&y>20))continue;if(((x*13+y*7+(x*y)%5)*2654435761>>>0)%7<3)on(x,y)}$('qr-svg').innerHTML=s}
+function renderAdd(){
+ document.querySelectorAll('.add-step').forEach(e=>e.style.display=+e.dataset.step===addStep?'block':'none');
+ document.querySelectorAll('#steps i').forEach((e,i)=>e.classList.toggle('on',i<addStep));
+ $('add-back-label').textContent=addStep===1?'My pots':'Back';
+ $('new-mode-list').innerHTML=Object.entries(MODES).map(([k,m])=>`<button class="mode-opt ${newMode===k?'on':''}" data-newmode="${k}"><div class="round-icon"><svg class="icon"><use href="#${m.icon}"/></svg></div><div><strong>${m.name}${k==='auto'?' <span class="pill" style="font-size:11px;padding:3px 6px;margin-left:4px">Suggested</span>':''}</strong><small>${m.desc}</small></div><span class="radio"></span></button>`).join('');
+ document.querySelectorAll('[data-newmode]').forEach(b=>b.onclick=()=>{newMode=b.dataset.newmode;renderAdd()});
+}
+
+/* ---- navigation ---- */
+function actionCount(){return pots.reduce((a,p)=>a+(p.tankLowAt!==null)+(!p.online)+(p.mode==='manual'&&p.moisture<band(p)[0]),0)}
+function show(name){
+ const need=actionCount();$('nav-badge').textContent=need;$('nav-badge').style.display=need?'grid':'none';
+ screen=name;document.querySelectorAll('.screen').forEach(el=>{el.classList.toggle('active',el.id===name);if(el.id===name)el.scrollTop=0});
+ const navKey=['alerts','settings'].includes(name)?name:'pots';
+ document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===navKey));
+ if(name==='pots')renderPots();if(name==='pot')renderPot();if(name==='care')renderCare();if(name==='edit')renderEdit();if(name==='alerts'||name==='settings')renderAlerts();if(name==='add')renderAdd();
+ document.querySelectorAll('.preview-nav button').forEach(b=>{const g=b.dataset.go;b.classList.toggle('active',g===name||(name==='pot'&&g===`pot:${cur.id}:${tab}`)||(name==='add'&&g.startsWith('add')))});
+}
+function go(target){const [n,a,b]=target.split(':');
+ if(n==='pot'&&a){cur=pots.find(p=>p.id===a)||cur;if(b)tab=b}
+ if(n==='add'){addStep=+(a||1)}
+ show(n)}
+function bind(root){root.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go))}
+bind(document);
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;renderPot()});
+document.querySelector('#tab-overview [data-tab]').onclick=()=>{tab='watering';renderPot()};
+document.querySelectorAll('.mini-seg button').forEach(b=>b.onclick=()=>{period=b.dataset.period;renderStats()});
+let toastTimer;function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3200)}
+
+function changed(msg){const p=cur;p.pending=true;renderWatering();
+ if(p.online){clearTimeout(p._t);p._t=setTimeout(()=>{p.pending=false;p.confirmed='just now';if(screen==='pot')renderPot();toast(msg||'Simulated: the device confirmed the new settings.')},1100)}
+ else toast('Saved. The offline base unit will pick it up when it reconnects.')}
+function confirmSheet(title,text,ok,fn){$('sheet-title').textContent=title;$('sheet-text').textContent=text;$('sheet-ok').textContent=ok;$('sheet-bg').classList.add('open');$('sheet-ok').onclick=()=>{$('sheet-bg').classList.remove('open');fn()};$('sheet-cancel').onclick=()=>$('sheet-bg').classList.remove('open')}
+function applyDraft(){const p=cur,d=p.draft;if(!d)return;
+ const commit=()=>{const old=p.mode;d.cfg.manualDose=p.cfg.manualDose;p.mode=d.mode;p.cfg=d.cfg;p.draft=null;changed(old!==p.mode?`Simulated: ${p.device} switched to ${MODES[p.mode].name.toLowerCase()} mode.`:null);renderPot()};
+ if(d.mode==='manual'&&p.mode!=='manual')confirmSheet(`Switch ${p.name} to Manual?`,`PlantSignal will stop watering ${p.name} on its own. You will need to tap "Water now" yourself${d.cfg.remind?'. You still get a reminder when the soil gets dry.':'.'}`,'Switch to Manual',commit);else commit()}
+$('tab-watering').addEventListener('click',e=>{
+ const p=cur,m=e.target.closest('[data-mode]');
+ if(m){edit(p).mode=m.dataset.mode;renderWatering();return}
+ const st=e.target.closest('.stepper button');
+ if(st){const key=st.parentElement.dataset.key,[lo,hi,step]=LIM[key];const c=key==='manualDose'?p.cfg:edit(p).cfg;c[key]=Math.min(hi,Math.max(lo,c[key]+step*+st.dataset.d));renderWatering();return}
+ const d=e.target.closest('[data-day]');if(d){const c=edit(p).cfg,i=+d.dataset.day;c.days=c.days.includes(i)?c.days.filter(x=>x!==i):[...c.days,i].sort();if(!c.days.length)c.days=[i];renderWatering();return}
+ if(e.target.id==='skip-wet'){const c=edit(p).cfg;c.skipWet=!c.skipWet;renderWatering();return}
+ if(e.target.id==='remind'){const c=edit(p).cfg;c.remind=!c.remind;renderWatering();return}
+ if(e.target.id==='discard'){p.draft=null;renderWatering();return}
+ if(e.target.id==='apply'){applyDraft();return}
+});
+$('tab-watering').addEventListener('change',e=>{if(e.target.id==='sched-time'){edit(cur).cfg.time=e.target.value;renderWatering()}});
+$('tab-watering').addEventListener('input',e=>{if(e.target.id==='thr'){const v=+e.target.value;edit(cur).cfg.threshold=v;$('thr-word').textContent=moistWord(v,band(cur))+' · '+v;updateApply()}});
+$('water-now').onclick=()=>{const b=$('water-now'),p=cur;b.disabled=true;b.querySelector('span').textContent=`Watering · ${p.cfg.manualDose} ml…`;
+ setTimeout(()=>{p.events.push({s:NOW_STEP,type:'water',ml:p.cfg.manualDose,cause:'Manual · Water now'});p.series[NOW_STEP]=Math.min(82,p.moisture+Math.round(p.cfg.manualDose*.62));p.moisture=p.series[NOW_STEP];b.querySelector('span').textContent='Water now';renderPot();toast(`Simulated: ${p.cfg.manualDose} ml delivered. A real device reports the actual stop reason.`)},1300)};
+document.querySelectorAll('#settings .switch:not(#dark-toggle)').forEach(s=>s.onclick=()=>s.setAttribute('aria-checked',s.getAttribute('aria-checked')!=='true'));
+function setTheme(dark,save){document.querySelector('.phone').classList.toggle('dark',dark);$('dark-toggle').setAttribute('aria-checked',dark);if(save){try{localStorage.setItem('ps-theme',dark?'dark':'light')}catch(e){}}}
+$('dark-toggle').onclick=()=>setTheme($('dark-toggle').getAttribute('aria-checked')!=='true',true);
+{let t=qs.get('theme');if(!t){try{t=localStorage.getItem('ps-theme')}catch(e){}}if(t==='dark')setTheme(true)}
+
+$('add-back').onclick=()=>{if(addStep>1){addStep--;renderAdd()}else go('pots')};
+$('simulate-scan').onclick=()=>{addStep=2;renderAdd();toast('Simulated scan: PLANT_7C31E0, pairing code read from the sticker.')};
+$('manual-code').onclick=()=>toast('Design preview: you would type the 12-character code printed under the QR.');
+$('nets').onclick=e=>{const n=e.target.closest('.net');if(!n)return;document.querySelectorAll('.net').forEach(x=>x.classList.toggle('on',x===n))};
+$('connect-wifi').onclick=()=>{const li=document.querySelectorAll('#conn-list li'),b=$('connect-wifi');b.disabled=true;b.querySelector('span').textContent='Connecting…';
+ setTimeout(()=>li[1].classList.remove('wait'),700);setTimeout(()=>li[2].classList.remove('wait'),1400);
+ setTimeout(()=>{b.disabled=false;b.querySelector('span').textContent='Connect device';addStep=3;renderAdd();li[1].classList.add('wait');li[2].classList.add('wait')},2000)};
+$('to-step4').onclick=()=>{if(!$('new-name').value.trim()){toast('Please give the plant a name.');return}addStep=4;renderAdd()};
+$('finish-add').onclick=()=>{const p={id:'new'+pots.length,name:$('new-name').value.trim(),species:$('new-species').value,room:$('new-room').value.trim()||'Home',img:'sample-plant.svg',device:'PLANT_7C31E0',wifi:document.querySelector('.net.on').childNodes[1].textContent,online:true,seen:'just now',tankLowAt:null,mode:newMode,fresh:true,
+ cfg:{threshold:35,dose:35,maxDay:2,days:[0,3],time:'08:00',dose2:35,skipWet:true,manualDose:35,remind:true},series:[50],events:[],moisture:50};
+ pots.push(p);cur=p;tab='overview';show('pot');toast(`${p.name} added. Calibrate the soil sensor next.`)};
+$('save-edit').onclick=()=>{const p=cur,n=$('edit-name').value.trim();if(!n){toast('Please give the plant a name.');return}p.name=n;p.room=$('edit-room').value.trim();p.species=$('edit-species').value;show('pot');toast('Saved in this design preview only.')};
+$('recal').onclick=()=>toast('Design preview: calibration guides you through dry soil, then freshly watered soil.');
+$('remove-pot').onclick=()=>toast('Design preview: removing a pot would ask for confirmation first.');
+$('ask').onclick=()=>{if(!$('question').value.trim()){toast('Add a question about your plant first.');return}const b=$('ask');b.disabled=true;b.querySelector('span').textContent='Preparing example…';setTimeout(()=>{b.disabled=false;b.querySelector('span').textContent='Ask PlantSignal';toast('Illustrative response only. No external API was called.')},450)};
+$('photo-file').onchange=e=>{if(e.target.files[0]){const u=URL.createObjectURL(e.target.files[0]);$('care-photo').src=u;$('care-photo').dataset.user=u;toast('Photo preview stays in this browser; it is not uploaded.')}};
+
+qrSvg();
+if(qs.get('period'))period=qs.get('period');
+const start=qs.get('screen')||'pots';
+if(start==='pot'||start==='care'||start==='edit'){cur=pots.find(p=>p.id===qs.get('pot'))||pots[0];tab=qs.get('tab')||'overview'}
+if(start==='add')addStep=+(qs.get('step')||1);
+show(start);
+if(qs.get('scroll')){const el=document.querySelector('.screen.active');el.scrollTop=+qs.get('scroll')}
+window.PlantSignalPrototype={go,get screen(){return screen},pots};
 </script></body></html>
