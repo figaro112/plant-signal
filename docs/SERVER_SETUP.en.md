@@ -25,15 +25,13 @@ plant-signal/
 │   │       ├── mosquitto.conf  broker settings (committed)
 │   │       ├── acl             who may use which topic (committed)
 │   │       └── passwd          hashed passwords (NOT committed)
-│   ├── db/
-│   │   └── init/
-│   │       ├── 001_schema.sql  tables (committed)
-│   │       └── 002_dev_seed.sql  test device (committed)
 │   └── backend/
 │       ├── package.json
 │       ├── Dockerfile
 │       ├── .dockerignore
-│       ├── src/index.js        MQTT → database, HTTP API
+│       ├── migrations/         database tables
+│       ├── src/                MQTT → database, HTTP API, WebSocket
+│       ├── test/               end-to-end tests
 │       └── scripts/fake-device.js  pretends to be a base unit
 ├── prototypes/firmware/mqtt_telemetry_test/mqtt_telemetry_test.ino
 └── docs/SERVER_SETUP.en.md     this guide
@@ -147,49 +145,9 @@ The `passwd` file is created in step 6, once `docker-compose.yml` exists.
 
 ## 5. Database schema
 
-The PostgreSQL image runs every `.sql` file in `/docker-entrypoint-initdb.d` **once, when the database is empty**. That is enough for the start. When the schema starts changing often, switch to a migration tool (for example `node-pg-migrate`).
+The tables are in `server/backend/migrations/*.sql`. The backend runs every new file once, in alphabetical order, when it starts; existing data stays. To change the schema, **add a new file** (`003_...sql`). Never edit one that has already run.
 
-`server/db/init/001_schema.sql` — the first three tables from the "Minimal data model"; users, pots, settings and alerts come later:
-
-```sql
-CREATE TABLE device (
-  id               text PRIMARY KEY,              -- PLANT_xxxxxx = MQTT username
-  firmware_version text,
-  online           boolean NOT NULL DEFAULT false,
-  last_seen        timestamptz,
-  created_at       timestamptz NOT NULL DEFAULT now()
-);
-
-CREATE TABLE reading (
-  id        bigserial PRIMARY KEY,
-  device_id text NOT NULL REFERENCES device(id) ON DELETE CASCADE,
-  ts        timestamptz NOT NULL,
-  raw       integer,          -- raw ADC value
-  moisture  real,             -- calibrated relative index, not a volume %
-  tank_ok   boolean,
-  rssi      integer
-);
-CREATE INDEX reading_device_ts ON reading (device_id, ts DESC);
-
-CREATE TABLE watering_event (
-  id        text PRIMARY KEY,  -- event id from the device: duplicates are ignored
-  device_id text NOT NULL REFERENCES device(id) ON DELETE CASCADE,
-  ts        timestamptz NOT NULL,
-  type      text NOT NULL,     -- watered / blocked / skipped / tank_low / ...
-  cause     text,
-  ml        integer,
-  reason    text,
-  payload   jsonb NOT NULL     -- the whole original message
-);
-```
-
-`server/db/init/002_dev_seed.sql`:
-
-```sql
-INSERT INTO device (id) VALUES ('PLANT_4D43F0');
-```
-
-To apply a changed schema in development, wipe the database and start again: `docker compose down -v` then `docker compose up -d` (**this deletes all data**).
+There is nothing to do here by hand. The tables appear when the backend starts for the first time (step 8).
 
 ---
 
@@ -209,7 +167,6 @@ services:
       - "127.0.0.1:5432:5432"        # only this PC can connect
     volumes:
       - pgdata:/var/lib/postgresql/data
-      - ./db/init:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U plantsignal -d plantsignal"]
       interval: 5s
@@ -274,7 +231,7 @@ docker compose ps          # both "running", postgres "healthy"
 docker compose logs mosquitto
 ```
 
-Check the tables:
+Check the tables (after the first backend start, step 8):
 
 ```powershell
 docker compose exec postgres psql -U plantsignal -d plantsignal -c "\dt"
@@ -303,6 +260,13 @@ Terminal 1 shows `plantsignal/PLANT_4D43F0/telemetry hello`.
 ---
 
 ## 8. Backend on your PC
+
+> **Now:** the backend is built, so don't create the files below. They show how the first version started. The current code and API: [`server/backend/README.md`](../server/backend/README.md). What you need:
+>
+> 1. Add `DEV_ENDPOINTS=true` to `server/.env`; without it, the `/devices` pages below don't exist.
+> 2. `cd server\backend`, then `npm install`.
+> 3. `npm run add-device -- PLANT_4D43F0 <pairing code>`. The ESP32 prints the code (`PoP`) in the Serial Monitor at boot.
+> 4. `npm run dev`
 
 Run the backend directly with Node while you develop (fast restarts with `--watch`); the database and broker stay in Docker.
 
@@ -582,8 +546,9 @@ Check <http://localhost:3000/health> again. From now on you can choose: everythi
 | `docker compose ps` | What is running |
 | `docker compose logs -f mosquitto` | Follow broker logs (also `backend`, `postgres`) |
 | `docker compose stop` | Stop, keep data |
-| `docker compose down` | Remove containers, keep data |
-| `docker compose down -v` | Remove containers **and all data** (database re-created from `db/init`) |
+| `docker compose --profile full down` | Remove containers, the backend included; keep data |
+| `docker compose down` | The same, but the backend container keeps running without a database and broker |
+| `docker compose down -v` | Remove containers **and all data** (accounts and pots too) |
 | `docker compose exec postgres psql -U plantsignal -d plantsignal` | SQL console |
 | `docker compose kill -s SIGHUP mosquitto` | Reload passwords/ACL after adding a device |
 
@@ -597,9 +562,9 @@ Check <http://localhost:3000/health> again. From now on you can choose: everythi
 | Messages from a device never arrive | ACL: the topic must start with `plantsignal/<its own username>/`. |
 | ESP32 `rc=-2` | It can't reach the PC: wrong IP, different network, firewall, or hotspot client isolation. |
 | Backend: `password authentication failed` | `DB_PASSWORD` was changed after the database was created. The password is set only on first start: `docker compose down -v`. |
-| Schema change not applied | `db/init` runs only on an empty database: `docker compose down -v`. |
-| Backend: `relation "device" does not exist` | Same as above — the volume existed before the SQL files. |
-| `\dt` → *Did not find any relations* | An init file failed, or the volume existed before the files. The files run in **alphabetical order**, so keep the `001_` / `002_` prefixes (the seed must run after the schema). Check `docker compose logs postgres`, then `docker compose down -v`. |
+| Schema change not applied | Migrations run when the backend starts: restart it. A file that has already run is never run again, so add a new one. |
+| Backend: `relation "device" does not exist` | The migrations did not run. Look for an error at the start of the backend log. |
+| `\dt` → *Did not find any relations* | The backend has not started yet. It creates the tables. |
 
 ---
 

@@ -1,4 +1,5 @@
-CREATE TABLE device (
+-- The first three tables. IF NOT EXISTS: databases made by the old db/init scripts already have them.
+CREATE TABLE IF NOT EXISTS device (
   id               text PRIMARY KEY,              -- PLANT_xxxxxx = MQTT username
   firmware_version text,
   online           boolean NOT NULL DEFAULT false,
@@ -6,7 +7,7 @@ CREATE TABLE device (
   created_at       timestamptz NOT NULL DEFAULT now()
 );
 
-CREATE TABLE reading (
+CREATE TABLE IF NOT EXISTS reading (
   id        bigserial PRIMARY KEY,
   device_id text NOT NULL REFERENCES device(id) ON DELETE CASCADE,
   ts        timestamptz NOT NULL,
@@ -15,10 +16,10 @@ CREATE TABLE reading (
   tank_ok   boolean,
   rssi      integer
 );
-CREATE INDEX reading_device_ts ON reading (device_id, ts DESC);
+CREATE INDEX IF NOT EXISTS reading_device_ts ON reading (device_id, ts DESC);
 
-CREATE TABLE watering_event (
-  id        text PRIMARY KEY,  -- event id from the device: duplicates are ignored
+CREATE TABLE IF NOT EXISTS watering_event (
+  id        text PRIMARY KEY,
   device_id text NOT NULL REFERENCES device(id) ON DELETE CASCADE,
   ts        timestamptz NOT NULL,
   type      text NOT NULL,     -- watered / blocked / skipped / tank_low / ...

@@ -1,0 +1,38 @@
+# Throw-away database and broker for "npm test". Separate from the development data.
+name: plantsignal-test
+
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: plantsignal
+      POSTGRES_USER: plantsignal
+      POSTGRES_PASSWORD: test
+    ports:
+      - "127.0.0.1:55432:5432"
+    tmpfs: /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U plantsignal -d plantsignal"]
+      interval: 1s
+      retries: 60
+
+  mosquitto:
+    image: eclipse-mosquitto:2.1.4-alpine
+    ports:
+      - "127.0.0.1:51883:1883"
+    volumes:
+      - ./mosquitto/config/acl:/test/acl:ro
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        cd /tmp
+        mosquitto_passwd -c -b passwd backend test
+        mosquitto_passwd -b passwd PLANT_AAAAAA test
+        mosquitto_passwd -b passwd PLANT_BBBBBB test
+        cp /test/acl acl
+        printf 'listener 1883\nallow_anonymous false\npassword_file /tmp/passwd\nacl_file /tmp/acl\nuser root\n' > test.conf
+        exec mosquitto -c test.conf
+    healthcheck:
+      test: ["CMD-SHELL", "mosquitto_pub -u backend -P test -t plantsignal/health -m ok"]
+      interval: 1s
+      retries: 30

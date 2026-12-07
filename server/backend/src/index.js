@@ -1,86 +1,62 @@
+import rateLimit from '@fastify/rate-limit';
+import websocket from '@fastify/websocket';
 import Fastify from 'fastify';
-import mqtt from 'mqtt';
-import pg from 'pg';
+import { db, migrate } from './db.js';
+import { fail } from './errors.js';
+import { startJobs } from './jobs.js';
+import { liveRoute } from './live.js';
+import { broker, startMqtt } from './mqtt.js';
+import { devRoutes } from './routes/dev.js';
+import { potRoutes } from './routes/pots.js';
+import { sharingRoutes } from './routes/sharing.js';
+import { publicUserRoutes, userRoutes } from './routes/users.js';
 
-const db = new pg.Pool({ connectionString: process.env.DATABASE_URL });
+await migrate();
+startMqtt();
 
-// ---------- MQTT: device → database ----------
-const broker = mqtt.connect(process.env.MQTT_URL, {
-  username: 'backend',
-  password: process.env.MQTT_BACKEND_PASSWORD,
-  clientId: 'plantsignal-backend',
+const app = Fastify({
+  // true behind Caddy (HTTPS, later): the real client address is then in a header.
+  trustProxy: process.env.TRUST_PROXY === 'true',
+  // Wrong input is an error. By default Fastify would turn null into 0 and drop unknown fields.
+  ajv: { customOptions: { coerceTypes: false, removeAdditional: false, allowUnionTypes: true } },
 });
 
-broker.on('connect', () => {
-  console.log('MQTT connected');
-  broker.subscribe(
-    ['plantsignal/+/telemetry', 'plantsignal/+/event', 'plantsignal/+/status'],
-    { qos: 1 },
-  );
-});
-broker.on('error', (err) => console.error('MQTT error:', err.message));
-
-broker.on('message', async (topic, payload) => {
-  const [, deviceId, kind] = topic.split('/');
-  const text = payload.toString();
-  try {
-    if (kind === 'status') {
-      await db.query(
-        'UPDATE device SET online = $2, last_seen = now() WHERE id = $1',
-        [deviceId, text === 'online'],
-      );
-    } else if (kind === 'telemetry') {
-      const m = JSON.parse(text);
-      await db.query(
-        `INSERT INTO reading (device_id, ts, raw, moisture, tank_ok, rssi)
-         VALUES ($1, COALESCE($2::timestamptz, now()), $3, $4, $5, $6)`,
-        [deviceId, m.ts ?? null, m.raw ?? null, m.moisture ?? null, m.tankOk ?? null, m.rssi ?? null],
-      );
-      await db.query(
-        'UPDATE device SET last_seen = now(), firmware_version = COALESCE($2, firmware_version) WHERE id = $1',
-        [deviceId, m.fw ?? null],
-      );
-    } else if (kind === 'event') {
-      const e = JSON.parse(text);
-      await db.query(
-        `INSERT INTO watering_event (id, device_id, ts, type, cause, ml, reason, payload)
-         VALUES ($1, $2, COALESCE($3::timestamptz, now()), $4, $5, $6, $7, $8)
-         ON CONFLICT (id) DO NOTHING`,
-        [e.id, deviceId, e.ts ?? null, e.type, e.cause ?? null, e.ml ?? null, e.reason ?? null, e],
-      );
-    }
-    console.log(topic, text);
-  } catch (err) {
-    console.error(`Could not handle ${topic}: ${err.message}`);
+app.setErrorHandler((err, req, reply) => {
+  const status = err.statusCode ?? 500;
+  if (status >= 500 && !err.expected) {
+    console.error(`${req.method} ${req.url}:`, err);
+    return reply.code(500).send({ error: 'server_error', message: 'Something went wrong on the server.' });
   }
+  const code = err.validation ? 'bad_request' : status === 429 ? 'too_many_requests' : err.code ?? 'error';
+  return reply.code(status).send({ error: code, message: err.message });
 });
+app.setNotFoundHandler(async () => { throw fail(404, 'not_found', 'No such address.'); });
 
-// ---------- HTTP API for the app ----------
-// const app = Fastify({ routerOptions: {ignoreTrailingSlash: true}});
-const app = Fastify();
-
+await app.register(rateLimit, { global: false });
+await app.register(websocket, { options: { maxPayload: 4096 } });
 
 app.get('/health', async () => {
   await db.query('SELECT 1');
   return { ok: true, mqtt: broker.connected };
 });
-
-app.get('/devices/:id/readings', async (req) => {
-  const { rows } = await db.query(
-    `SELECT ts, raw, moisture, tank_ok, rssi FROM reading
-     WHERE device_id = $1 ORDER BY ts DESC LIMIT 50`,
-    [req.params.id],
-  );
-  return rows;
-});
-
-app.get('/devices', async () => {
-  const { rows } = await db.query(
-    'SELECT id, online, last_seen, firmware_version FROM device ORDER BY id',
-  );
-  return rows;
-});
+app.register(async (scope) => liveRoute(scope));
+app.register(publicUserRoutes);
+app.register(userRoutes);
+app.register(potRoutes);
+app.register(sharingRoutes);
+if (process.env.DEV_ENDPOINTS === 'true') app.register(devRoutes);
 
 const port = Number(process.env.PORT ?? 3000);
 await app.listen({ host: '0.0.0.0', port });
 console.log(`HTTP on http://localhost:${port}`);
+const jobs = startJobs(Number(process.env.JOBS_INTERVAL_MS ?? 60_000));
+
+for (const signal of ['SIGINT', 'SIGTERM']) {
+  process.once(signal, async () => {
+    clearInterval(jobs);
+    await app.close();
+    await broker.endAsync();
+    await db.end();
+    process.exit(0);
+  });
+}

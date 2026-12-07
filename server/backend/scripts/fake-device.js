@@ -1,7 +1,18 @@
+// Pretends to be the base unit DEV_DEVICE_ID: sends readings, confirms settings, answers commands.
+// Don't run it together with the real ESP32: the same ID makes them disconnect each other.
+//
+// Keys (then Enter): e = tank empty, f = tank full, d = dry soil reminder,
+//                    x = sensor fault, o = sensor OK, q = quit (goes offline)
+import { createInterface } from 'node:readline';
 import mqtt from 'mqtt';
 
 const id = process.env.DEV_DEVICE_ID;
 const t = (name) => `plantsignal/${id}/${name}`;
+const boot = Date.now();
+let seq = 0;
+let tankOk = true;
+let moisture = 50;
+let config = null;
 
 const c = mqtt.connect(process.env.MQTT_URL, {
   username: id,
@@ -10,22 +21,58 @@ const c = mqtt.connect(process.env.MQTT_URL, {
   will: { topic: t('status'), payload: 'offline', qos: 1, retain: true },
 });
 
+function publish(name, m) {
+  c.publish(t(name), JSON.stringify(m), { qos: name === 'telemetry' ? 0 : 1 });
+  console.log('sent', name, JSON.stringify(m));
+}
+const sendEvent = (type, extra) => publish('event', { id: `e-${boot}-${++seq}`, ts: new Date().toISOString(), type, ...extra });
+const sendReading = () => publish('telemetry', {
+  ts: new Date().toISOString(),
+  raw: Math.round(3090 - moisture * 21.9),
+  moisture,
+  calibrated: Boolean(config?.calib),
+  tankOk,
+  rssi: -50,
+  fw: 'fake-0.2',
+});
+
 c.on('connect', () => {
-  console.log(`connected as ${id}`);
+  console.log(`connected as ${id}. Keys + Enter: e/f tank empty/full, d dry, x/o sensor fault/OK, q quit`);
+  c.subscribe([t('config'), t('cmd')], { qos: 1 });
   c.publish(t('status'), 'online', { qos: 1, retain: true });
-  const send = () => {
-    const msg = {
-      ts: new Date().toISOString(),
-      raw: 2000 + Math.round(Math.random() * 400),
-      moisture: 30 + Math.round(Math.random() * 20),
-      tankOk: true,
-      rssi: -50,
-      fw: 'fake-0.1',
-    };
-    c.publish(t('telemetry'), JSON.stringify(msg));
-    console.log('sent', msg);
-  };
-  send();
-  setInterval(send, 5000);
+  sendReading();
 });
 c.on('error', (err) => { console.error(err.message); process.exit(1); });
+
+c.on('message', (topic, payload) => {
+  const m = JSON.parse(payload.toString());
+  console.log('got', topic, JSON.stringify(m));
+  if (topic === t('config')) {
+    config = m;
+    publish('config/ack', { version: m.version, ok: true });
+  } else if (m.type === 'water') {
+    if (!tankOk) return sendEvent('blocked', { cause: 'cmd', reason: 'tank_low', cmd: m.id });
+    const ml = m.ml ?? config?.[config.mode]?.doseMl ?? 30;
+    setTimeout(() => {   // the "pump" runs for 2 seconds
+      moisture = Math.min(95, moisture + 10);
+      sendEvent('watered', { ml, requestedMl: ml, cause: 'cmd', cmd: m.id, stop: 'dose_reached' });
+      sendReading();
+    }, 2000);
+  } else if (m.type === 'reset_wifi') {
+    sendEvent('wifi_reset', { cmd: m.id });
+  }
+});
+
+setInterval(() => {
+  moisture = Math.max(5, Math.round((moisture - 0.2) * 10) / 10);
+  if (c.connected) sendReading();
+}, 10_000);
+
+createInterface({ input: process.stdin }).on('line', (key) => {
+  if (key === 'e') { tankOk = false; sendEvent('tank_low'); }
+  else if (key === 'f') { tankOk = true; sendEvent('tank_refilled'); }
+  else if (key === 'd') { moisture = 20; sendEvent('dry', { moisture }); }
+  else if (key === 'x') sendEvent('sensor_fault', { raw: 0 });
+  else if (key === 'o') sendEvent('sensor_ok', { raw: 2000 });
+  else if (key === 'q') c.publish(t('status'), 'offline', { qos: 1, retain: true }, () => process.exit(0));
+});

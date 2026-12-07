@@ -11,7 +11,6 @@ services:
       - "127.0.0.1:5432:5432"        # only this PC can connect
     volumes:
       - pgdata:/var/lib/postgresql/data
-      - ./db/init:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U plantsignal -d plantsignal"]
       interval: 5s
@@ -35,6 +34,8 @@ services:
       MQTT_URL: mqtt://mosquitto:1883
       MQTT_BACKEND_PASSWORD: ${MQTT_BACKEND_PASSWORD}
       PORT: 3000
+      DEV_ENDPOINTS: ${DEV_ENDPOINTS:-false}
+      TRUST_PROXY: ${TRUST_PROXY:-false}
     ports:
       - "127.0.0.1:3000:3000"
     depends_on:

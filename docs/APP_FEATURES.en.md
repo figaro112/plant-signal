@@ -1,6 +1,6 @@
 # Mobile app — agreed direction and proposed scope
 
-**Concept 02, 26 October 2026; checked against design 04 on 26 November 2026.** A clickable HTML UI design prototype has been built; no integrated mobile app or backend exists. Android/iOS priority and framework are to be selected by the team.
+**Concept 02, 26 October 2026; checked against design 04 on 26 November 2026.** A clickable HTML UI design prototype has been built; the [backend](../server/backend/README.md) runs locally, but no mobile app exists yet. Android/iOS priority and framework are to be selected by the team.
 
 ## Available design preview
 

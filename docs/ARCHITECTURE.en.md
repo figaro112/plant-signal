@@ -1,6 +1,6 @@
 # System architecture
 
-**Updated 30 November 2026. This is a design, not a built system yet.**
+**Updated 7 December 2026.** The backend is built for local development ([code and API details](../server/backend/README.md)), without the care assistant, push notifications and HTTPS. The mobile app and the public server are still a design.
 
 **Decided:**
 - One server runs **Mosquitto** (MQTT broker), the **backend** and the **database**.
@@ -8,7 +8,7 @@
 - The mobile app talks only to the backend over **HTTPS REST + WebSocket**.
 - **Bluetooth LE** is used only to give a new base unit the home Wi-Fi details.
 
-**Still open:** backend language/framework, mobile framework, hosting provider, plant-care API provider and exact dose parameters.
+**Still open:** mobile framework, hosting provider, plant-care API provider and exact dose parameters.
 
 ![Components](../assets/architecture/components.png)
 
@@ -161,23 +161,26 @@ Later, with MQTT: a **Reset Wi-Fi** action in the pot's settings (owner only) fo
 - The owner manages access in the pot's settings under **People with access** and can remove anyone at any time ([19](../assets/app/v2/19-people-with-access.png)). When the owner deletes the base unit, everyone loses access.
 - **Decline**, expiry or removal: the requester gets a short notice; no details about the owner are revealed.
 
-## App ↔ backend API (sketch)
+## App ↔ backend API
+
+Message formats, error codes and WebSocket messages: [`server/backend/README.md`](../server/backend/README.md).
 
 | Method and path | Used by screen |
 |---|---|
-| `POST /auth/login` | Sign in |
+| `POST /auth/register` · `POST /auth/login` · `POST /auth/logout` | Create account · sign in · sign out |
 | `GET /pots` | My pots (summary, status, next watering) |
 | `GET /me` · `PUT /me` · `POST /me/password` | Settings → User (profile, change password) |
 | `GET /pots/{id}` · `PUT /pots/{id}` · `DELETE /pots/{id}` | Pot overview · pot settings |
 | `PUT /pots/{id}/config` | Watering tab → **Apply** (answers `202`, confirmation comes over the WebSocket) |
 | `POST /pots/{id}/water` | Water now |
+| `POST /pots/{id}/reset-wifi` | Pot settings → change Wi-Fi (owner only) |
 | `GET /pots/{id}/stats?period=week\|month` · `GET /pots/{id}/events` | Statistics tab |
 | `POST /devices/claim` | Add a pot (`409` if the unit already has an owner) |
-| `POST /devices/{id}/share-requests` · `DELETE /share-requests/{id}` | Already owned → *Send request to owner* · *Cancel request* |
+| `POST /devices/{id}/share-requests` · `GET /share-requests` · `DELETE /share-requests/{id}` | Already owned → *Send request to owner* · my sent requests · *Cancel request* |
 | `POST /share-requests/{id}/approve` · `POST /share-requests/{id}/decline` | Alerts → share request |
 | `GET /pots/{id}/members` · `DELETE /pots/{id}/members/{userId}` | Pot settings → People with access (owner only) |
 | `GET /alerts` · `POST /alerts/{id}/resolve` | Alerts |
-| `POST /pots/{id}/advice` | Care assistant (photo + question) |
+| `POST /pots/{id}/advice` | Care assistant (photo + question). Not built yet: answers `503` |
 | `WS /live` | Live updates: new reading, config confirmed, watering done/blocked, online/offline, new alert |
 
 ## Detailed diagrams

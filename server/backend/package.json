@@ -1,25 +1,28 @@
 {
-  "name": "backend",
+  "name": "plantsignal-backend",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "src/index.js",
   "private": true,
   "engines": {
     "node": ">=22"
   },
   "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test test/*.test.js",
     "dev": "node --watch --env-file=../.env src/index.js",
     "start": "node src/index.js",
     "fake-device": "node --env-file=../.env scripts/fake-device.js",
     "send-config": "node --env-file=../.env scripts/send-config.js",
-    "send-cmd": "node --env-file=../.env scripts/send-cmd.js"
+    "send-cmd": "node --env-file=../.env scripts/send-cmd.js",
+    "add-device": "node --env-file=../.env scripts/add-device.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@fastify/rate-limit": "^11.3.0",
+    "@fastify/websocket": "^11.3.8",
     "fastify": "^5.12.8",
     "mqtt": "^5.17.0",
     "pg": "^8.23.1"
