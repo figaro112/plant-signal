@@ -1,0 +1,49 @@
+name: plantsignal
+
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: plantsignal
+      POSTGRES_USER: plantsignal
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "127.0.0.1:5432:5432"        # only this PC can connect
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U plantsignal -d plantsignal"]
+      interval: 5s
+      retries: 10
+    restart: unless-stopped
+
+  mosquitto:
+    image: eclipse-mosquitto:2.1.4-alpine
+    ports:
+      - "1883:1883"                  # open to your network, so the ESP32 can connect
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+      - mosquitto-data:/mosquitto/data
+    restart: unless-stopped
+
+  backend:
+    profiles: ["full"]               # started only with --profile full (step 10)
+    build: ./backend
+    environment:
+      DATABASE_URL: postgres://plantsignal:${DB_PASSWORD}@postgres:5432/plantsignal
+      MQTT_URL: mqtt://mosquitto:1883
+      MQTT_BACKEND_PASSWORD: ${MQTT_BACKEND_PASSWORD}
+      PORT: 3000
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mosquitto:
+        condition: service_started
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  mosquitto-data:

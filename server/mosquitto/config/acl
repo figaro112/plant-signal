@@ -1,0 +1,9 @@
+user backend
+topic readwrite plantsignal/#
+
+pattern read  plantsignal/%u/config
+pattern read  plantsignal/%u/cmd
+pattern write plantsignal/%u/telemetry
+pattern write plantsignal/%u/event
+pattern write plantsignal/%u/status
+pattern write plantsignal/%u/config/ack

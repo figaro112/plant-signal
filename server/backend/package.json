@@ -1,0 +1,25 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "node --watch --env-file=../.env src/index.js",
+    "start": "node src/index.js",
+    "fake-device": "node --env-file=../.env scripts/fake-device.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "fastify": "^5.12.8",
+    "mqtt": "^5.17.0",
+    "pg": "^8.23.1"
+  }
+}

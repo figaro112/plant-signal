@@ -1,0 +1,1 @@
+INSERT INTO device (id) VALUES ('PLANT_4D43F0');

@@ -84,3 +84,10 @@ publishing/docusaurus/static-plant-signal/
 
 Claude outputs/
 
+# Server (docs/SERVER_SETUP.en.md)
+!.env.example
+server/mosquitto/config/passwd
+server/mosquitto/certs/
+
+# Real credentials in sketches
+prototypes/firmware/real_creds/
