@@ -4,7 +4,7 @@
 
 ## Available design preview
 
-[App design 02](DESIGN_PREVIEW.en.md) (30 November 2026) covers multiple pots: a pot list, a page for each pot with overview, watering mode and statistics, alerts, settings and a QR + Bluetooth add-a-pot flow. Agreed in this design: three watering modes (**Automatic** sensor-based, **Schedule**, **Manual** with *Water now*), statistics without refill history (the float switch only reports low/not low), and pairing by scanning a QR sticker on the base unit. No API or device calls occur.
+[App design 02](DESIGN_PREVIEW.en.md) (30 November 2026) covers multiple pots: a pot list, a page for each pot with overview, watering mode and statistics, alerts, settings with a user account page, sharing a pot with other accounts, and a QR + Bluetooth add-a-pot flow. Agreed in this design: three watering modes (**Automatic** sensor-based, **Schedule**, **Manual** with *Water now*), statistics without refill history (the float switch only reports low/not low), and pairing by scanning a QR sticker on the base unit. No API or device calls occur.
 
 ## Requested features
 

@@ -8,11 +8,11 @@
 
 *Render of the actual CAD. [CAD, STL and GLB downloads](models/README.md) · [Electronics, wiring and shopping list](docs/ELECTRONICS.en.md).*
 
-## App screens — design 02 (multiple pots)
+## App screens — design 02 (multiple pots, final · 7 December 2026)
 
 ![PlantSignal app design 02](assets/app/app-screens-v2.png)
 
-Ten screens: **My pots, pot overview, watering mode, statistics, alerts**, a four-step **add-a-pot flow** (scan the QR sticker → Wi-Fi over Bluetooth → plant details → watering mode) and the **care assistant**. Each pot has one of three watering modes: *Automatic* (soil sensor), *Schedule* or *Manual*. The [clickable HTML prototype](prototypes/app/index.html) supports navigation, mode changes with simulated device confirmation, *Water now*, week/month statistics and adding a pot. [Screens, instructions and verification](docs/DESIGN_PREVIEW.en.md). All data and advice are illustrative; the prototype is not connected to hardware, a backend or a provider API. The first single-plant designs are kept as [app-screens-v1.png](assets/app/app-screens-v1.png).
+Main screens: **My pots, pot overview, watering mode, statistics, alerts**, a four-step **add-a-pot flow** (scan the QR sticker → Wi-Fi over Bluetooth → plant details → watering mode), the **care assistant**, **settings** with a **user account page** (profile, change password), and **sharing a pot** that already has an owner (request → owner approves in Alerts). Each pot has one of three watering modes: *Automatic* (soil sensor), *Schedule* (optionally skipped above a set moisture) or *Manual*. The [clickable HTML prototype](prototypes/app/index.html) supports navigation, mode changes with simulated device confirmation, *Water now*, week/month statistics, adding and sharing a pot and the account page. [Screens, instructions and verification](docs/DESIGN_PREVIEW.en.md). All data and advice are illustrative; the prototype is not connected to hardware, a backend or a provider API. The first single-plant designs are kept as [app-screens-v1.png](assets/app/app-screens-v1.png).
 
 **Team:** Marek Hužvar · Matuš Plško · Richard Sič  
 **Project ID:** `PRJ_999_ST010_ST012_ST024`  

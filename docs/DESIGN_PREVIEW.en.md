@@ -12,7 +12,7 @@
 
 All three images are browser renders of the actual GLB files produced by [`models/build_model.py`](../models/build_model.py). Tank, water, pump, float, breadboard, ESP32, relay, pot, soil, sensor, hose and cable are reference objects, not measured parts. [Model guide](../models/README.md) · [Electronics and parts](ELECTRONICS.en.md).
 
-## App design 02 — multiple pots (30 November 2026)
+## App design 02 — multiple pots (30 November 2026, final update 7 December 2026)
 
 ![App design 02](../assets/app/app-screens-v2.png)
 
@@ -31,7 +31,7 @@ Design 02 keeps the visual style of design 01 (ivory and forest green, the plant
 | 10 | Care assistant | [10-care.png](../assets/app/v2/10-care.png) | Photo + question for the selected pot, with species, moisture and mode as context |
 | 15–16 | Unsaved changes · confirm Manual | [15](../assets/app/v2/15-unsaved-changes.png) · [16](../assets/app/v2/16-confirm-manual.png) | Staged changes with Apply/Discard; confirmation before automatic watering is switched off |
 | 11 | Settings | [light](../assets/app/v2/11-settings.png) · [dark](../assets/app/v2/12-settings-dark.png) | **Dark mode** switch (remembered in the browser), notification types, list of base units with *Delete* (asks for confirmation; unpairs and resets the unit and removes its pot) |
-| 11b | Settings · User | — | Username and e-mail (*Save profile*), *Change password* (current, new, repeat · at least 8 characters), *Sign out* |
+| 20 | Settings · User | [20-user.png](../assets/app/v2/20-user.png) | Username and e-mail (*Save profile*), *Change password* (current, new, repeat · at least 8 characters), *Sign out* |
 | — | Dark mode examples | [pots](../assets/app/v2/13-pots-dark.png) · [statistics](../assets/app/v2/14-pot-statistics-dark.png) | Every screen has a dark variant; add `&theme=dark` to a screen link to preview it without changing the saved choice |
 
 Pot settings (rename, species, location, recalibrate, change Wi-Fi, remove) are also clickable in the prototype. Wi-Fi names, the account name and device IDs are invented sample values.
@@ -69,12 +69,13 @@ Water amounts are **estimates** (dose × calibrated pump flow). The float switch
 - All exported screens and the board rendered in headless Chrome without console errors.
 - Tested: staging a mode change and discarding it; slider updates the next-watering preview; Apply shows *Sending…* then confirmed; switching to Manual opens the confirmation, and *Keep current mode* leaves the mode unchanged. A script listed the interactive elements smaller than 40 px; the controls it found were enlarged.
 - Clicked through: pot card → watering tab → switch to schedule (simulated confirmation) → toggle a day → *Water now* → statistics week/month → add-a-pot flow (scan → Wi-Fi → plant → mode → new pot appears with an empty-statistics state).
+- 7 December 2026: screens 02, 03, 11, 12, 15, 16 and the board were re-exported and screen 20 added, without console errors. Checked that the watering-mode panel opens only on a mode change or a tap on the selected tile and no longer replays its animation when settings inside it change; the skip-above moisture limit updates the next-watering tile; the change-password form rejects short or mismatched passwords.
 
 ## App design 01 — first single-plant screens (26 November 2026)
 
 ![Four first screen designs](../assets/app/app-screens-v1.png)
 
-Superseded by design 02; the PNGs (`01-home.png` … `05-add.png`) are kept for history. The single-plant prototype is still available in Git history (commit `b9cb5dd`).
+Superseded by design 02; only the combined image above is kept. The single screen PNGs and the single-plant prototype are in Git history (commit `b9cb5dd`).
 
 ## Interactive 3D model
 
