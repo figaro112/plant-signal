@@ -115,6 +115,28 @@
 .dark .empty{border-color:#33443a;color:#a9b9a4}.dark .danger{color:#e08a6c}
 .dark .photo-upload label{color:#15281d}.dark .steps i{background:#33443a}.dark .steps i.on{background:#8fc27a}
 .dark .viewfinder{box-shadow:inset 0 0 0 1px #2c3a32}
+button.summary{border:0;text-align:left;color:inherit;font:inherit;cursor:pointer;display:block}button.summary span{display:flex;align-items:center;gap:2px}button.summary .icon{width:12px;height:12px}.del-btn{width:34px;height:34px;border:0;border-radius:50%;background:#f8e9e3;color:#a0543b;display:grid;place-items:center}.del-btn .icon{width:16px!important;height:16px!important}.dark .del-btn{background:#3a2620;color:#e08a6c}.sheet-icon.danger{background:#f8e9e3;color:#a0543b}.dark .sheet-icon.danger{background:#3a2620;color:#e08a6c}.sheet .primary.danger-fill{background:#a0543b}
+.next-box .last-line{display:block;margin-top:6px;padding-top:6px;border-top:1px solid #0000001a}.dark .next-box .last-line{border-top-color:#ffffff1f}#tab-watering>.sync{margin:16px 2px 4px}
+.mode-opt.open{border-bottom-left-radius:0;border-bottom-right-radius:0;border-bottom-color:transparent}.mode-panel{margin-top:-8px;border:1.5px solid #3e6b45;border-top:0;border-radius:0 0 17px 17px;background:#f4f8ee;padding:0 10px 12px}.mode-panel .setting-group{margin-top:0}.mode-panel .note{margin:10px 4px 0}.mode-panel.roll{overflow:hidden;animation:roll .32s ease-out}@keyframes roll{from{max-height:0;opacity:0;padding-bottom:0}to{max-height:700px;opacity:1}}.dark .mode-opt.open{border-bottom-color:transparent}.dark .mode-panel{background:#1f3126;border-color:#7fb36a}
+#mode-list{grid-template-columns:repeat(3,1fr)}#mode-list .mode-tile{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;padding:13px 6px 11px;text-align:center;min-height:96px}#mode-list .mode-tile strong{font-size:13.5px}#mode-list .mode-tile .cur-tag{margin:0}#mode-list .mode-panel{grid-column:1/-1;margin-top:4px;border:1.5px solid #3e6b45;border-radius:17px;padding:0 10px 12px;position:relative}#mode-list .mode-panel:before{content:'';position:absolute;top:-8px;left:calc((100% + 8px) / 3 * var(--i,0) + (100% - 16px) / 6 - 7px);width:12px;height:12px;background:inherit;border-left:1.5px solid #3e6b45;border-top:1.5px solid #3e6b45;transform:rotate(45deg)}.dark #mode-list .mode-panel:before{border-color:#7fb36a}#mode-list .mode-panel.roll{overflow:visible;animation:rollh .3s ease-out;transform-origin:top}@keyframes rollh{from{opacity:0;transform:scaleY(.85) translateY(-6px)}to{opacity:1;transform:none}}.mode-desc{font-size:12px;color:#5c6b54;margin:0;padding:11px 4px 9px;line-height:1.45}.dark .mode-desc{color:#a9b9a4}
+.owned-ico{width:56px;height:56px;border-radius:18px;background:#f6ecd8;color:#8a5c14;display:grid;place-items:center;margin:4px 0 16px}.owned-ico .icon{width:26px;height:26px}.owned-ico.ok{background:#dce9cb;color:#2f5d3c}.dark .owned-ico{background:#41331a;color:#eac27a}.dark .owned-ico.ok{background:#1f3126;color:#8fc27a}.ok-list .icon{color:#4c743b;width:16px!important;height:16px!important}.alert-row.req{align-items:flex-start}.req-body{flex:1}.req-note{font-style:italic;color:#4d5e49!important;margin-top:6px!important}.req-actions{display:flex;gap:8px;margin-top:10px}.req-actions button{flex:1;height:36px;border-radius:11px;font-size:12.5px;font-weight:650}.req-decline{border:1px solid #dae4d1;background:#f6f9f0;color:#49633d}.req-approve{border:0;background:#204a34;color:#fff}.dark .req-approve{background:#7fb36a;color:#10190f}.dark .req-decline{background:#202d26;border-color:#29362f;color:#b9d2ad}.dark .req-note{color:#c9d6c4!important}
+
+/* next-watering tile + collapsible mode panel */
+.next-tile{display:grid;grid-template-columns:1fr auto;margin-top:12px;border-radius:18px;background:#eaf0de;padding:13px 15px}
+.nt-main{min-width:0;padding-right:14px}.nt-side{padding-left:14px;border-left:1px solid #0000001a;min-width:92px}
+.nt-label{display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#66785c}
+.nt-label .icon{width:13px;height:13px;color:#2f5d3c}.nt-label em{font-style:normal;letter-spacing:0;text-transform:none;font-weight:600;background:#f6ecd8;color:#8a5c14;border-radius:6px;padding:1px 6px;margin-left:3px}
+.nt-val{display:block;font-size:21px;font-weight:700;line-height:1.15;margin-top:5px;color:#20301f}
+.nt-side b{display:block;font-size:13px;line-height:1.3;margin-top:6px;color:#34452f}
+.nt-sub{display:block;font-size:12px;color:#5f7056;margin-top:3px}
+.dark .next-tile{background:#1d2c22}.dark .nt-side{border-left-color:#ffffff1f}.dark .nt-label{color:#8fa588}.dark .nt-label .icon{color:#a9d08f}.dark .nt-val{color:#e6efe0}.dark .nt-side b{color:#c8d6c2}.dark .nt-sub{color:#a9b9a4}.dark .nt-label em{background:#3a2f1c;color:#eac27a}
+#mode-panel[hidden]{display:none!important}
+.setting-row.sub-row{padding-left:22px}
+.mt-chev{width:13px;height:13px;margin-top:-3px;opacity:.6;transform:rotate(90deg);transition:transform .2s}.mt-chev.up{transform:rotate(-90deg)}
+.ov-tank-line{display:flex;align-items:center;justify-content:space-between;gap:8px}.ov-tank-line .mini-tank{width:20px;height:30px}
+button.setting-row.row-link{width:100%;border:0;background:none;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.user-head{display:flex;align-items:center;gap:14px;margin:6px 0 4px}.user-head h2{margin:0}.user-head .subtitle{margin:2px 0 0}
+.user-avatar{width:56px;height:56px;border-radius:50%;background:#2f5d3c;color:#fff;display:grid;place-items:center;font-size:24px;font-weight:700;flex-shrink:0}.dark .user-avatar{background:#7fb36a;color:#10190f}
 </style></head><body>
 <svg style="display:none" aria-hidden="true"><defs>
 <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 4C10 2 3 7 5 14c2 6 12 5 15-10Z"/><path d="M3 21 16 8M9 15v-4m3 1h4"/></symbol>
@@ -135,7 +157,7 @@
 <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3m4-3v.01M14 21h.01M17 21h4v-4"/></symbol>
 <symbol id="i-bt" viewBox="0 0 24 24"><path d="m7 7 10 10-5 4V3l5 4L7 17"/></symbol>
 <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4L12 4Z"/><path d="M12 10v4m0 3v.01"/></symbol>
-<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3m0 13v3M2.5 12h3m13 0h3M5.3 5.3l2.1 2.1m9.2 9.2 2.1 2.1M5.3 18.7l2.1-2.1m9.2-9.2 2.1-2.1"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2Z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></symbol>
 <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-4m5 4V7m5 9v-6"/></symbol>
 <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
 <symbol id="i-off" viewBox="0 0 24 24"><path d="M3 8a14 14 0 0 1 4-2.4M11 4.6A14 14 0 0 1 21 8M6 12a9 9 0 0 1 3-1.8m5.5-.1A9 9 0 0 1 18 12m-9 4a4 4 0 0 1 6 0M3 3l18 18"/></symbol>
@@ -151,9 +173,10 @@
 <button data-go="pot:monstera:watering">03 · Pot · watering mode</button>
 <button data-go="pot:monstera:stats">04 · Pot · statistics</button>
 <button data-go="add:1">05 · Add a pot (QR)</button>
+<button data-go="owned">05b · Add · already owned</button>
 <button data-go="alerts">06 · Alerts</button>
 <button data-go="care">07 · Care assistant</button>
-<button data-go="settings">08 · Settings</button>
+<button data-go="settings">08 · Settings</button><button data-go="user">08b · User</button>
 </nav><p class="preview-note">Interactive design preview · sample data.<br>No live device, watering command or AI API is connected. Device confirmations are simulated.</p></aside>
 <div class="phone" aria-label="PlantSignal mobile app prototype"><div class="status"><span>9:41</span><div class="status-right"><svg style="height:12px;width:12px"><use href="#i-wifi"/></svg><span>▴▴▴</span><div class="battery"></div></div></div>
 
@@ -162,7 +185,6 @@
 <div class="topline"><div class="brand"><svg class="icon"><use href="#i-leaf"/></svg>PlantSignal</div><button class="icon-button" data-go="add:1" aria-label="Add a pot"><svg class="icon"><use href="#i-plus"/></svg></button></div>
 <p class="greeting">Your green corner</p><h2 id="pots-headline">A good day to grow.</h2><p class="muted" id="pots-sub"></p>
 <div class="summary-row" id="summary"></div>
-<div id="attention"></div>
 <div class="heading-row"><h3>My pots</h3><span class="muted" style="font-size:11px" id="pots-updated">Updated 2 min ago · sample</span></div>
 <div id="pot-list"></div>
 <button class="add-card" data-go="add:1"><svg class="icon"><use href="#i-plus"/></svg>Add a pot</button>
@@ -178,23 +200,19 @@
 
 <div class="panel" id="tab-overview">
  <div class="metrics"><div class="metric"><div class="metric-label"><svg class="icon"><use href="#i-drop"/></svg>Soil moisture</div><div class="metric-value" id="ov-moist"></div><div class="metric-foot" id="ov-moist-foot">Calibrated relative index</div></div>
- <div class="metric"><div class="metric-label"><svg class="icon"><use href="#i-drop"/></svg>Water tank</div><div class="status-value" id="ov-tank"></div><div class="metric-foot" id="ov-tank-foot"></div></div></div>
- <button class="watering-card" data-tab="watering" style="width:100%;border:0;text-align:left;color:inherit"><div class="round-icon"><svg class="icon"><use href="#i-clock"/></svg></div><div><strong id="ov-last"></strong><p id="ov-last-sub"></p><p id="ov-last2" class="last2"></p></div><svg class="icon" style="margin-left:auto;width:18px;height:18px;color:#486542"><use href="#i-arrow"/></svg></button>
+ <div class="metric"><div class="metric-label"><svg class="icon"><use href="#i-drop"/></svg>Water tank</div><div class="ov-tank-line"><div class="status-value" id="ov-tank"></div><div class="mini-tank" id="ov-tank-pic" aria-hidden="true"><i></i></div></div><div class="metric-foot" id="ov-tank-foot"></div></div></div>
  <div class="chart" id="ov-chart"></div>
  <div class="device-row" id="ov-device"></div>
  <button class="primary action-space" data-go="care"><svg class="icon"><use href="#i-care"/></svg>Ask about this plant</button>
 </div>
 
 <div class="panel" id="tab-watering">
+ <div class="next-tile" id="wt-next"></div>
  <div class="label-up">Watering mode</div>
  <div class="mode-list" id="mode-list"></div>
- <div class="next-box" id="wt-next"></div>
- <div class="sync" id="sync"><span class="dot"></span><span></span></div>
- <div class="label-up" id="mode-settings-title">Settings</div>
- <div class="setting-group" id="mode-settings"></div>
- <p class="note" id="mode-note"></p>
+ <div class="mode-panel" id="mode-panel"><span id="mode-settings-title" hidden></span><p class="mode-desc" id="mode-desc"></p><div class="setting-group" id="mode-settings"></div><p class="note" id="mode-note"></p></div>
  <div class="water-now"><div class="top"><div class="round-icon"><svg class="icon"><use href="#i-drop"/></svg></div><div><strong>Water now</strong><p id="wn-sub">One dose, within the device's limits</p></div><div class="stepper" data-key="manualDose" data-step="5" data-min="10" data-max="100" data-unit=" ml"></div></div><button class="primary" id="water-now"><svg class="icon"><use href="#i-drop"/></svg><span>Water now</span></button></div>
- <div class="tank-row" id="tank-row"></div>
+ <div class="sync" id="sync"><span class="dot"></span><span></span></div>
  <div class="apply-bar" id="apply-bar"><span>Unsaved changes</span><button class="text-button" id="discard">Discard</button><button class="apply" id="apply">Apply</button></div>
 </div>
 
@@ -215,6 +233,7 @@
  <div class="viewfinder"><div class="vf-frame"><i></i><div class="vf-sticker"><svg viewBox="0 0 29 29" id="qr-svg"></svg></div></div><div class="vf-scan"></div><div class="vf-hint">Hold the code inside the frame</div></div>
  <button class="primary action-space" id="simulate-scan"><svg class="icon"><use href="#i-qr"/></svg>Simulate a scan</button>
  <button class="secondary" style="margin-top:8px" id="manual-code">Enter the code by hand</button>
+ <button class="text-button" style="display:block;margin:8px auto 0" id="simulate-owned">Simulate: this unit already has an owner</button>
  <p class="sample-tag">Power the base unit first. A new unit waits for pairing over Bluetooth.</p>
 </div>
 <div class="add-step" data-step="2">
@@ -245,6 +264,31 @@
 </div>
 </section>
 
+<!-- ALREADY OWNED -->
+<section id="owned" class="screen" aria-label="Base unit already has an owner">
+<div class="topline"><button class="back" data-go="add:1"><svg class="icon"><use href="#i-back"/></svg>Back</button><span class="pill warn">Already owned</span></div>
+<div id="owned-ask">
+ <div class="owned-ico"><svg class="icon"><use href="#i-lock"/></svg></div>
+ <h2>This pot already has an owner.</h2>
+ <p class="subtitle">The base unit you scanned is registered to another PlantSignal account. You can ask the owner to share it with you.</p>
+ <div class="found"><div class="round-icon"><svg class="icon"><use href="#i-qr"/></svg></div><div><strong>PLANT_5B19E2</strong><p>Owned by another account · owner details hidden</p></div></div>
+ <div class="label-up">If the owner approves</div>
+ <div class="setting-group ok-list"><div class="setting-row"><div style="display:flex;gap:10px;align-items:center"><svg class="icon"><use href="#i-check"/></svg><div>The pot appears in your list<small>Readings, statistics and alerts</small></div></div></div><div class="setting-row"><div style="display:flex;gap:10px;align-items:center"><svg class="icon"><use href="#i-check"/></svg><div>You can change watering<small>Mode, schedule and Water now</small></div></div></div><div class="setting-row"><div style="display:flex;gap:10px;align-items:center"><svg class="icon"><use href="#i-lock"/></svg><div>The owner stays the only owner<small>Only they can delete the base unit or remove your access</small></div></div></div></div>
+ <label class="field">Message for the owner (optional)<input id="req-note" placeholder="e.g. It's Jana, I water it when you're away" maxlength="80"></label>
+ <button class="primary action-space" id="send-req"><svg class="icon"><use href="#i-user"/></svg>Send request to owner</button>
+ <button class="secondary" style="margin-top:8px" data-go="pots">Cancel</button>
+ <p class="sample-tag">The owner sees your name and email. You don't see theirs.</p>
+</div>
+<div id="owned-sent" hidden>
+ <div class="owned-ico ok"><svg class="icon"><use href="#i-check"/></svg></div>
+ <h2>Request sent.</h2>
+ <p class="subtitle">We asked the owner of PLANT_5B19E2 to share it with you. You'll get a notification when they answer.</p>
+ <div class="setting-group" style="margin-top:18px"><div class="setting-row"><div>Base unit<small>PLANT_5B19E2</small></div><span class="pill warn">Waiting for owner</span></div><div class="setting-row"><div>Request expires<small>If the owner doesn't answer</small></div><strong>in 7 days</strong></div></div>
+ <button class="primary action-space" data-go="pots"><svg class="icon"><use href="#i-pot"/></svg>Back to my pots</button>
+ <button class="danger" id="cancel-req">Cancel request</button>
+</div>
+</section>
+
 <!-- EDIT POT -->
 <section id="edit" class="screen" aria-label="Pot settings">
 <div class="topline"><button class="back" data-go="pot"><svg class="icon"><use href="#i-back"/></svg><span class="pot-name-el"></span></button><span class="pill">Pot settings</span></div>
@@ -252,6 +296,9 @@
 <label class="field">Plant name<input id="edit-name" maxlength="32"></label>
 <label class="field">Plant species / type<select id="edit-species"><option>Monstera deliciosa</option><option>Ocimum basilicum</option><option>Epipremnum aureum</option><option>Spathiphyllum wallisii</option><option>Dracaena trifasciata</option><option>Other / not sure yet</option></select></label>
 <label class="field">Location<input id="edit-room" maxlength="40"></label>
+<div class="label-up">People with access</div>
+<div class="setting-group" id="edit-people"></div>
+<div class="label-up">Base unit</div>
 <div class="setting-group" id="edit-device"></div>
 <button class="secondary" style="margin-top:12px" id="recal">Recalibrate soil sensor</button>
 <button class="primary action-space" id="save-edit"><svg class="icon"><use href="#i-check"/></svg>Save changes</button>
@@ -261,7 +308,7 @@
 <!-- ALERTS -->
 <section id="alerts" class="screen" aria-label="Alerts">
 <div class="topline"><div class="brand"><svg class="icon"><use href="#i-bell"/></svg>Alerts</div></div>
-<h2>What needs you.</h2><p class="subtitle">Things you need to do come first, then recent activity.</p>
+<h2>What needs you.</h2>
 <div class="label-up">Needs action</div><div id="alerts-action"></div>
 <div class="label-up">Recent activity</div><div id="alerts-recent"></div>
 <p class="sample-tag">Push notifications can be delayed. This list is the full record.</p>
@@ -270,14 +317,31 @@
 <!-- SETTINGS -->
 <section id="settings" class="screen" aria-label="Settings">
 <div class="topline"><div class="brand"><svg class="icon"><use href="#i-gear"/></svg>Settings</div></div>
-<div class="setting-group"><div class="setting-row"><div style="display:flex;gap:10px;align-items:center"><div class="round-icon" style="width:34px;height:34px"><svg class="icon"><use href="#i-user"/></svg></div><div><strong>User</strong><small>Signed in · example account</small></div></div><svg class="icon"><use href="#i-arrow"/></svg></div></div>
+<div class="setting-group"><button class="setting-row row-link" data-go="user"><div style="display:flex;gap:10px;align-items:center"><div class="round-icon" style="width:34px;height:34px"><svg class="icon"><use href="#i-user"/></svg></div><div><strong>User</strong><small id="set-user-sub"></small></div></div><svg class="icon"><use href="#i-arrow"/></svg></button></div>
 <div class="label-up">Appearance</div>
 <div class="setting-group"><div class="setting-row"><div style="display:flex;gap:10px;align-items:center"><div class="round-icon" style="width:34px;height:34px"><svg class="icon"><use href="#i-moon"/></svg></div><div><strong>Dark mode</strong><small id="theme-sub">Easier on the eyes in the evening</small></div></div><button class="switch" role="switch" aria-checked="false" id="dark-toggle" aria-label="Dark mode"></button></div></div>
 <div class="label-up">Notify me when</div>
-<div class="setting-group"><div class="setting-row"><div>Water tank is low<small>Pump is blocked until you refill it</small></div><button class="switch" role="switch" aria-checked="true" aria-label="Tank low"></button></div><div class="setting-row"><div>Soil is getting dry<small>Manual-mode pots, or if automatic watering can't help</small></div><button class="switch" role="switch" aria-checked="true" aria-label="Dry soil"></button></div><div class="setting-row"><div>A base unit goes offline<small>After 30 minutes without contact</small></div><button class="switch" role="switch" aria-checked="true" aria-label="Offline"></button></div><div class="setting-row"><div>Watering completed<small>Every dose, any mode</small></div><button class="switch" role="switch" aria-checked="false" aria-label="Watering completed"></button></div></div>
+<div class="setting-group"><div class="setting-row"><div>Water tank is low<small>Pump is blocked until you refill it</small></div><button class="switch" role="switch" aria-checked="true" aria-label="Tank low"></button></div><div class="setting-row"><div>Soil is getting dry<small>Manual-mode pots, or if automatic watering can't help</small></div><button class="switch" role="switch" aria-checked="true" aria-label="Dry soil"></button></div><div class="setting-row"><div>A base unit goes offline<small>After 30 minutes without contact</small></div><button class="switch" role="switch" aria-checked="true" aria-label="Offline"></button></div><div class="setting-row"><div>Someone asks to share a pot<small>Approve or decline in Alerts</small></div><button class="switch" role="switch" aria-checked="true" aria-label="Share requests"></button></div><div class="setting-row"><div>Watering completed<small>Every dose, any mode</small></div><button class="switch" role="switch" aria-checked="false" aria-label="Watering completed"></button></div></div>
 <div class="label-up">Base units</div>
 <div class="setting-group" id="settings-devices"></div>
 <p class="sample-tag">Design preview · sample data · no account or push service connected.</p>
+</section>
+<!-- USER -->
+<section id="user" class="screen" aria-label="User account">
+<div class="topline"><button class="back" data-go="settings"><svg class="icon"><use href="#i-back"/></svg>Settings</button><span class="pill">Account</span></div>
+<div class="user-head"><div class="user-avatar" id="user-initial"></div><div><h2 id="user-title"></h2><p class="subtitle" id="user-mail-line"></p></div></div>
+<div class="label-up">Profile</div>
+<label class="field">Username<input id="user-name" maxlength="32" autocomplete="username"></label>
+<label class="field">E-mail<input id="user-email" type="email" maxlength="80" autocomplete="email"></label>
+<button class="secondary" style="margin-top:12px" id="save-user">Save profile</button>
+<div class="label-up">Change password</div>
+<label class="field">Current password<input id="pw-old" type="password" autocomplete="current-password"></label>
+<label class="field">New password<input id="pw-new" type="password" autocomplete="new-password"></label>
+<label class="field">Repeat new password<input id="pw-new2" type="password" autocomplete="new-password"></label>
+<p class="note">At least 8 characters. Other phones signed in to this account stay signed in.</p>
+<button class="primary" style="margin-top:10px" id="change-pw"><svg class="icon"><use href="#i-lock"/></svg>Change password</button>
+<button class="secondary" style="margin-top:22px" id="sign-out">Sign out</button>
+<p class="sample-tag">Design preview · sample account · nothing is sent or stored.</p>
 </section>
 
 <nav class="bottom-nav" aria-label="App navigation"><button data-go="pots" data-nav="pots"><svg class="icon"><use href="#i-pot"/></svg>Pots</button><button data-go="alerts" data-nav="alerts"><svg class="icon"><use href="#i-bell"/></svg>Alerts<span class="nav-badge" id="nav-badge"></span></button><button data-go="settings" data-nav="settings"><svg class="icon"><use href="#i-gear"/></svg>Settings</button></nav>
@@ -298,26 +362,29 @@ const band=p=>BANDS[p.species]||[30,60];
 function moistWord(v,b){return v<b[0]-10?'Very dry':v<b[0]?'Dry':v<=b[1]?'Good':v<=b[1]+12?'Moist':'Wet'}
 function moistCls(v,b){return v<b[0]?'dry':v>b[1]?'wet':''}
 function nextWatering(p){
- if(p.fresh)return{t:'After calibration',short:'after calibration',s:'Calibrate the soil sensor to start'};
- if(p.tankLowAt!==null)return{t:'Paused',short:'paused',s:'Refill the water tank to resume'};
- if(!p.online)return{t:'Unknown',short:'unknown',s:'The base unit is offline'};
+ if(p.fresh)return{t:'After calibration',short:'after calibration',s:'Calibrate the soil sensor to start',v:'Not yet',k:'Calibrate the sensor'};
+ if(p.tankLowAt!==null)return{t:'Paused',short:'paused',s:'Refill the water tank to resume',v:'Paused',k:'Refill the tank'};
+ if(!p.online)return{t:'Unknown',short:'unknown',s:'The base unit is offline',v:'Unknown',k:'Base unit offline'};
  const c=p.cfg;
- if(p.mode==='schedule'){for(let k=0;k<8;k++){const wd=k%7;if(c.days.includes(wd)&&(k>0||c.time>'09:41')){const d=k===0?'Today':k===1?'Tomorrow':DAYS[wd];return{t:`${d}, ${c.time}`,short:`${d.toLowerCase()}, ${c.time}`,s:`${c.dose2} ml on schedule${c.skipWet?' · skipped if the soil is still wet':''}`}}}}
- if(p.mode==='auto'){const m=p.moisture,thr=c.threshold;if(m<thr)return{t:'Within 30 min',short:'within 30 min',s:`Soil is below ${thr}, your watering point`};
+ if(p.mode==='schedule'){for(let k=0;k<8;k++){const wd=k%7;if(c.days.includes(wd)&&(k>0||c.time>'09:41')){const d=k===0?'Today':k===1?'Tomorrow':DAYS[wd];return{t:`${d}, ${c.time}`,short:`${d.toLowerCase()}, ${c.time}`,s:`${c.dose2} ml on schedule${c.skipWet?` · skipped if moisture is above ${c.wetAt??65}`:''}`,v:`${d}, ${c.time}`,k:`${c.dose2} ml${c.skipWet?` · skips above ${c.wetAt??65}`:''}`}}}}
+ if(p.mode==='auto'){const m=p.moisture,thr=c.threshold;if(m<thr)return{t:'Within 30 min',short:'within 30 min',s:`Soil is below ${thr}, your watering point`,v:'Within 30 min',k:`${c.dose} ml · soil below ${thr}`};
   const seg=p.series.slice(-17);let drop=0;for(let i=1;i<seg.length;i++)drop+=Math.max(0,seg[i-1]-seg[i]);const h=(m-thr)/Math.max(.2,drop/48),dd=Math.max(1,Math.round(h/24));
   const t=h<1?'Within the hour':h<20?`In about ${Math.round(h)} h`:`In about ${dd} day${dd>1?'s':''}`;
-  return{t,short:t.replace('In about','in about').replace('Within','within'),s:`When the soil drops below ${thr} (now ${m}) · estimate`}}
- return{t:'When you tap Water now',short:'when you water',s:c.remind?`Reminder when the soil drops below ${band(p)[0]} (now ${p.moisture})`:'Dry reminders are off'};
+  return{t,short:t.replace('In about','in about').replace('Within','within'),s:`When the soil drops below ${thr} (now ${m}) · estimate`,v:t.replace('In about ','In ~'),k:`${c.dose} ml · at ${thr}, now ${m}`}}
+ return{t:'When you tap Water now',short:'when you water',s:c.remind?`Reminder when the soil drops below ${band(p)[0]} (now ${p.moisture})`:'Dry reminders are off',v:'You decide',k:c.remind?`Reminder below ${band(p)[0]}`:'Reminders off'};
 }
 const pots=[
  {id:'monstera',name:'Monstera',species:'Monstera deliciosa',room:'Living room',img:'sample-plant.svg',device:'PLANT_4F2A9C',wifi:'HomeWIFI',online:true,seen:'2 min ago',tankLowAt:null,
-  mode:'auto',cfg:{threshold:35,dose:35,maxDay:2,days:[1,3,5],time:'07:30',dose2:40,skipWet:true,manualDose:35,remind:true},decay:1.15,seed:1},
+  mode:'auto',cfg:{threshold:35,dose:35,maxDay:2,days:[1,3,5],time:'07:30',dose2:40,skipWet:true,wetAt:65,manualDose:35,remind:true},decay:1.15,seed:1},
  {id:'basil',name:'Basil',species:'Ocimum basilicum',room:'Kitchen window',img:'plant-basil.svg',device:'PLANT_91B0D4',wifi:'HomeWIFI',online:true,seen:'5 min ago',tankLowAt:SIM_DAYS*8-11,
-  mode:'schedule',cfg:{threshold:45,dose:30,maxDay:3,days:[0,1,2,3,4,5,6],time:'07:30',dose2:30,skipWet:true,manualDose:30,remind:true},decay:2.2,seed:2},
+  mode:'schedule',cfg:{threshold:45,dose:30,maxDay:3,days:[0,1,2,3,4,5,6],time:'07:30',dose2:30,skipWet:true,wetAt:65,manualDose:30,remind:true},decay:2.2,seed:2},
  {id:'pothos',name:'Golden pothos',species:'Epipremnum aureum',room:'Office desk',img:'plant-pothos.svg',device:'PLANT_2D77A1',wifi:'OfficeWIFI',online:false,seen:'3 h ago',tankLowAt:null,
-  mode:'manual',cfg:{threshold:30,dose:40,maxDay:2,days:[2,5],time:'18:00',dose2:50,skipWet:true,manualDose:60,remind:true},decay:0.95,seed:3,manualAt:[3*8+6,10*8+6,17*8+6,24*8+6]}
+  mode:'manual',cfg:{threshold:30,dose:40,maxDay:2,days:[2,5],time:'18:00',dose2:50,skipWet:true,wetAt:65,manualDose:60,remind:true},decay:0.95,seed:3,manualAt:[3*8+6,10*8+6,17*8+6,24*8+6]}
 ];
-let cur=pots[0],tab='overview',period='week',screen='pots',addStep=1,newMode='auto';
+pots.forEach(p=>p.shared=[]);
+const requests=[{id:'r1',pot:'monstera',name:'Jana Kováčová',email:'jana.k@example.com',note:"It's Jana, I water it when you're away.",at:'today, 18:12'}];
+let ownedSent=false;
+let modeOpen=false,cur=pots[0],tab='overview',period='week',screen='pots',addStep=1,newMode='auto';
 const fresh=p=>p.fresh;
 
 /* ---- deterministic 28-day simulation so readings, events and statistics agree ---- */
@@ -336,7 +403,7 @@ function simulate(p){
   let want=false,cause='';
   if(p.mode==='auto'&&m<p.cfg.threshold&&dayCount<p.cfg.maxDay){want=true;cause='Automatic · soil was dry'}
   if(p.mode==='schedule'&&s%STEPS_PER_DAY===schedStep&&p.cfg.days.includes(weekdayOf(s))){
-   if(p.cfg.skipWet&&m>65){ev.push({s,type:'skip',why:'soil still wet'})}else{want=true;cause='Schedule · '+p.cfg.time}}
+   if(p.cfg.skipWet&&m>(p.cfg.wetAt??65)){ev.push({s,type:'skip',why:'soil still wet'})}else{want=true;cause='Schedule · '+p.cfg.time}}
   if(p.mode==='manual'&&p.manualAt&&p.manualAt.includes(s)){want=true;cause='Manual · Water now'}
   const dose=p.mode==='schedule'?p.cfg.dose2:p.mode==='manual'?p.cfg.manualDose:p.cfg.dose;
   if(want){if(tankLow){ev.push({s,type:'blocked'})}else{m=Math.min(82,m+dose*.62);dayCount++;ev.push({s,type:'water',ml:dose,cause})}}
@@ -361,13 +428,11 @@ function lastWater(p){const w=p.events.filter(e=>e.type==='water');return w[w.le
 function renderPots(){
  const need=pots.filter(p=>['warn','off','dry'].includes(status(p).k));
  $('pots-headline').textContent=need.length?`${pots.length} pots, ${need.length} need${need.length===1?'s':''} you.`:'A good day to grow.';
- $('pots-sub').textContent=need.length?'Everything else is taken care of.':'All pots are watered and online.';
+ $('pots-sub').textContent=need.length?'':'All pots are watered and online.';
  const ml=pots.reduce((a,p)=>a+waterings(p,NOW_STEP-7*8+1).reduce((x,e)=>x+e.ml,0),0);
- $('summary').innerHTML=`<div class="summary"><b>${pots.length}</b><span>Pots</span></div><div class="summary ${need.length?'warn':''}"><b>${need.length}</b><span>Need attention</span></div><div class="summary"><b>${ml}<small style="font-size:12px"> ml</small></b><span>Water this week</span></div>`;
- const first=need[0];
- $('attention').innerHTML=first?`<button class="attention" data-go="pot:${first.id}:${status(first).k==='warn'?'watering':'overview'}"><div class="round-icon"><svg class="icon"><use href="#i-alert"/></svg></div><div><strong>${first.name}: ${status(first).k==='warn'?'water tank is low':status(first).t.toLowerCase()}</strong><p>${status(first).k==='warn'?'Watering is paused until you refill. The device will notice the refill.':'Check the base unit.'}</p></div><svg class="icon"><use href="#i-arrow"/></svg></button>`:'';
+ $('summary').innerHTML=`<div class="summary"><b>${pots.length}</b><span>Pots</span></div><button class="summary ${need.length?'warn':''}" data-go="alerts" aria-label="Need attention, open Alerts"><b>${need.length}</b><span>Need attention<svg class="icon"><use href="#i-arrow"/></svg></span></button><div class="summary"><b>${ml}<small style="font-size:12px"> ml</small></b><span>Water this week</span></div>`;
  $('pot-list').innerHTML=pots.map(p=>{const st=status(p),M=MODES[p.mode],b=band(p),nw=nextWatering(p),mc=moistCls(p.moisture,b);
-  return `<button class="pot-card" data-go="pot:${p.id}:overview"><div class="pot-thumb"><img src="${IMG+p.img}" alt=""></div><div><div class="pot-head"><div><div class="pot-name">${p.name}</div><div class="pot-sub">${p.room} · <i>${p.species}</i></div></div><span class="pill ${st.cls}">${st.t}</span></div>
+  return `<button class="pot-card" data-go="pot:${p.id}:overview"><div class="pot-thumb"><img src="${IMG+p.img}" alt=""></div><div><div class="pot-head"><div><div class="pot-name">${p.name}</div></div><span class="pill ${st.cls}">${st.t}</span></div>
   <div class="moist"><b>${p.fresh?'–':p.moisture}</b><div class="bar ${mc}" title="Good range ${b[0]}–${b[1]}"><span class="band" style="left:${b[0]}%;width:${b[1]-b[0]}%"></span>${p.fresh?'':`<i class="mk" style="left:${p.moisture}%"></i>`}</div><span class="mword ${mc}">${p.fresh?'–':moistWord(p.moisture,b)}</span></div>
   <div class="chips"><span class="chip"><svg class="icon"><use href="#${M.icon}"/></svg>${M.name}</span>${p.tankLowAt!==null?'<span class="chip warn">Tank low</span>':'<span class="chip">Tank OK</span>'}${p.online?'':'<span class="chip off"><svg class="icon"><use href="#i-off"/></svg>'+p.seen+'</span>'}</div><div class="next-line"><svg class="icon"><use href="#i-clock"/></svg>Next watering: ${nw.short}</div></div></button>`}).join('');
  bind($('pots'));
@@ -408,24 +473,31 @@ function renderOverview(){
  $('ov-moist').innerHTML=p.fresh?'– <small>/ 100</small>':`${p.moisture} <small>/ 100</small>`;
  const b=band(p),nw=nextWatering(p);
  $('ov-moist-foot').innerHTML=p.fresh?'Waiting for calibration':`<span class="mword ${moistCls(p.moisture,b)}">${moistWord(p.moisture,b)}</span> · range ${b[0]}–${b[1]}${p.online?'':' · last value'}`;
- $('ov-tank').textContent=low?'Refill needed':'Enough water';$('ov-tank').style.color=low?'#93661f':'';
+ $('ov-tank').textContent=low?'Refill needed':'Enough water';$('ov-tank-pic').classList.toggle('low',low);$('ov-tank').style.color=low?'#93661f':'';
  $('ov-tank-foot').innerHTML=low?'<span class="small-dot" style="background:#d1a04b"></span>Pump blocked since '+fmtTime(p.tankLowAt).toLowerCase():'<span class="small-dot"></span>Float switch: above minimum';
- $('ov-last').textContent='Next watering: '+nw.t;$('ov-last-sub').textContent=nw.s;
- $('ov-last2').textContent=lw?`Last: ${fmtTime(lw.s).toLowerCase()} · ${lw.ml} ml`:'Not watered yet';
  $('ov-chart').innerHTML=p.fresh?'<div class="chart-top">Soil moisture<span>Last 2 days</span></div><div class="empty" style="margin:8px 0 2px">Collecting the first readings…</div>':moistChart(p,NOW_STEP-15,NOW_STEP,1,['2 days ago','Yesterday','Today'],'Soil moisture','Last 2 days');
  $('ov-device').innerHTML=`<svg class="icon"><use href="#${p.online?'i-wifi':'i-off'}"/></svg><div><b>${p.device}</b><br><span>${p.online?'Online':'Offline'} · ${p.wifi}</span></div><span class="right ${p.online?'':'muted'}"><span class="small-dot" style="${p.online?'':'background:#b4bcb2'}"></span>${p.online?'Updated '+p.seen:'Last seen '+p.seen}</span>`;
 }
 function stepper(key,val,unit){return `<div class="stepper" data-key="${key}"><button data-d="-1" aria-label="Decrease">−</button><b>${val}${unit}</b><button data-d="1" aria-label="Increase">+</button></div>`}
-const LIM={threshold:[10,80,5,' / 100'],dose:[10,100,5,' ml'],maxDay:[1,4,1,'×'],dose2:[10,100,5,' ml'],manualDose:[10,100,5,' ml']};
+const LIM={threshold:[10,80,5,' / 100'],dose:[10,100,5,' ml'],maxDay:[1,4,1,'×'],dose2:[10,100,5,' ml'],wetAt:[40,90,5,''],manualDose:[10,100,5,' ml']};
 const view=p=>p.draft||{mode:p.mode,cfg:p.cfg};
 function dirty(p){if(!p.draft)return false;return p.draft.mode!==p.mode||JSON.stringify({...p.draft.cfg,manualDose:0})!==JSON.stringify({...p.cfg,manualDose:0})}
 function edit(p){if(!p.draft)p.draft={mode:p.mode,cfg:JSON.parse(JSON.stringify(p.cfg))};return p.draft}
 function updateApply(){const p=cur,v=view(p),d=dirty(p),nw=nextWatering({...p,mode:v.mode,cfg:v.cfg});
  $('apply-bar').classList.toggle('show',d);
- $('wt-next').innerHTML=`<svg class="icon"><use href="#i-clock"/></svg><div><b>Next watering${d?' after you apply':''}: ${nw.t}</b><span>${nw.s}</span></div>`}
+ const lw=lastWater(p);
+ $('wt-next').innerHTML=`<div class="nt-main"><span class="nt-label"><svg class="icon"><use href="#i-clock"/></svg>Next${d?'<em>if applied</em>':''}</span><b class="nt-val">${nw.v}</b><span class="nt-sub">${nw.k}</span></div><div class="nt-side"><span class="nt-label">Last</span><b>${lw?fmtTime(lw.s):'–'}</b><span class="nt-sub">${lw?lw.ml+' ml':'Not watered yet'}</span></div>`}
+const MODE_PANEL=document.getElementById('mode-panel');MODE_PANEL.addEventListener('animationend',()=>MODE_PANEL.classList.remove('roll'));
 function renderWatering(){
  const p=cur,v=view(p),c=v.cfg,b=band(p);
- $('mode-list').innerHTML=Object.entries(MODES).map(([k,m])=>`<button class="mode-opt ${v.mode===k?'on':''}" data-mode="${k}"><div class="round-icon"><svg class="icon"><use href="#${m.icon}"/></svg></div><div><strong>${m.name}${p.mode===k&&v.mode!==k?' <span class="cur-tag">Current</span>':''}</strong><small>${m.desc}</small></div><span class="radio"></span></button>`).join('');
+ [p.cfg,p.draft&&p.draft.cfg].forEach(x=>{if(x&&x.wetAt==null)x.wetAt=65});
+ const idx=Object.keys(MODES).indexOf(v.mode);
+ const ml=$('mode-list');if(MODE_PANEL.parentNode!==ml)ml.append(MODE_PANEL);ml.querySelectorAll('.mode-tile').forEach(x=>x.remove());
+ MODE_PANEL.insertAdjacentHTML('beforebegin',Object.entries(MODES).map(([k,m])=>`<button class="mode-opt mode-tile ${v.mode===k?'on':''}" data-mode="${k}" aria-pressed="${v.mode===k}"${v.mode===k?` aria-expanded="${modeOpen}"`:''}><div class="round-icon"><svg class="icon"><use href="#${m.icon}"/></svg></div><strong>${m.name}</strong>${p.mode===k&&v.mode!==k?'<span class="cur-tag">Current</span>':''}${v.mode===k?`<svg class="icon mt-chev${modeOpen?' up':''}" aria-hidden="true"><use href="#i-arrow"/></svg>`:''}</button>`).join(''));
+MODE_PANEL.style.setProperty('--i',idx);$('mode-desc').textContent=MODES[v.mode].desc;
+ if(MODE_PANEL.dataset.pid!==p.id){MODE_PANEL.dataset.pid=p.id;modeOpen=false}
+ MODE_PANEL.hidden=!modeOpen;
+ const key=v.mode+':'+modeOpen;if(MODE_PANEL.dataset.k!==key){MODE_PANEL.dataset.k=key;MODE_PANEL.classList.remove('roll');if(modeOpen){void MODE_PANEL.offsetWidth;MODE_PANEL.classList.add('roll')}}
  const sync=$('sync');sync.classList.toggle('pending',!!p.pending);
  sync.lastElementChild.textContent=p.pending?(p.online?`Sending to ${p.device}…`:`Saved. Applies when ${p.device} is back online`):`Current settings confirmed by ${p.device} · ${p.confirmed||'yesterday, 21:04'}`;
  let rows='',note='';
@@ -433,8 +505,8 @@ function renderWatering(){
   rows=`<div class="setting-row slider-row"><div class="sl-head"><div>Water when the soil gets<small>Good range for ${p.species}: ${b[0]}–${b[1]}</small></div><strong id="thr-word">${moistWord(c.threshold,b)} · ${c.threshold}</strong></div><input class="range" type="range" min="10" max="80" step="1" value="${c.threshold}" id="thr" aria-label="Watering point" style="--lo:${(b[0]-10)/70*100}%;--hi:${(b[1]-10)/70*100}%"><div class="sl-scale"><span>Drier</span><span>Good range shaded</span><span>Wetter</span></div></div><div class="setting-row"><div>Dose per watering<small>Estimated from pump flow</small></div>${stepper('dose',c.dose,' ml')}</div><div class="setting-row"><div>At most per day<small>Safety limit on the device</small></div>${stepper('maxDay',c.maxDay,'×')}</div>`;
   note='After each dose the device waits 30 minutes before reading the soil again.';}
  if(v.mode==='schedule'){$('mode-settings-title').textContent='Schedule';
-  rows=`<div class="setting-row" style="display:block;padding-top:4px"><div class="days">${['M','T','W','T','F','S','S'].map((d,i)=>`<button class="${c.days.includes(i)?'on':''}" data-day="${i}" aria-label="${DAYS[i]}" aria-pressed="${c.days.includes(i)}">${d}</button>`).join('')}</div></div><div class="setting-row"><div>Time<small>Device local time</small></div><input class="time-input" type="time" value="${c.time}" id="sched-time"></div><div class="setting-row"><div>Dose<small>Estimated from pump flow</small></div>${stepper('dose2',c.dose2,' ml')}</div><div class="setting-row"><div>Skip if soil is still wet<small>Above ${b[1]}, the top of the good range</small></div><button class="switch" role="switch" aria-checked="${c.skipWet}" id="skip-wet" aria-label="Skip if wet"></button></div>`;
-  note=`${c.days.length===7?'Every day':c.days.length+' day'+(c.days.length>1?'s':'')+' a week'} at ${c.time}.`;}
+  rows=`<div class="setting-row" style="display:block;padding-top:4px"><div class="days">${['M','T','W','T','F','S','S'].map((d,i)=>`<button class="${c.days.includes(i)?'on':''}" data-day="${i}" aria-label="${DAYS[i]}" aria-pressed="${c.days.includes(i)}">${d}</button>`).join('')}</div></div><div class="setting-row"><div>Time<small>Device local time</small></div><input class="time-input" type="time" value="${c.time}" id="sched-time"></div><div class="setting-row"><div>Dose<small>Estimated from pump flow</small></div>${stepper('dose2',c.dose2,' ml')}</div><div class="setting-row"><div>Skip if soil is still wet<small>Checked just before each watering</small></div><button class="switch" role="switch" aria-checked="${c.skipWet}" id="skip-wet" aria-label="Skip if wet"></button></div>${c.skipWet?`<div class="setting-row sub-row"><div>Skip above<small>${moistWord(c.wetAt,b)} · good range ${b[0]}–${b[1]}</small></div>${stepper('wetAt',c.wetAt,'')}</div>`:''}`;
+  note=`${c.days.length===7?'Every day':c.days.length+' day'+(c.days.length>1?'s':'')+' a week'} at ${c.time}${c.skipWet?`, skipped when moisture is above ${c.wetAt}`:''}.`;}
  if(v.mode==='manual'){$('mode-settings-title').textContent='Manual';
   rows=`<div class="setting-row"><div>Remind me when the soil is dry<small>Below ${b[0]}, the bottom of the good range</small></div><button class="switch" role="switch" aria-checked="${c.remind}" id="remind" aria-label="Dry reminder"></button></div>`;
   note='PlantSignal will not water this pot on its own. Use "Water now" below.';}
@@ -444,7 +516,6 @@ function renderWatering(){
  document.querySelector('.water-now .stepper').outerHTML=stepper('manualDose',p.cfg.manualDose,' ml');
  const wn=$('water-now');wn.disabled=low||!p.online||p.fresh;
  $('wn-sub').textContent=low?'Refill the tank first':!p.online?'Base unit is offline':p.fresh?'Calibrate the sensor first':'One dose, within the device\'s limits';
- $('tank-row').innerHTML=`<div class="mini-tank ${low?'low':''}"><i></i></div><div><strong>${low?'Water tank low':'Water tank OK'}</strong><small>${low?'Refill through the lid. The float switch detects the refill and watering resumes.':'The float switch only knows whether there is enough water for the pump, not exactly how much.'}</small></div>`;
  updateApply();
 }
 function renderStats(){
@@ -482,6 +553,7 @@ function evRow(e){
 /* ---- alerts / settings / care / edit ---- */
 function renderAlerts(){
  const act=[],rec=[];
+ requests.forEach(r=>{const p=pots.find(x=>x.id===r.pot);if(!p)return;act.push(`<div class="alert-row req"><div class="ico"><svg class="icon"><use href="#i-user"/></svg></div><div class="req-body"><strong>${r.name} asks to share ${p.name}</strong><p>${r.email} · ${r.at}. They could see and water ${p.name}. You stay the owner.</p>${r.note?`<p class="req-note">“${r.note}”</p>`:''}<div class="req-actions"><button class="req-decline" data-req-no="${r.id}">Decline</button><button class="req-approve" data-req-ok="${r.id}">Approve</button></div></div></div>`)});
  pots.forEach(p=>{const ico=`<div class="thumb-mini"><img src="${IMG+p.img}" alt=""></div>`;
   if(p.tankLowAt!==null)act.push(`<button class="alert-row" data-go="pot:${p.id}:watering"><div class="ico warn"><svg class="icon"><use href="#i-alert"/></svg></div><div><strong>${p.name}: refill the water tank</strong><p>Since ${fmtTime(p.tankLowAt).toLowerCase()}. Watering is paused until then.</p></div><svg class="icon"><use href="#i-arrow"/></svg></button>`);
   if(!p.online)act.push(`<button class="alert-row" data-go="pot:${p.id}:overview"><div class="ico off"><svg class="icon"><use href="#i-off"/></svg></div><div><strong>${p.name}: base unit offline</strong><p>Last seen ${p.seen}. Check power and Wi-Fi (${p.wifi}).</p></div><svg class="icon"><use href="#i-arrow"/></svg></button>`);
@@ -490,11 +562,22 @@ function renderAlerts(){
  });
  $('alerts-action').innerHTML=act.join('')||'<p class="muted">Nothing right now.</p>';
  $('alerts-recent').innerHTML=rec.sort((a,b)=>b.s-a.s).map(r=>r.h).join('');
- $('settings-devices').innerHTML=pots.map(p=>`<div class="setting-row"><div>${p.device}<small>${p.name} · ${p.online?'Online':'Offline'} · ${p.wifi}</small></div><span class="pill ${p.online?'':'off'}">${p.online?'Online':'Offline'}</span></div>`).join('');
+ $('settings-devices').innerHTML=pots.length?pots.map(p=>`<div class="setting-row"><div>${p.device}<small>${p.name} · ${p.wifi}</small></div><div style="display:flex;gap:8px;align-items:center"><span class="pill ${p.online?'':'off'}">${p.online?'Online':'Offline'}</span><button class="del-btn" data-del="${p.id}" aria-label="Delete ${p.device}"><svg class="icon"><use href="#i-trash"/></svg></button></div></div>`).join(''):'<div class="setting-row"><small>No base units yet.</small></div>';
+ document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>deletePot(b.dataset.del,true));
+ document.querySelectorAll('[data-req-ok],[data-req-no]').forEach(b=>b.onclick=()=>answerRequest(b.dataset.reqOk||b.dataset.reqNo,!!b.dataset.reqOk));
  bind($('alerts'));
 }
+function answerRequest(id,ok){const r=requests.find(x=>x.id===id);if(!r)return;const p=pots.find(x=>x.id===r.pot);requests.splice(requests.indexOf(r),1);
+ if(ok&&p){p.shared.push({name:r.name,email:r.email});toast(`${r.name} can now see and water ${p.name}. You stay the owner.`)}else toast(`Request declined. ${r.name} gets a short notice.`);
+ show(screen)}
+function renderOwned(){$('owned-ask').hidden=ownedSent;$('owned-sent').hidden=!ownedSent}
+function deletePot(id,unit){const p=pots.find(x=>x.id===id);if(!p)return;
+ const name=unit?p.device:p.name;
+ confirmSheet(`Delete ${name}?`,unit?`${p.device} will be unpaired from your account and reset. The pot ${p.name} and its watering history are removed too${p.shared.length?', and the people you shared it with lose access':''}. You can add the base unit again by scanning its QR sticker. This can't be undone.`:`${p.name} and its watering history and statistics will be removed from PlantSignal. ${p.device} is reset and can be added again later. This can't be undone.`,unit?'Delete base unit':'Delete plant',()=>{pots.splice(pots.indexOf(p),1);if(cur===p)cur=pots[0]||cur;toast(`${name} deleted · design preview only.`);show(screen==='edit'||screen==='pot'?'pots':screen)},{cancel:unit?'Keep base unit':'Keep plant',danger:true})}
 function renderCare(){const p=cur;$('care-photo').src=$('care-photo').dataset.user||IMG+p.img;$('care-species').textContent=p.species;$('care-moist').textContent=p.fresh?'Moisture –':`Moisture ${p.moisture} / 100`;$('care-mode').textContent=MODES[p.mode].name+' watering';document.querySelectorAll('.pot-name-el').forEach(e=>e.textContent=p.name)}
-function renderEdit(){const p=cur;$('edit-name').value=p.name;$('edit-room').value=p.room;const sel=$('edit-species');if(![...sel.options].some(o=>o.text===p.species))sel.add(new Option(p.species));sel.value=p.species;
+function renderEdit(){const p=cur;
+ $('edit-people').innerHTML=`<div class="setting-row"><div style="display:flex;gap:10px;align-items:center"><div class="round-icon" style="width:32px;height:32px"><svg class="icon"><use href="#i-user"/></svg></div><div>You<small>Owner</small></div></div><span class="pill">Owner</span></div>`+p.shared.map((u,i)=>`<div class="setting-row"><div style="display:flex;gap:10px;align-items:center"><div class="round-icon" style="width:32px;height:32px"><svg class="icon"><use href="#i-user"/></svg></div><div>${u.name}<small>${u.email} · can see and water</small></div></div><button class="del-btn" data-unshare="${i}" aria-label="Remove ${u.name}"><svg class="icon"><use href="#i-trash"/></svg></button></div>`).join('')+(p.shared.length?'':'<div class="setting-row"><small style="margin:0">Not shared. Others can ask for access by scanning the QR sticker.</small></div>');
+ document.querySelectorAll('[data-unshare]').forEach(b=>b.onclick=()=>{const u=p.shared.splice(+b.dataset.unshare,1)[0];toast(`${u.name} no longer has access to ${p.name}.`);renderEdit()});$('edit-name').value=p.name;$('edit-room').value=p.room;const sel=$('edit-species');if(![...sel.options].some(o=>o.text===p.species))sel.add(new Option(p.species));sel.value=p.species;
  $('edit-device').innerHTML=`<div class="setting-row"><div>Linked base unit<small>${p.device} · ${p.wifi}</small></div><span class="pill ${p.online?'':'off'}">${p.online?'Online':'Offline'}</span></div><div class="setting-row"><div>Change Wi-Fi network<small>Re-pair over Bluetooth</small></div><svg class="icon"><use href="#i-arrow"/></svg></div>`}
 
 /* ---- add-pot wizard ---- */
@@ -510,36 +593,35 @@ function renderAdd(){
 }
 
 /* ---- navigation ---- */
-function actionCount(){return pots.reduce((a,p)=>a+(p.tankLowAt!==null)+(!p.online)+(p.mode==='manual'&&p.moisture<band(p)[0]),0)}
+function actionCount(){return requests.length+pots.reduce((a,p)=>a+(p.tankLowAt!==null)+(!p.online)+(p.mode==='manual'&&p.moisture<band(p)[0]),0)}
 function show(name){
  const need=actionCount();$('nav-badge').textContent=need;$('nav-badge').style.display=need?'grid':'none';
  screen=name;document.querySelectorAll('.screen').forEach(el=>{el.classList.toggle('active',el.id===name);if(el.id===name)el.scrollTop=0});
- const navKey=['alerts','settings'].includes(name)?name:'pots';
+ const navKey=['alerts','settings'].includes(name)?name:name==='user'?'settings':'pots';
  document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===navKey));
- if(name==='pots')renderPots();if(name==='pot')renderPot();if(name==='care')renderCare();if(name==='edit')renderEdit();if(name==='alerts'||name==='settings')renderAlerts();if(name==='add')renderAdd();
+ if(name==='pots')renderPots();if(name==='pot')renderPot();if(name==='care')renderCare();if(name==='edit')renderEdit();if(name==='alerts'||name==='settings')renderAlerts();if(name==='settings'||name==='user')renderUser();if(name==='add')renderAdd();if(name==='owned')renderOwned();
  document.querySelectorAll('.preview-nav button').forEach(b=>{const g=b.dataset.go;b.classList.toggle('active',g===name||(name==='pot'&&g===`pot:${cur.id}:${tab}`)||(name==='add'&&g.startsWith('add')))});
 }
 function go(target){const [n,a,b]=target.split(':');
- if(n==='pot'&&a){cur=pots.find(p=>p.id===a)||cur;if(b)tab=b}
+ if(n==='pot'&&a){cur=pots.find(p=>p.id===a)||cur;if(b)tab=b;modeOpen=false}
  if(n==='add'){addStep=+(a||1)}
  show(n)}
 function bind(root){root.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go))}
 bind(document);
-document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;renderPot()});
-document.querySelector('#tab-overview [data-tab]').onclick=()=>{tab='watering';renderPot()};
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;modeOpen=false;renderPot()});
 document.querySelectorAll('.mini-seg button').forEach(b=>b.onclick=()=>{period=b.dataset.period;renderStats()});
 let toastTimer;function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3200)}
 
 function changed(msg){const p=cur;p.pending=true;renderWatering();
  if(p.online){clearTimeout(p._t);p._t=setTimeout(()=>{p.pending=false;p.confirmed='just now';if(screen==='pot')renderPot();toast(msg||'Simulated: the device confirmed the new settings.')},1100)}
  else toast('Saved. The offline base unit will pick it up when it reconnects.')}
-function confirmSheet(title,text,ok,fn){$('sheet-title').textContent=title;$('sheet-text').textContent=text;$('sheet-ok').textContent=ok;$('sheet-bg').classList.add('open');$('sheet-ok').onclick=()=>{$('sheet-bg').classList.remove('open');fn()};$('sheet-cancel').onclick=()=>$('sheet-bg').classList.remove('open')}
+function confirmSheet(title,text,ok,fn,o={}){$('sheet-cancel').textContent=o.cancel||'Keep current mode';document.querySelector('.sheet-icon').classList.toggle('danger',!!o.danger);document.querySelector('.sheet-icon').innerHTML=`<svg class="icon"><use href="#${o.danger?'i-trash':'i-hand'}"/></svg>`;$('sheet-ok').classList.toggle('danger-fill',!!o.danger);$('sheet-title').textContent=title;$('sheet-text').textContent=text;$('sheet-ok').textContent=ok;$('sheet-bg').classList.add('open');$('sheet-ok').onclick=()=>{$('sheet-bg').classList.remove('open');fn()};$('sheet-cancel').onclick=()=>$('sheet-bg').classList.remove('open')}
 function applyDraft(){const p=cur,d=p.draft;if(!d)return;
  const commit=()=>{const old=p.mode;d.cfg.manualDose=p.cfg.manualDose;p.mode=d.mode;p.cfg=d.cfg;p.draft=null;changed(old!==p.mode?`Simulated: ${p.device} switched to ${MODES[p.mode].name.toLowerCase()} mode.`:null);renderPot()};
  if(d.mode==='manual'&&p.mode!=='manual')confirmSheet(`Switch ${p.name} to Manual?`,`PlantSignal will stop watering ${p.name} on its own. You will need to tap "Water now" yourself${d.cfg.remind?'. You still get a reminder when the soil gets dry.':'.'}`,'Switch to Manual',commit);else commit()}
 $('tab-watering').addEventListener('click',e=>{
  const p=cur,m=e.target.closest('[data-mode]');
- if(m){edit(p).mode=m.dataset.mode;renderWatering();return}
+ if(m){const k=m.dataset.mode;if(view(p).mode===k)modeOpen=!modeOpen;else{edit(p).mode=k;modeOpen=true}renderWatering();return}
  const st=e.target.closest('.stepper button');
  if(st){const key=st.parentElement.dataset.key,[lo,hi,step]=LIM[key];const c=key==='manualDose'?p.cfg:edit(p).cfg;c[key]=Math.min(hi,Math.max(lo,c[key]+step*+st.dataset.d));renderWatering();return}
  const d=e.target.closest('[data-day]');if(d){const c=edit(p).cfg,i=+d.dataset.day;c.days=c.days.includes(i)?c.days.filter(x=>x!==i):[...c.days,i].sort();if(!c.days.length)c.days=[i];renderWatering();return}
@@ -559,6 +641,9 @@ $('dark-toggle').onclick=()=>setTheme($('dark-toggle').getAttribute('aria-checke
 
 $('add-back').onclick=()=>{if(addStep>1){addStep--;renderAdd()}else go('pots')};
 $('simulate-scan').onclick=()=>{addStep=2;renderAdd();toast('Simulated scan: PLANT_7C31E0, pairing code read from the sticker.')};
+$('simulate-owned').onclick=()=>{ownedSent=false;$('req-note').value='';go('owned')};
+$('send-req').onclick=()=>{ownedSent=true;renderOwned();$('owned').scrollTop=0;toast('Simulated: the owner gets a push notification and an item in Alerts.')};
+$('cancel-req').onclick=()=>{ownedSent=false;renderOwned();toast('Request cancelled.')};
 $('manual-code').onclick=()=>toast('Design preview: you would type the 12-character code printed under the QR.');
 $('nets').onclick=e=>{const n=e.target.closest('.net');if(!n)return;document.querySelectorAll('.net').forEach(x=>x.classList.toggle('on',x===n))};
 $('connect-wifi').onclick=()=>{const li=document.querySelectorAll('#conn-list li'),b=$('connect-wifi');b.disabled=true;b.querySelector('span').textContent='Connecting…';
@@ -566,11 +651,11 @@ $('connect-wifi').onclick=()=>{const li=document.querySelectorAll('#conn-list li
  setTimeout(()=>{b.disabled=false;b.querySelector('span').textContent='Connect device';addStep=3;renderAdd();li[1].classList.add('wait');li[2].classList.add('wait')},2000)};
 $('to-step4').onclick=()=>{if(!$('new-name').value.trim()){toast('Please give the plant a name.');return}addStep=4;renderAdd()};
 $('finish-add').onclick=()=>{const p={id:'new'+pots.length,name:$('new-name').value.trim(),species:$('new-species').value,room:$('new-room').value.trim()||'Home',img:'sample-plant.svg',device:'PLANT_7C31E0',wifi:document.querySelector('.net.on').childNodes[1].textContent,online:true,seen:'just now',tankLowAt:null,mode:newMode,fresh:true,
- cfg:{threshold:35,dose:35,maxDay:2,days:[0,3],time:'08:00',dose2:35,skipWet:true,manualDose:35,remind:true},series:[50],events:[],moisture:50};
+ cfg:{threshold:35,dose:35,maxDay:2,days:[0,3],time:'08:00',dose2:35,skipWet:true,wetAt:65,manualDose:35,remind:true},series:[50],events:[],moisture:50};
  pots.push(p);cur=p;tab='overview';show('pot');toast(`${p.name} added. Calibrate the soil sensor next.`)};
 $('save-edit').onclick=()=>{const p=cur,n=$('edit-name').value.trim();if(!n){toast('Please give the plant a name.');return}p.name=n;p.room=$('edit-room').value.trim();p.species=$('edit-species').value;show('pot');toast('Saved in this design preview only.')};
 $('recal').onclick=()=>toast('Design preview: calibration guides you through dry soil, then freshly watered soil.');
-$('remove-pot').onclick=()=>toast('Design preview: removing a pot would ask for confirmation first.');
+$('remove-pot').onclick=()=>deletePot(cur.id);
 $('ask').onclick=()=>{if(!$('question').value.trim()){toast('Add a question about your plant first.');return}const b=$('ask');b.disabled=true;b.querySelector('span').textContent='Preparing example…';setTimeout(()=>{b.disabled=false;b.querySelector('span').textContent='Ask PlantSignal';toast('Illustrative response only. No external API was called.')},450)};
 $('photo-file').onchange=e=>{if(e.target.files[0]){const u=URL.createObjectURL(e.target.files[0]);$('care-photo').src=u;$('care-photo').dataset.user=u;toast('Photo preview stays in this browser; it is not uploaded.')}};
 
@@ -578,7 +663,14 @@ qrSvg();
 if(qs.get('period'))period=qs.get('period');
 const start=qs.get('screen')||'pots';
 if(start==='pot'||start==='care'||start==='edit'){cur=pots.find(p=>p.id===qs.get('pot'))||pots[0];tab=qs.get('tab')||'overview'}
+const account={name:'plantlover',email:'user@example.com'};
+function renderUser(){$('set-user-sub').textContent=`${account.name} · ${account.email}`;$('user-initial').textContent=account.name[0].toUpperCase();$('user-title').textContent=account.name;$('user-mail-line').textContent=account.email;$('user-name').value=account.name;$('user-email').value=account.email;['pw-old','pw-new','pw-new2'].forEach(i=>$(i).value='')}
+$('save-user').onclick=()=>{const n=$('user-name').value.trim(),m=$('user-email').value.trim();if(!n){toast('Please enter a username.');return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){toast('Please enter a valid e-mail address.');return}const mailChanged=m!==account.email;account.name=n;account.email=m;renderUser();toast(mailChanged?'Saved. We would send a confirmation link to the new e-mail (preview only).':'Profile saved in this design preview only.')};
+$('change-pw').onclick=()=>{const o=$('pw-old').value,n=$('pw-new').value,n2=$('pw-new2').value;if(!o){toast('Enter your current password.');return}if(n.length<8){toast('The new password needs at least 8 characters.');return}if(n!==n2){toast('The new passwords don\'t match.');return}if(n===o){toast('Choose a password different from the current one.');return}['pw-old','pw-new','pw-new2'].forEach(i=>$(i).value='');toast('Password changed (design preview only).')};
+$('sign-out').onclick=()=>toast('Design preview: signing out would return you to the sign-in screen.');
 if(start==='add')addStep=+(qs.get('step')||1);
+if(start==='owned')ownedSent=qs.get('state')==='sent';
+if(start==='edit'&&qs.get('shared')){cur.shared.push({name:'Jana Kováčová',email:'jana.k@example.com'})}
 show(start);
 if(qs.get('scroll')){const el=document.querySelector('.screen.active');el.scrollTop=+qs.get('scroll')}
 window.PlantSignalPrototype={go,get screen(){return screen},pots};

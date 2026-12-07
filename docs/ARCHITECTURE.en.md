@@ -135,17 +135,31 @@ pattern write plantsignal/%u/config/ack
 
 A claimed device can't be claimed by another account until its owner removes the pot.
 
+### Already-owned units and sharing
+
+- Each base unit has **exactly one owner**: the account that claimed it first. Ownership never transfers through sharing.
+- If someone scans a unit that is already claimed, `POST /devices/claim` answers `409 Conflict` and the app shows *This pot already has an owner* ([17](../assets/app/v2/17-add-already-owned.png)). The scanner sees only the device ID, never the owner's name or e-mail. They can **Cancel** or **Send request to owner** with an optional short message.
+- The request still needs the valid pairing code from the sticker, so only someone with physical access to the pot can ask. It expires after 7 days; the requester can cancel it ([18](../assets/app/v2/18-request-sent.png)).
+- The owner gets a push notification and an item at the top of **Alerts** with **Approve / Decline** ([05](../assets/app/v2/05-alerts.png)). The owner sees the requester's name, e-mail and message.
+- **Approve:** the pot appears in the requester's list. A shared user can see readings, statistics and alerts and can change watering (mode, schedule, Water now). They can't delete the base unit, change its Wi-Fi, share it further or remove other people.
+- The owner manages access in the pot's settings under **People with access** and can remove anyone at any time ([19](../assets/app/v2/19-people-with-access.png)). When the owner deletes the base unit, everyone loses access.
+- **Decline**, expiry or removal: the requester gets a short notice; no details about the owner are revealed.
+
 ## App ↔ backend API (sketch)
 
 | Method and path | Used by screen |
 |---|---|
 | `POST /auth/login` | Sign in |
 | `GET /pots` | My pots (summary, status, next watering) |
+| `GET /me` · `PUT /me` · `POST /me/password` | Settings → User (profile, change password) |
 | `GET /pots/{id}` · `PUT /pots/{id}` · `DELETE /pots/{id}` | Pot overview · pot settings |
 | `PUT /pots/{id}/config` | Watering tab → **Apply** (answers `202`, confirmation comes over the WebSocket) |
 | `POST /pots/{id}/water` | Water now |
 | `GET /pots/{id}/stats?period=week\|month` · `GET /pots/{id}/events` | Statistics tab |
-| `POST /devices/claim` | Add a pot |
+| `POST /devices/claim` | Add a pot (`409` if the unit already has an owner) |
+| `POST /devices/{id}/share-requests` · `DELETE /share-requests/{id}` | Already owned → *Send request to owner* · *Cancel request* |
+| `POST /share-requests/{id}/approve` · `POST /share-requests/{id}/decline` | Alerts → share request |
+| `GET /pots/{id}/members` · `DELETE /pots/{id}/members/{userId}` | Pot settings → People with access (owner only) |
 | `GET /alerts` · `POST /alerts/{id}/resolve` | Alerts |
 | `POST /pots/{id}/advice` | Care assistant (photo + question) |
 | `WS /live` | Live updates: new reading, config confirmed, watering done/blocked, online/offline, new alert |
@@ -180,13 +194,15 @@ One small Linux server (VPS or VM with a public IP and a domain name) running Do
 
 ## Minimal data model
 
-- **User:** id, e-mail, password hash, push tokens.
+- **User:** id, username, e-mail, password hash, push tokens.
 - **Device:** device ID, owner, MQTT credential reference, PoP hash, firmware version, last seen, online state.
 - **Pot:** id, owner, device, display name, species/type, location, good moisture range, calibration values.
+- **Pot member:** pot, user, role (`owner` / `shared`), added at. Exactly one `owner` per pot.
+- **Share request:** id, device, requester, message, status (pending / approved / declined / cancelled / expired), created, expires, answered at.
 - **Settings version:** pot, version, mode, parameters, created at, confirmed at (empty until acknowledged).
 - **Reading:** device, time, raw value, calibrated relative moisture index, tank OK, Wi-Fi signal.
 - **Watering event:** unique event ID, time, cause (automatic / schedule / Water now), delivered-volume estimate, stop reason or block reason, settings version.
-- **Alert:** pot, type (tank low, offline, dry, fault), created, resolved.
+- **Alert:** pot, type (tank low, offline, dry, fault, share request), created, resolved.
 - **Advice request:** pot, photo reference, question, context sent, provider response or error.
 
 Do not show raw probe values as a measured volumetric water percentage, or the float switch as an exact remaining volume.

@@ -20,15 +20,18 @@ Design 02 keeps the visual style of design 01 (ivory and forest green, the plant
 
 | # | Screen | Preview | What it shows / does |
 |---|---|---|---|
-| 01 | My pots | [01-pots.png](../assets/app/v2/01-pots.png) | Summary (pots, needing attention, water used this week), the most urgent problem, a card for each pot (moisture bar, mode, tank, online state), *Add a pot* |
-| 02 | Pot · overview | [02-pot-overview.png](../assets/app/v2/02-pot-overview.png) | Moisture, tank state from the float switch, last watering, 2-day moisture chart with watering markers, linked base unit, *Ask about this plant* |
-| 03 | Pot · watering mode | [03-pot-watering.png](../assets/app/v2/03-pot-watering.png) | Choose **Automatic / Schedule / Manual**, mode settings, device-confirmation line, *Water now*, tank status |
+| 01 | My pots | [01-pots.png](../assets/app/v2/01-pots.png) | Summary (pots, needing attention, water used this week) — only the *Need attention* tile is tappable and opens Alerts; a card for each pot (name, moisture bar, mode, tank, online state), *Add a pot* |
+| 02 | Pot · overview | [02-pot-overview.png](../assets/app/v2/02-pot-overview.png) | Moisture, tank state from the float switch with a small tank picture, 2-day moisture chart with watering markers, linked base unit, *Ask about this plant* |
+| 03 | Pot · watering mode | [03-pot-watering.png](../assets/app/v2/03-pot-watering.png) | A compact tile with next and last watering at the top, then choose **Automatic / Schedule / Manual** as three tiles side by side — the settings panel stays collapsed until you change the mode or tap the selected tile, *Water now*, device-confirmation line at the bottom |
 | 04 | Pot · statistics | [04-pot-statistics.png](../assets/app/v2/04-pot-statistics.png) | Week/month: water used, number of waterings, average time between doses, average moisture, ml per day/week, moisture-and-watering chart, recent events |
-| 05 | Alerts | [05-alerts.png](../assets/app/v2/05-alerts.png) | Needs action (tank low, offline, dry soil in manual mode) and recent activity across all pots |
+| 05 | Alerts | [05-alerts.png](../assets/app/v2/05-alerts.png) | Needs action (share requests with Approve/Decline, tank low, offline, dry soil in manual mode) and recent activity across all pots |
 | 06–09 | Add a pot | [scan](../assets/app/v2/06-add-scan.png) · [Wi-Fi](../assets/app/v2/07-add-wifi.png) · [plant](../assets/app/v2/08-add-plant.png) · [mode](../assets/app/v2/09-add-mode.png) | Scan the QR sticker under the refill lid → the app sends Wi-Fi details over Bluetooth (encrypted with the sticker's pairing code, as in `prototypes/firmware/ble_provisioning_test`) → name, species, location → watering mode; sensor calibration follows |
+| 17–18 | Add a pot · already owned | [17](../assets/app/v2/17-add-already-owned.png) · [18](../assets/app/v2/18-request-sent.png) | The scanned unit belongs to another account: **Cancel** or **Send request to owner** (optional message); then *Request sent*, waiting for the owner, expires in 7 days, can be cancelled |
+| 19 | Pot settings · people with access | [19](../assets/app/v2/19-people-with-access.png) | The owner (one per pot) and people the pot is shared with; the owner can remove access |
 | 10 | Care assistant | [10-care.png](../assets/app/v2/10-care.png) | Photo + question for the selected pot, with species, moisture and mode as context |
 | 15–16 | Unsaved changes · confirm Manual | [15](../assets/app/v2/15-unsaved-changes.png) · [16](../assets/app/v2/16-confirm-manual.png) | Staged changes with Apply/Discard; confirmation before automatic watering is switched off |
-| 11 | Settings | [light](../assets/app/v2/11-settings.png) · [dark](../assets/app/v2/12-settings-dark.png) | **Dark mode** switch (remembered in the browser), notification types, list of base units |
+| 11 | Settings | [light](../assets/app/v2/11-settings.png) · [dark](../assets/app/v2/12-settings-dark.png) | **Dark mode** switch (remembered in the browser), notification types, list of base units with *Delete* (asks for confirmation; unpairs and resets the unit and removes its pot) |
+| 11b | Settings · User | — | Username and e-mail (*Save profile*), *Change password* (current, new, repeat · at least 8 characters), *Sign out* |
 | — | Dark mode examples | [pots](../assets/app/v2/13-pots-dark.png) · [statistics](../assets/app/v2/14-pot-statistics-dark.png) | Every screen has a dark variant; add `&theme=dark` to a screen link to preview it without changing the saved choice |
 
 Pot settings (rename, species, location, recalibrate, change Wi-Fi, remove) are also clickable in the prototype. Wi-Fi names, the account name and device IDs are invented sample values.
@@ -38,7 +41,7 @@ Pot settings (rename, species, location, recalibrate, change Wi-Fi, remove) are 
 | Mode | What the device does | Settings in the app |
 |---|---|---|
 | Automatic | Gives one dose when the relative moisture index drops below the watering point, then waits before reading again | Watering point (Dry ↔ Wet slider showing the plant's good range), dose (ml), maximum doses per day |
-| Schedule | Gives a dose on chosen days at a set time; can skip if the soil is still wet | Days, time, dose, *skip if wet* |
+| Schedule | Gives a dose on chosen days at a set time; can skip when moisture is above a set limit | Days, time, dose, *skip if wet* + moisture limit |
 | Manual | Never waters on its own; the user taps *Water now*; optional reminder when the soil drops below the plant's good range | Dry reminder on/off |
 
 *Water now* is available in every mode, but it is disabled when the tank is low, the device is offline or the sensor is not calibrated. In every mode the device keeps its own limits (low water, dose, daily maximum). Changes to the mode and its settings are only **staged** until the user taps **Apply** in the *Unsaved changes* bar (or *Discard*). Switching to Manual asks for confirmation first, because it stops automatic watering. After *Apply*, the setting shows as *Sending to the device…* until the device confirms it. For an offline device it is saved and applied when the device reconnects.
@@ -59,7 +62,7 @@ Water amounts are **estimates** (dose × calibrated pump flow). The float switch
 
 ### Files
 
-[`prototypes/app/index.html`](../prototypes/app/index.html) (prototype) and [`board.html`](../prototypes/app/board.html) (overview board). Single screens: `index.html?screen=<pots|pot|add|alerts|settings|care|edit>&pot=<monstera|basil|pothos>&tab=<overview|watering|stats>&period=<week|month>&step=<1-4>&theme=<dark>&export=1`. The sample data comes from a small 28-day simulation inside the page, so readings, events and statistics agree with each other. Illustrations: [sample-plant.svg](../assets/app/sample-plant.svg), [plant-basil.svg](../assets/app/plant-basil.svg), [plant-pothos.svg](../assets/app/plant-pothos.svg). Exports were made at 390 × 844 (2×), with the board at 1.5×.
+[`prototypes/app/index.html`](../prototypes/app/index.html) (prototype) and [`board.html`](../prototypes/app/board.html) (overview board). Single screens: `index.html?screen=<pots|pot|add|alerts|settings|user|care|edit>&pot=<monstera|basil|pothos>&tab=<overview|watering|stats>&period=<week|month>&step=<1-4>&theme=<dark>&export=1`. The sample data comes from a small 28-day simulation inside the page, so readings, events and statistics agree with each other. Illustrations: [sample-plant.svg](../assets/app/sample-plant.svg), [plant-basil.svg](../assets/app/plant-basil.svg), [plant-pothos.svg](../assets/app/plant-pothos.svg). Exports were made at 390 × 844 (2×), with the board at 1.5×.
 
 ### Verification performed (design 02)
 
