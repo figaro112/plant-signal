@@ -10,6 +10,10 @@
  *      secret from the QR), saves them to flash, connects, and turns BLE off.
  *   4. On later boots it connects straight to the saved Wi-Fi – no Bluetooth.
  *
+ * Wrong password: the ESP32 forgets the bad credentials and restarts into
+ * provisioning mode by itself (~5 s). Scan the QR code again and retry.
+ * No BOOT reset needed.
+ *
  * Reset Wi-Fi: hold the BOOT button (GPIO0) for 3 seconds while the sketch is
  * running. The ESP32 restarts and goes back into provisioning mode.
  * (Don't hold BOOT while pressing EN/RESET – that enters flashing mode instead.)
@@ -44,6 +48,12 @@ Preferences prefs;
 char deviceName[16];   // "PLANT_A1B2C3"  -> BLE name, later also the device_id on the server
 char pop[9];           // Proof of Possession – the secret that goes into the QR code
 
+// Set in the event handler, handled in loop() (keeps the event handler short)
+volatile bool provActive   = false;  // BLE provisioning is running
+volatile bool showQr       = false;  // print the QR code once provisioning has started
+volatile bool credFailed   = false;  // the phone sent credentials that didn't work
+volatile int  failReason   = -1;
+
 // ---------------------------------------------------------------------------
 // Device identity: name from MAC, PoP generated once and stored in flash.
 // In the real product you'd generate these when flashing and register them
@@ -73,32 +83,68 @@ void onProvEvent(arduino_event_t *e) {
   switch (e->event_id) {
     case ARDUINO_EVENT_PROV_START:
       Serial.println("\n[PROV] Provisioning started – waiting for the phone app...");
+      // While provisioning, don't let the Wi-Fi library keep retrying on its own:
+      // a retry loop with a wrong password blocks the app from sending new credentials.
+      WiFi.setAutoReconnect(false);
+      provActive = true;
+      showQr = true;
       break;
     case ARDUINO_EVENT_PROV_CRED_RECV:
       Serial.printf("[PROV] Received Wi-Fi credentials for SSID: %s\n",
                     (const char *)e->event_info.prov_cred_recv.ssid);
       break;
     case ARDUINO_EVENT_PROV_CRED_FAIL:
-      Serial.printf("[PROV] Connecting failed (reason %d) – wrong password or network not found.\n",
-                    (int)e->event_info.prov_fail_reason);
-      Serial.println("[PROV] Try again from the app, or hold BOOT 3 s to reset.");
+      failReason = (int)e->event_info.prov_fail_reason;
+      credFailed = true;   // handled in loop()
       break;
     case ARDUINO_EVENT_PROV_CRED_SUCCESS:
       Serial.println("[PROV] Credentials OK, saved to flash.");
       break;
     case ARDUINO_EVENT_PROV_END:
       Serial.println("[PROV] Provisioning finished – Bluetooth released.");
+      provActive = false;
+      WiFi.setAutoReconnect(true);   // normal operation: reconnect if the Wi-Fi drops
       break;
     case ARDUINO_EVENT_WIFI_STA_GOT_IP:
       Serial.print("[WIFI] Connected! IP: ");
       Serial.println(IPAddress(e->event_info.got_ip.ip_info.ip.addr));
       break;
     case ARDUINO_EVENT_WIFI_STA_DISCONNECTED:
-      Serial.println("[WIFI] Disconnected – retrying...");
+      if (!provActive) Serial.println("[WIFI] Disconnected – retrying...");
       break;
     default:
       break;
   }
+}
+
+// After a failed attempt: forget the bad credentials and restart into
+// provisioning. A clean restart is the reliable way: retrying inside the same
+// session clashes with the Wi-Fi library's own reconnect and with the app's
+// own reset request. It also makes sure a wrong password is never kept in
+// flash (otherwise the next power-on would retry it forever with BLE off).
+void handleCredFailure() {
+  credFailed = false;
+  if (failReason == 0) {
+    Serial.println("[PROV] Connecting failed: wrong Wi-Fi password.");
+  } else if (failReason == 1) {
+    Serial.println("[PROV] Connecting failed: network not found (out of range, or 5 GHz only?).");
+  } else {
+    Serial.printf("[PROV] Connecting failed (reason %d).\n", failReason);
+  }
+
+  WiFi.disconnect();     // stop trying the bad credentials
+  Serial.println("[PROV] Restarting into provisioning in 3 s...");
+  Serial.println("       Close the app's error screen, wait ~5 s, then scan the QR code again.");
+  delay(3000);           // gives the app time to receive and show the error
+  prefs.putBool("reset", true);   // next boot: clear credentials, start BLE
+  delay(100);
+  ESP.restart();
+}
+
+void printQrCode() {
+  showQr = false;
+  Serial.println("\nScan this QR code with the 'ESP BLE Provisioning' app:");
+  WiFiProv.printQR(deviceName, pop, "ble");
 }
 
 // ---------------------------------------------------------------------------
@@ -119,7 +165,6 @@ void setup() {
   if (resetProvisioning) Serial.println("Wi-Fi credentials were reset – starting provisioning.");
 
   WiFi.onEvent(onProvEvent);
-  WiFi.begin();  // no SSID/password: uses saved credentials if there are any
 
   // Any 16 bytes; identifies the provisioning BLE service.
   uint8_t uuid[16] = {0xb4, 0xdf, 0x5a, 0x1c, 0x3f, 0x6b, 0xf4, 0xbf,
@@ -127,17 +172,16 @@ void setup() {
 
   // If credentials are already saved and resetProvisioning == false,
   // this does NOT start BLE – it just connects to the saved Wi-Fi.
+  // The QR code is printed only when provisioning really starts (see loop()).
   WiFiProv.beginProvision(PROV_SCHEME, PROV_HANDLER, PROV_SECURITY,
                           pop, deviceName, NULL, uuid, resetProvisioning);
-
-  // QR payload: {"ver":"v1","name":"PLANT_xxxxxx","pop":"xxxxxxxx","transport":"ble"}
-  // (only useful while provisioning is active)
-  Serial.println("\nScan this QR code with the 'ESP BLE Provisioning' app:");
-  WiFiProv.printQR(deviceName, pop, "ble");
 }
 
 // ---------------------------------------------------------------------------
 void loop() {
+  if (showQr) printQrCode();
+  if (credFailed) handleCredFailure();
+
   // Long-press BOOT -> request Wi-Fi reset on next boot
   static unsigned long pressedSince = 0;
   if (digitalRead(BOOT_BUTTON_PIN) == LOW) {
@@ -159,8 +203,10 @@ void loop() {
     if (WiFi.status() == WL_CONNECTED) {
       Serial.printf("[STATUS] Online  SSID=%s  RSSI=%d dBm  IP=%s\n",
                     WiFi.SSID().c_str(), WiFi.RSSI(), WiFi.localIP().toString().c_str());
+    } else if (provActive) {
+      Serial.println("[STATUS] Waiting for Wi-Fi details from the phone app (Bluetooth on)");
     } else {
-      Serial.println("[STATUS] Not connected (waiting for provisioning or Wi-Fi)");
+      Serial.println("[STATUS] Not connected – trying the saved Wi-Fi");
     }
   }
 }

@@ -9,6 +9,33 @@ Results from testing each part on the breadboard, one at a time, following the b
 - The ESP32 sits across **both** boards, over the middle rail (the middle rail is not used). On one board alone, the ESP32 covers every free hole next to its pins.
 - Rails: left = **3V3 (+) / GND (−)**, right = **5 V from VIN (+) / GND (−)**. The rails are identical; only the wiring decides which voltage they carry. Never join a left + to a right +.
 
+## Step 1 — ESP32 alone: Wi-Fi over BLE provisioning (7 Dec 2026) ✅
+
+No wiring needed (the breadboard stayed connected; the sketch does not drive GPIO26, so keep the pump in water or unplug the relay IN wire). First upload failed earlier because of a charge-only USB cable; with a data cable the board appears as COM3.
+
+Test sketch: [`prototypes/firmware/ble_provisioning_test/ble_provisioning_test.ino`](../prototypes/firmware/ble_provisioning_test/ble_provisioning_test.ino). Arduino IDE: **Tools → Partition Scheme → "Huge APP (3MB No OTA/1MB SPIFFS)"** (Wi-Fi + BLE does not fit the default). Phone app: Espressif **"ESP BLE Provisioning"**. Wi-Fi: phone hotspot "HONOR 200 Lite" (2.4 GHz).
+
+Device: `PLANT_4D43F0`, PoP `3ebp6db8` (both printed in Serial Monitor at boot, together with the QR code).
+
+| # | Test | Result |
+| --- | --- | --- |
+| T1 | First boot: BLE advertising, QR code printed | ✅ `Provisioning started`, QR + link printed |
+| T2 | Scan QR in the app, pick the hotspot, send the password | ✅ Connected, IP `172.17.220.129`, `Provisioning finished – Bluetooth released` |
+| T3 | Signal while online | ✅ RSSI −17 to −58 dBm (phone next to the board) |
+| T4 | Reboot (EN) | ✅ Connects straight to the saved Wi-Fi, no BLE |
+| T5 | Hotspot off, then on again | ✅ `Disconnected – retrying...`, reconnects by itself |
+| T6 | Hold BOOT 3 s | ✅ Credentials cleared, restarts into provisioning |
+| T7 | Wrong password, then the right one | ✅ after fix (see below) |
+
+Findings:
+
+- The setup output (device name, PoP, QR) appears only once, right after boot. If Serial Monitor was opened later, press **EN** to see it again.
+- Scan the QR code. The app's manual mode ("I don't have a QR code") only lists devices whose names start with `PROV_`, so `PLANT_…` would not appear there.
+- **Wrong password bug (fixed):** with the first version, a wrong password left the ESP32 retrying the bad credentials forever. The app could not send new ones (`sta is connecting, cannot set config`, `0x3006`) and then reported "Device not found"; only BOOT 3 s helped. The bad password was also saved to flash, so a power cycle would have kept retrying it with BLE off. Retrying inside the same BLE session clashed with the Wi-Fi library's own reconnect and with the app's own reset request.
+- **Fix:** after a failed attempt the sketch stops connecting, waits 3 s (so the app can show the error), clears the credentials and restarts into provisioning. Scan the QR code again and send the right password. Verified: wrong password → restart → right password → connected.
+- Also fixed: the QR code is printed only when provisioning really starts, and the extra `WiFi.begin()` before provisioning was removed (it caused `sta is connecting, cannot set config` on a normal boot).
+- Once provisioned, the ESP32 retries the saved Wi-Fi forever when it disappears. That is wanted (router restart, short outage), but it means a changed Wi-Fi password can only be fixed with BOOT 3 s for now. _To do:_ automatic BLE fallback after ~5 min offline, see [ARCHITECTURE.en.md – Changing the Wi-Fi later](ARCHITECTURE.en.md#changing-the-wi-fi-later-re-provisioning).
+
 ## Step 2 — Soil moisture sensor (29 Nov 2026) ✅
 
 Wiring: VCC → left + (3V3), GND → left −, AOUT → D34 (GPIO34). Cable: two 40 cm M-F jumpers chained per wire, joints taped.

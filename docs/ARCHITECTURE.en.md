@@ -135,6 +135,19 @@ pattern write plantsignal/%u/config/ack
 
 A claimed device can't be claimed by another account until its owner removes the pot.
 
+### Changing the Wi-Fi later (re-provisioning)
+
+When the saved Wi-Fi disappears, the ESP32 keeps retrying it forever. That is wanted: a router restart or an outage must not make the pot forget its network. But if the Wi-Fi changes for good (new password, new router), the pot is offline and can't hear the app. Today the only way out is holding BOOT for 3 s, and in the finished base unit that button is inside.
+
+**To implement (decided 7 Dec 2026):** automatic BLE fallback in the firmware.
+
+- If the ESP32 has been offline for about **5 minutes**, it turns BLE provisioning back on, while it keeps retrying the saved Wi-Fi in the background.
+- The user scans the QR sticker again and sends the new Wi-Fi. A wrong password restarts provisioning (already done in the test sketch).
+- If the old Wi-Fi comes back first, the ESP32 connects and turns BLE off again.
+- Watering keeps running offline the whole time; only data upload waits.
+
+Later, with MQTT: a **Reset Wi-Fi** action in the pot's settings (owner only) for planned changes while the pot is still online. Bench test result and current behaviour: [BENCH_TESTS.en.md, Step 1](BENCH_TESTS.en.md).
+
 ### Already-owned units and sharing
 
 - Each base unit has **exactly one owner**: the account that claimed it first. Ownership never transfers through sharing.
