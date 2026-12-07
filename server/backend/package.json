@@ -12,7 +12,9 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "node --watch --env-file=../.env src/index.js",
     "start": "node src/index.js",
-    "fake-device": "node --env-file=../.env scripts/fake-device.js"
+    "fake-device": "node --env-file=../.env scripts/fake-device.js",
+    "send-config": "node --env-file=../.env scripts/send-config.js",
+    "send-cmd": "node --env-file=../.env scripts/send-cmd.js"
   },
   "keywords": [],
   "author": "",

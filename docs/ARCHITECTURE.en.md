@@ -64,9 +64,12 @@ Example settings message (`…/config`, retained):
   "auto":     { "waterBelow": 35, "doseMl": 35, "maxPerDay": 2 },
   "schedule": { "days": [1, 3, 5], "time": "07:30", "doseMl": 40, "skipIfAbove": 55 },
   "manual":   { "remindBelow": 30 },
-  "limits":   { "maxRuntimeS": 20, "settleMin": 30 }
+  "limits":   { "maxRuntimeS": 20, "settleMin": 30 },
+  "calib":    { "dry": 3090, "wet": 900 }
 }
 ```
+
+`calib` holds the raw soil-sensor values for dry and wet; automatic mode stays off without it. `days`: 1 = Monday … 7 = Sunday, `time` in the unit's local time. Full message reference (commands, all event types): [firmware README](../firmware/plantsignal/README.md#messages).
 
 Example events (`…/event`):
 

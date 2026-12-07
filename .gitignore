@@ -91,3 +91,5 @@ server/mosquitto/certs/
 
 # Real credentials in sketches
 prototypes/firmware/real_creds/
+# Firmware secrets (firmware/plantsignal/README.md)
+firmware/plantsignal/secrets.h
