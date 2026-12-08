@@ -141,7 +141,7 @@ fm_reserved2: ""
 |---|---|---|
 | Tested hardware parts | [Four bench tests passed](../../../../../../../docs/HARDWARE_BENCH_TESTS.en.md) · [breadboard layout](../../../../../../../assets/electronics/breadboard.png) | Tested one at a time; pump flow not measured |
 | Sensor calibration | Dry ≈ 3090, wet ≈ 900 raw | In air and water, not in real soil |
-| Firmware 0.1.0 | [Source and description](../../../../../../../firmware/plantsignal/README.md) | Simulated sensors, LED instead of the pump; not yet run on the board |
+| Firmware 0.2.0 | [Source and description](../../../../../../../firmware/plantsignal/README.md) | Simulated sensors, LED instead of the pump; not yet run on the board |
 | Backend, database and MQTT broker | [API with examples](../../../../../../../docs/SERVER_SETUP.en.md) · [test results](../../projects/sdlc/05-Testing/test-results.md) | Runs locally; no push, care assistant or HTTPS |
 | System architecture | [Description and diagrams](../../../../../../../docs/ARCHITECTURE.en.md) | Public server not deployed |
 | Base unit CAD | [Four parts and source](../../../../../../../models/README.md) · [3D viewer](../../../../../../../prototypes/model/index.html) | Not printed; tank and sensor sizes are placeholders |

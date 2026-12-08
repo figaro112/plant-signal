@@ -35,6 +35,25 @@ export async function publicUserRoutes(app) {
   });
 }
 
+// TESTING ONLY, NOT SECURE: anyone who knows an e-mail can take over the account.
+// TO DO: replace it with a reset link sent by e-mail.
+const resetAllowed = process.env.INSECURE_PASSWORD_RESET === 'true';
+if (resetAllowed) console.warn('WARNING: INSECURE_PASSWORD_RESET is on. Never use it on a public server.');
+
+export async function passwordResetRoute(app) {
+  app.post('/auth/reset-password', { config: slow, schema: body({ email, newPassword }) }, async (req, reply) => {
+    if (!resetAllowed) throw fail(503, 'reset_unavailable', 'Password reset is not available yet.');
+    const { rows: [user] } = await db.query(
+      'UPDATE app_user SET password_hash = $2 WHERE email = $1 RETURNING id',
+      [req.body.email.toLowerCase(), await hashSecret(req.body.newPassword)],
+    );
+    if (!user) throw fail(404, 'not_found', 'No account has this e-mail.');
+    await db.query('DELETE FROM session WHERE user_id = $1', [user.id]);
+    closeSockets((c) => c.userId === user.id);
+    return reply.code(204).send();
+  });
+}
+
 export async function userRoutes(app) {
   app.addHook('onRequest', requireUser);
 

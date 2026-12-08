@@ -148,17 +148,18 @@ Details: [hardware bench tests](../../../../../../../../docs/HARDWARE_BENCH_TEST
 
 ## Backend
 
-`npm test`, 8 December 2026, with a temporary database and broker: **5 passed, 0 failed.**
+`npm test`, 8 December 2026, with a temporary database and broker: **6 passed, 0 failed.**
 
 1. The database upgrade keeps old data.
-2. Accounts.
-3. A pot from claim to delete.
+2. Accounts, including the testing-only password reset.
+3. A pot from the check after the scan to its removal.
 4. Two people claim the same unit: only one wins.
-5. The next scheduled watering uses local time.
+5. The upgrade gives existing pots the estimated calibration.
+6. The next scheduled watering uses local time.
 
 ## Firmware
 
-39 scripted checks of the logic passed on a PC ([firmware README](../../../../../../../../firmware/plantsignal/README.md#known-limits)). Not yet run on the ESP32.
+Version 0.2.0 compiles for the ESP32. 39 scripted checks of the 0.1.0 logic passed on a PC ([firmware README](../../../../../../../../firmware/plantsignal/README.md#known-limits)). Not yet run on the ESP32.
 
 ## 3D model and app design
 

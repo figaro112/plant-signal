@@ -85,7 +85,8 @@ All screens and the board were exported without browser errors. Clicked through:
 
 ## Still open
 
-- First platform (Android or iOS) and framework (Flutter, React Native or native)
+Framework, platform and what the first version leaves out: [APP_PLAN](APP_PLAN.en.md).
+
 - Species catalogue
 - Photo/advice API provider, how long photos are kept, cost and usage limits
 - Push notifications (FCM / APNs)

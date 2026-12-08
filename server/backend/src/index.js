@@ -9,7 +9,7 @@ import { broker, startMqtt } from './mqtt.js';
 import { devRoutes } from './routes/dev.js';
 import { potRoutes } from './routes/pots.js';
 import { sharingRoutes } from './routes/sharing.js';
-import { publicUserRoutes, userRoutes } from './routes/users.js';
+import { passwordResetRoute, publicUserRoutes, userRoutes } from './routes/users.js';
 
 await migrate();
 startMqtt();
@@ -41,6 +41,7 @@ app.get('/health', async () => {
 });
 app.register(async (scope) => liveRoute(scope));
 app.register(publicUserRoutes);
+app.register(passwordResetRoute);
 app.register(userRoutes);
 app.register(potRoutes);
 app.register(sharingRoutes);

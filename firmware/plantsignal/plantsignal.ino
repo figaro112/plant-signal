@@ -74,6 +74,7 @@ volatile bool provActive  = false;
 volatile bool showQr      = false;
 volatile bool credFailed  = false;
 volatile bool credOk      = false;
+volatile bool newWifi     = false;   // a Bluetooth setup has just succeeded
 volatile bool provEndedOk = false;
 volatile bool gotIp       = false;
 volatile int  failReason  = -1;
@@ -630,11 +631,53 @@ void applySettings(const Settings &s) {
   if (soil.haveReading && soil.valid) soil.moisture = rawToMoisture(soil.raw);   // new calibration
 }
 
+void restartIntoProvisioning(bool keepOldWifi, const char *why);   // below
+
+// "fresh" in flash = no settings message has arrived since the last Bluetooth setup.
+void noteNewWifi() {
+  if (!newWifi) return;
+  newWifi = false;
+  prefs.putBool("fresh", true);
+}
+
+// The owner removed the pot: forget everything that belongs to them. Without settings the unit
+// never waters. Then wait in Bluetooth setup, with no way back to the old Wi-Fi.
+// afterSetup: the unit was offline when its pot was removed and somebody has just given it a new
+// Wi-Fi. That Wi-Fi is the new owner's, so it stays.
+void handleRelease(long version, bool afterSetup) {
+  if (version <= 0) { publishAck(version, false, "bad_version"); return; }
+  if (prefs.getLong("relVer", 0) == version) {   // retained copy after a reconnect
+    publishAck(version, true, nullptr);
+    return;
+  }
+  Serial.printf("[CONFIG] v%ld: pot removed by its owner — no watering until it is added again\n", version);
+  if (dose.active) stopDose("released");
+  prefs.remove("cfg");
+  applySettings(Settings());
+  prefs.remove("evq");                           // the old owner's unsent events
+  if (!afterSetup) {
+    prefs.remove("oldSsid");
+    prefs.remove("oldPass");
+    prefs.remove("fb");
+    prefs.putBool("reset", true);                // before relVer: a power cut here can't skip the reset
+  }
+  prefs.putLong("relVer", version);
+  publishAck(version, true, nullptr);
+  if (!afterSetup) restartIntoProvisioning(false, "Pot removed");
+}
+
 void handleConfig(const String &payload) {
+  noteNewWifi();
+  bool afterSetup = prefs.getBool("fresh", false);
+  if (afterSetup) prefs.remove("fresh");
+
   long version = 0;
   {
     JsonDocument d;
-    if (!deserializeJson(d, payload)) version = d["version"] | 0L;
+    if (!deserializeJson(d, payload)) {
+      version = d["version"] | 0L;
+      if (d["released"] | false) { handleRelease(version, afterSetup); return; }
+    }
   }
   Settings s;
   String err;
@@ -681,8 +724,6 @@ bool seenCommand(const char *id) {
   seenCmdNext = (seenCmdNext + 1) % SEEN_CMD_IDS;
   return false;
 }
-
-void restartIntoProvisioning(bool keepOldWifi, const char *why);   // below
 
 void handleCommand(const String &payload) {
   JsonDocument c;
@@ -828,6 +869,7 @@ void onWifiEvent(arduino_event_t *e) {
     case ARDUINO_EVENT_PROV_CRED_SUCCESS:
       Serial.println("[PROV] Wi-Fi details OK, saved.");
       credOk = true;
+      newWifi = true;
       break;
     case ARDUINO_EVENT_PROV_END:
       Serial.println("[PROV] Setup finished — Bluetooth off.");
@@ -1070,6 +1112,7 @@ void loop() {
   handleSerial();
   if (showQr) printQrCode();
   if (credFailed) handleCredFailure();
+  noteNewWifi();
   if (provEndedOk) {                    // new Wi-Fi works: the old one isn't needed any more
     provEndedOk = false;
     credOk = false;

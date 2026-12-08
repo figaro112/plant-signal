@@ -1,6 +1,6 @@
 # PlantSignal base unit firmware
 
-**v0.1.0, 7 December 2026: bench build.** It does everything the base unit is meant to do, but it runs **without sensors or a pump**:
+**v0.2.0, 8 December 2026: bench build.** It does everything the base unit is meant to do, but it runs **without sensors or a pump**:
 
 - Every sensor read is commented out and replaced by a simulated value. The real lines are marked `UNCOMMENT`, and the stand-ins are marked `SIMULATED`.
 - The pump is replaced by the **on-board blue LED (GPIO2)**. The real relay line is commented out next to it.
@@ -10,6 +10,7 @@ What it does ([architecture](../../docs/ARCHITECTURE.en.md), [watering policy](.
 
 - **Wi-Fi over Bluetooth LE** (ESP BLE Provisioning app + QR), the same flow as the bench-tested sketch.
 - **Bluetooth fallback:** after 5 minutes offline, Bluetooth setup turns on and the old Wi-Fi is kept. If no new Wi-Fi arrives within 10 minutes, the unit goes back to the old one and the cycle repeats. The same happens on BOOT held for 3 s or the `reset_wifi` command.
+- **Pot removed by its owner:** the unit stops the pump, deletes its watering settings and Wi-Fi, and stays in Bluetooth setup until it is added again.
 - **MQTT** with the topics from the architecture: telemetry every 5 min, events (QoS 1, unique ids), `online`/`offline` status with Last Will, settings with acknowledgement, and commands.
 - **Watering modes:** automatic (3 dry readings in a row, then one dose), schedule (once per day at the set time, optionally skipped when the soil is moist), and manual (only a `dry` reminder event).
 - **Limits** that nothing can bypass:
@@ -92,6 +93,8 @@ Settings (`…/config`, retained). As in the architecture, plus **`calib`** (raw
 - `maxPerDay` can be given in `auto` or `limits` (`limits` wins). It counts all doses, Water now included.
 - Rejected (`ok: false` with an `error` such as `bad_maxRuntimeS`): runtime above 60 s, more than 6 doses a day, a dose above 300 ml, a missing field for the chosen mode, or a bad calibration. The device keeps its previous settings.
 
+Pot removed (`…/config`, retained): `{ "version": 14, "released": true }`. The unit acknowledges it, forgets its settings and Wi-Fi and restarts into Bluetooth setup. A version it has already handled is ignored. If it is the first settings message after a Bluetooth setup, the unit keeps the new Wi-Fi.
+
 Commands (`…/cmd`):
 
 ```json
@@ -105,7 +108,7 @@ Events (`…/event`), each with `id`, `ts` (once the clock is set) and `type`:
 
 | type | Extra fields |
 |---|---|
-| `watered` | `ml` (estimated from runtime), `requestedMl`, `runtimeS`, `cause` (auto / schedule / cmd / local), `cmd`, `stop` (dose_reached / max_runtime / tank_low), `cfgVersion` |
+| `watered` | `ml` (estimated from runtime), `requestedMl`, `runtimeS`, `cause` (auto / schedule / cmd / local), `cmd`, `stop` (dose_reached / max_runtime / tank_low / released), `cfgVersion` |
 | `blocked` | `cause`, `reason`: no_config, not_calibrated, tank_low, tank_unknown, refill_settling, sensor_fault, no_reading, daily_limit, settling, busy, bad_dose, no_time, bad_cmd, unknown_cmd |
 | `skipped` | `cause: schedule`, `reason: moist`, `moisture` |
 | `dry` | Manual mode reminder, `moisture` |
@@ -130,7 +133,7 @@ Telemetry (`…/telemetry`) contains:
 
 ## Known limits
 
-- **Only checked off the board so far.** It compiles against the real ArduinoJson 7.4 with stand-in ESP32/MQTT headers. The watering, settings, command, buffering and Wi-Fi fallback logic passed 39 scripted checks on a PC. It has not yet been compiled with the ESP32 toolchain or run on the board. Compile errors from the Arduino IDE are expected to be small API mismatches.
+- **Not yet run on the board.** v0.2.0 compiles for the ESP32 (Arduino core 3.3.12, MQTT 2.6.0, ArduinoJson 7.4.3). The watering, settings, command, buffering and Wi-Fi fallback logic of v0.1.0 passed 39 scripted checks on a PC. Removing a pot (new in v0.2.0) has only been compiled.
 - **Old Wi-Fi during the Bluetooth window:** if the old Wi-Fi comes back while Bluetooth setup is open, the unit reconnects only when the 10-minute window ends, not immediately. Watering keeps working the whole time.
 - **No clock:** without a clock (no NTP yet), schedules don't run and commands are refused. Events sent before the clock is set have no `ts`; the server uses the time it receives them.
 - **TLS:** for production, set `MQTT_USE_TLS 1`, use port 8883 and paste the ISRG Root X1 certificate into `secrets.h`. This hasn't been tested yet.

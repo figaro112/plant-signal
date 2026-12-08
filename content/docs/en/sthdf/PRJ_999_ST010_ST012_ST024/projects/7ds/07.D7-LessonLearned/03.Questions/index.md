@@ -137,7 +137,6 @@ fm_reserved2: ""
 
 Open questions:
 
-- Which mobile framework, and Android or iOS first?
 - Which plant-care API, and what will it cost?
 - Where will the public server run?
 - What moisture level means "needs water" for our plant and soil?

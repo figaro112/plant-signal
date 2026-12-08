@@ -148,6 +148,12 @@ Plain text, not JSON: `online` or `offline`.
   "calib":    { "dry": 3090, "wet": 900 } }
 ```
 
+After the owner removes the pot ([what the unit does](ARCHITECTURE.en.md#removing-a-pot)):
+
+```json
+{ "version": 1796741900, "released": true }
+```
+
 ### `config/ack` — ESP32 → backend
 
 ```json
@@ -179,7 +185,7 @@ docker compose exec mosquitto mosquitto_sub -u backend -P <MQTT_BACKEND_PASSWORD
 The responses below were recorded from the running backend on 8 December 2026. IDs and tokens are shortened with `…`.
 
 - Address: `http://localhost:3000`. Send bodies as `Content-Type: application/json`.
-- Everything except `/health`, register, login and the development endpoints needs `Authorization: Bearer <token>`.
+- Everything except `/health`, register, login, password reset and the development endpoints needs `Authorization: Bearer <token>`.
 - `204` means done, with no response body. `202` means sent to the device but **not done yet**; the result comes over the [WebSocket](#websocket-live).
 - Limits for every field: [backend README](../server/backend/README.md#requests).
 
@@ -202,9 +208,9 @@ Every error has the same form:
 | `401` | `unauthorized`, `bad_login` |
 | `403` | `owner_only`, `bad_pairing_code`, `bad_password` |
 | `404` | `not_found` (also for a pot you have no access to) |
-| `409` | `already_owned`, `already_yours`, `not_owned`, `already_requested`, `email_taken`, `device_offline`, `not_calibrated`, `tank_low`, `answer_request` |
-| `429` | `too_many_requests` (register, login, password, claim and share request: 10 per minute) |
-| `503` | `advice_unavailable`, `broker_unavailable` |
+| `409` | `already_owned`, `already_yours`, `not_owned`, `already_requested`, `email_taken`, `device_offline`, `tank_low`, `answer_request` |
+| `429` | `too_many_requests` (register, login, password, check, claim and share request: 10 per minute) |
+| `503` | `advice_unavailable`, `reset_unavailable`, `broker_unavailable` |
 
 ### Account
 
@@ -235,6 +241,17 @@ POST /auth/login
 200 OK
 { "token": "XE15C5fP…", "expiresAt": "2027-03-08T14:57:44.908Z",
   "user": { "id": "640a04f1-…", "username": "Anna", "email": "anna@example.com" } }
+```
+
+#### `POST /auth/reset-password`
+
+**Testing only, not secure:** anyone who knows an e-mail can take over the account. Works only with `INSECURE_PASSWORD_RESET=true` in `server/.env`, otherwise it answers `503 reset_unavailable`. **Never turn it on on a public server.** To do: replace it with a reset link sent by e-mail. Signs out all phones.
+
+```http
+POST /auth/reset-password
+{ "email": "anna@example.com", "newPassword": "password3" }
+
+204 No Content
 ```
 
 #### `POST /auth/logout`
@@ -277,9 +294,21 @@ POST /me/password
 
 ### Pots
 
+#### `POST /devices/check`
+
+Right after the QR scan. `status` is `free`, `yours` (with `potId`) or `owned`. `ready: true` means the base unit is connected and can be added without Wi-Fi setup.
+
+```http
+POST /devices/check
+{ "deviceId": "PLANT_AAAAAA", "pop": "abcd2345" }
+
+200 OK
+{ "status": "free", "ready": false }
+```
+
 #### `POST /devices/claim`
 
-Add a pot. `pop` is the pairing code from the QR sticker.
+Add a pot. The base unit must be connected, otherwise `409 device_offline`. `pop` is the pairing code from the QR sticker.
 
 ```http
 POST /devices/claim
@@ -327,7 +356,8 @@ GET /pots
 
 - `config.status`: `pending`, `confirmed` or `rejected` by the device.
 - `nextWatering.type`: `manual`, `schedule` (with `date`, `time`), `estimate` (with `at`), `paused` or `unknown` (with `reason`).
-- `calibration`, `reading` and `lastWatering` are `null` until they exist.
+- `calibration` starts as an estimate: 3090 in air, 900 in water.
+- `reading` and `lastWatering` are `null` until they exist.
 
 #### `GET /pots/{id}`
 
@@ -358,7 +388,7 @@ PUT /pots/498901e4-…
 
 #### `DELETE /pots/{id}`
 
-Owner only. Deletes the history and frees the base unit for a new owner.
+Owner only. Deletes the history. The base unit stops watering, forgets its Wi-Fi and waits for Bluetooth setup; an offline unit does so when it reconnects.
 
 ```http
 DELETE /pots/498901e4-…

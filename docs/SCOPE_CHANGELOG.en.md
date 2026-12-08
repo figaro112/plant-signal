@@ -6,7 +6,7 @@ What was decided when, and what changed along the way. Newest first. Dates come 
 
 | Date | Decision |
 |---|---|
-| 8 December 2026 | Documentation cleaned up; float-switch wire risk recorded |
+| 8 December 2026 | Mobile app: React Native, Android first; a removed pot is reset; documentation cleaned up; float-switch wire risk recorded |
 | 7 December 2026 | Backend, firmware, Wi-Fi setup over Bluetooth, pot sharing |
 | 30 November 2026 | Own server with MQTT; app design 02 for many pots |
 | 29 November 2026 | Soil sensor, float switch, relay and pump work on the breadboard |
@@ -31,6 +31,12 @@ What was decided when, and what changed along the way. Newest first. Dates come 
 | Temperature and air humidity | Not measured in this build | Can be added later (DHT22/AHT20 or DS18B20) |
 
 ---
+
+## 8 December 2026 — app plan, removing a pot
+
+- Decided: React Native (Expo) + TypeScript, Android first, iOS later from the same code. Push notifications, care assistant and calibration screens are left out of the first version ([plan](APP_PLAN.en.md)).
+- A base unit without an owner must never water. Removing a pot now deletes the unit's watering settings and Wi-Fi, and it has to be set up over Bluetooth again. Before, it stayed on the old Wi-Fi in manual mode.
+- Backend: check right after the QR scan, estimated calibration for every pot, password reset for testing only.
 
 ## 8 December 2026 — documentation cleanup
 

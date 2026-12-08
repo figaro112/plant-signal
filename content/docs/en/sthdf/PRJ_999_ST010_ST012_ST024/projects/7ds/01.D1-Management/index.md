@@ -135,7 +135,7 @@ fm_reserved2: ""
 
 # D1 — Management
 
-**State on 8 December 2026:** the scope, the hardware and the server technology are decided. Still to decide: mobile framework, plant-care API provider and hosting.
+**State on 8 December 2026:** the scope, the hardware, the server technology and the mobile framework (React Native) are decided. Still to decide: plant-care API provider and hosting.
 
 Suggested workstreams: Marek — mechanics and integration; Matuš — device, sensors and pump; Richard — app, backend and API. These are proposals the team has not confirmed; everyone shares integration and evidence.
 

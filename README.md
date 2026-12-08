@@ -57,7 +57,7 @@ This repository follows the [official STHDF class template](https://github.com/0
 
 The target system is a printed base unit that stands next to any plant pot, linked to a mobile app. It holds a bought water tank, pump and float switch on one side and the electronics behind a dividing wall on the other; only a hose and the soil-sensor cable go into the pot, where a printed sensor cap holds the hose end. The device automatically doses water; the normal watering task for the owner is refilling the tank. The app stores a plant species/type profile, readings and history, sends notifications and accepts photos/questions for care guidance through an external API. There are no status LEDs; a window at the front shows the water level.
 
-Prototype hardware: an ESP32 DevKit V1 (Wi-Fi), a capacitive soil-moisture sensor, an M8 float switch for low water, and a 3–5 V pump switched by a 5 V relay, all powered from one USB charger and wired on a breadboard without soldering. The backend (Node.js, PostgreSQL) holds the data and will hold push and provider credentials. Watering is controlled locally with calibrated limits, independently of an open phone app or the photo service. Temperature sensing is not part of this build. Data path decided (30 November 2026): each base unit talks MQTT over TLS to a self-hosted Mosquitto broker, which runs on the same server as the backend; the app talks HTTPS + WebSocket to the backend; Bluetooth is used only to set up Wi-Fi. Mobile framework, hosting, providers and dose parameters are still open.
+Prototype hardware: an ESP32 DevKit V1 (Wi-Fi), a capacitive soil-moisture sensor, an M8 float switch for low water, and a 3–5 V pump switched by a 5 V relay, all powered from one USB charger and wired on a breadboard without soldering. The backend (Node.js, PostgreSQL) holds the data and will hold push and provider credentials. Watering is controlled locally with calibrated limits, independently of an open phone app or the photo service. Temperature sensing is not part of this build. Data path decided (30 November 2026): each base unit talks MQTT over TLS to a self-hosted Mosquitto broker, which runs on the same server as the backend; the app talks HTTPS + WebSocket to the backend; Bluetooth is used only to set up Wi-Fi. The app will use React Native (Expo) and TypeScript, Android first ([plan](docs/APP_PLAN.en.md)). Hosting, providers and dose parameters are still open.
 
 - [System architecture: MQTT topics, message flows, pairing](docs/ARCHITECTURE.en.md)
 
@@ -92,6 +92,7 @@ publishing/docusaurus/ Optional documentation renderer
 models/                Design 04 CAD script, four STL parts, GLB files, mesh report
 assets/                CAD renders and app screens
 prototypes/            Clickable app prototype, 3D viewer and bench-test sketches
+app/                   Mobile app (not started)
 firmware/              ESP32 base unit firmware
 server/                Backend, database and MQTT broker (Docker Compose)
 docs/                  Concept, electronics, architecture, Slovak brief, records
@@ -116,7 +117,7 @@ The optional configuration renders only this project's documentation and does no
 1. Complete personal profiles, agree responsibilities and review project scope.
 2. Finish watering control: run the firmware on the ESP32, replace the simulated sensors and LED with the real parts, measure the pump flow and make the [float switch fail-safe](docs/WATERING_CONTROL.en.md#known-risk-broken-float-switch-wire).
 3. Measure the tank and sensor, update `models/build_model.py` and print the four parts.
-4. Choose the mobile framework and the plant-care API provider, build the app, and move Mosquitto + backend to a public server ([architecture](docs/ARCHITECTURE.en.md)).
+4. Build the [mobile app](docs/APP_PLAN.en.md), choose the plant-care API provider, and move Mosquitto + backend to a public server ([architecture](docs/ARCHITECTURE.en.md)).
 5. Test the whole system; add real evidence and personal reflections as work progresses.
 6. Share the repository link as instructed. The teacher handles class-dashboard integration; this repository does not push to the template or class repository.
 

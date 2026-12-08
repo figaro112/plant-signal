@@ -42,8 +42,8 @@ export const configSchema = section({
 
 // Stores the settings as a new version. Call publishConfig(deviceId) after the commit.
 export async function storeConfig(tx, pot, config, userId) {
-  const calib = pot.cal_dry === null ? {} : { calib: { dry: pot.cal_dry, wet: pot.cal_wet } };
-  const version = await storeDeviceConfig(tx, pot.device_id, { ...config, ...calib });
+  const calib = { dry: pot.cal_dry, wet: pot.cal_wet };
+  const version = await storeDeviceConfig(tx, pot.device_id, { ...config, calib });
   await tx.query(
     'INSERT INTO settings_version (pot_id, version, config, created_by) VALUES ($1, $2, $3, $4)',
     [pot.id, version, config, userId],

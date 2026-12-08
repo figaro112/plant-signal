@@ -147,7 +147,7 @@ fm_reserved2: ""
 | 3D model | Python script, STL and GLB files; PETG planned for printing |
 | App design | HTML, CSS, JavaScript |
 
-Not chosen yet: mobile framework, push service, plant-care API, hosting.
+Chosen for the mobile app: React Native (Expo) + TypeScript. Not chosen yet: push service, plant-care API, hosting.
 
 ## Current design references
 

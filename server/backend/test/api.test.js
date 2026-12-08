@@ -10,7 +10,7 @@ const MQTT_URL = 'mqtt://127.0.0.1:51883';
 const PORT = 3199;
 const env = {
   ...process.env, MQTT_URL, MQTT_BACKEND_PASSWORD: 'test', PORT, JOBS_INTERVAL_MS: 300,
-  DEV_ENDPOINTS: '', TRUST_PROXY: 'true',   // lets each test user have its own address
+  DEV_ENDPOINTS: '', INSECURE_PASSWORD_RESET: '', TRUST_PROXY: 'true',   // lets each test user have its own address
 };
 const A = 'PLANT_AAAAAA';
 const B = 'PLANT_BBBBBB';
@@ -152,6 +152,22 @@ test('accounts', async () => {
   await api(204, 'POST', '/auth/logout');
   await api(401, 'GET', '/me');
 
+  // --- forgot password: off by default, testing only
+  const reset = { email: 'EVA@example.com', newPassword: 'password3' };
+  assert.equal((await client()(503, 'POST', '/auth/reset-password', reset)).error, 'reset_unavailable');
+  const { token } = await client()(200, 'POST', '/auth/login', { email: 'eva@example.com', password: 'password2' });
+  await stopServer();
+  env.INSECURE_PASSWORD_RESET = 'true';
+  await startServer();
+  const phone = await live(token);
+  await phone.wait('ready');
+  await client()(404, 'POST', '/auth/reset-password', { ...reset, email: 'nobody@example.com' });
+  await client()(204, 'POST', '/auth/reset-password', reset);
+  await client(token)(401, 'GET', '/me');
+  await until('signed out', () => phone.closed === 4401);
+  await client()(401, 'POST', '/auth/login', { email: 'eva@example.com', password: 'password2' });
+  await client()(200, 'POST', '/auth/login', { email: 'eva@example.com', password: 'password3' });
+
   const guesser = client();
   for (let i = 0; i < 10; i++) await guesser(401, 'POST', '/auth/login', { email: 'eva@example.com', password: 'x' });
   await guesser(429, 'POST', '/auth/login', { email: 'eva@example.com', password: 'x' });
@@ -164,11 +180,16 @@ test('a pot from claim to delete', async () => {
   const friend = await register('friend');
   const ws = await live(owner.token);
   await ws.wait('ready');
+  const scan = { deviceId: A, pop: 'paircode' };
+  const claim = { ...scan, name: 'Basil', species: 'Ocimum basilicum', mode: 'auto' };
+  await owner(403, 'POST', '/devices/check', { ...scan, pop: 'wrong' });
+  assert.deepEqual(await owner(200, 'POST', '/devices/check', scan), { status: 'free', ready: false });
+  assert.equal((await owner(409, 'POST', '/devices/claim', claim)).error, 'device_offline');
   const esp = await device(A);
   await until('online', async () => (await db.query('SELECT online FROM device WHERE id = $1', [A])).rows[0].online);
 
   // --- claim
-  const claim = { deviceId: A, pop: 'paircode', name: 'Basil', species: 'Ocimum basilicum', mode: 'auto' };
+  assert.deepEqual(await owner(200, 'POST', '/devices/check', scan), { status: 'free', ready: true });
   await owner(403, 'POST', '/devices/claim', { ...claim, pop: 'wrong' });
   await owner(403, 'POST', '/devices/claim', { ...claim, deviceId: 'PLANT_000000' });
   const pot = await owner(201, 'POST', '/devices/claim', claim);
@@ -176,18 +197,19 @@ test('a pot from claim to delete', async () => {
   assert.deepEqual(pot.goodRange, { min: 45, max: 70 });
   assert.equal(pot.reading, null);          // the previous owner's data stays hidden
   assert.equal(pot.lastWatering, null);
-  assert.deepEqual(pot.nextWatering, { type: 'paused', reason: 'not_calibrated' });
+  assert.deepEqual(pot.calibration, { dry: 3090, wet: 900 });
+  assert.deepEqual(await owner(200, 'POST', '/devices/check', scan), { status: 'yours', potId: pot.id });
+  assert.deepEqual(await friend(200, 'POST', '/devices/check', scan), { status: 'owned' });
   await ws.wait('config', (m) => m.ok);
-  assert.equal(esp.configs.at(-1).calib, undefined);
+  assert.deepEqual(esp.configs.at(-1).calib, { dry: 3090, wet: 900 });
   assert.equal((await owner(409, 'POST', '/devices/claim', claim)).error, 'already_yours');
   assert.equal((await friend(409, 'POST', '/devices/claim', claim)).error, 'already_owned');
   await friend(404, 'GET', url);
 
   // --- calibration and Water now
-  assert.equal((await owner(409, 'POST', `${url}/water`)).error, 'not_calibrated');
   await owner(400, 'PUT', url, { calibration: { dry: 1000, wet: 900 } });
-  await owner(200, 'PUT', url, { calibration: { dry: 3090, wet: 900 }, location: 'Kitchen' });
-  await until('calibration sent', () => esp.configs.at(-1).calib?.dry === 3090);
+  await owner(200, 'PUT', url, { calibration: { dry: 3000, wet: 900 }, location: 'Kitchen' });
+  await until('calibration sent', () => esp.configs.at(-1).calib?.dry === 3000);
   const { commandId } = await owner(202, 'POST', `${url}/water`, { ml: 20 });
   await until('command', () => esp.cmds.length === 1);
   assert.equal(esp.cmds[0].id, commandId);
@@ -324,9 +346,21 @@ test('a pot from claim to delete', async () => {
   });
   assert.match(confirmed.nextWatering.date, /^\d{4}-\d\d-\d\d$/);
 
-  // --- delete: the unit stops watering on its own and is free for someone else
+  // --- delete: the unit is released, and can be added again only after it has handled that
+  back.ack = false;
   await owner(204, 'DELETE', url);
-  await until('manual mode', () => back.configs.at(-1).mode === 'manual');
+  await until('released', () => back.configs.at(-1).released);
+  assert.deepEqual(Object.keys(back.configs.at(-1)).sort(), ['released', 'version']);
+  assert.deepEqual(await friend(200, 'POST', '/devices/check', scan), { status: 'free', ready: false });
+  assert.equal((await owner(409, 'POST', '/devices/claim', claim)).error, 'device_offline');
+  await back.send('config/ack', { version: back.configs.at(-1).version, ok: true });
+  await back.send('status', 'offline');     // waiting for Bluetooth setup
+  const ready = async () => (await friend(200, 'POST', '/devices/check', scan)).ready;
+  await until('unit offline', async () => !(await db.query('SELECT online FROM device WHERE id = $1', [A])).rows[0].online);
+  assert.equal(await ready(), false);
+  await back.send('status', 'online');      // set up again
+  await until('unit online', async () => (await db.query('SELECT online FROM device WHERE id = $1', [A])).rows[0].online);
+  assert.equal(await ready(), true);
   assert.equal((await db.query('SELECT count(*)::int AS n FROM reading WHERE device_id = $1', [A])).rows[0].n, 0);
   const lastVersion = back.configs.at(-1).version;
   const again = await friend(201, 'POST', '/devices/claim', claim);
@@ -335,9 +369,38 @@ test('a pot from claim to delete', async () => {
 
 test('two people claiming the same unit: only one wins', async () => {
   const users = await Promise.all(['ann', 'bob'].map(register));
+  await device(B);
+  await until('online', async () => (await db.query('SELECT online FROM device WHERE id = $1', [B])).rows[0].online);
   const results = await Promise.allSettled(users.map((u) =>
     u(201, 'POST', '/devices/claim', { deviceId: B, pop: 'paircode', name: 'Race', mode: 'manual' })));
   assert.deepEqual(results.map((r) => r.status).sort(), ['fulfilled', 'rejected']);
+});
+
+test('the calibration upgrade sends the estimate to existing pots', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const sql = await readFile(new URL('../migrations/003_default_calibration.sql', import.meta.url), 'utf8');
+  const tx = await db.connect();
+  try {
+    await tx.query('BEGIN');
+    await tx.query('ALTER TABLE pot ALTER cal_dry DROP NOT NULL, ALTER cal_wet DROP NOT NULL');
+    await tx.query('UPDATE pot SET cal_dry = NULL, cal_wet = NULL WHERE device_id = $1', [B]);
+    await tx.query(`UPDATE device SET config = config - 'calib' WHERE id = $1`, [B]);
+    const state = async () => (await tx.query(
+      `SELECT d.id, d.config, d.config_version AS v, p.cal_dry,
+         (SELECT max(version) FROM settings_version WHERE pot_id = p.id) AS latest
+       FROM device d JOIN pot p ON p.device_id = d.id ORDER BY d.id`)).rows;
+    const [oldA, oldB] = await state();
+    await tx.query(sql);
+    const [newA, newB] = await state();
+    assert.deepEqual(newA, oldA);           // already calibrated: unchanged
+    assert.equal(newB.cal_dry, 3090);
+    assert.ok(Number(newB.v) > Number(oldB.v));
+    assert.equal(newB.latest, newB.v);
+    assert.deepEqual(newB.config, { ...oldB.config, version: Number(newB.v), calib: { dry: 3090, wet: 900 } });
+  } finally {
+    await tx.query('ROLLBACK');
+    tx.release();
+  }
 });
 
 test('next scheduled watering uses local time', async () => {

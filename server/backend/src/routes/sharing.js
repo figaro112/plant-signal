@@ -18,8 +18,36 @@ async function checkPairingCode(deviceId, pop) {
   if (!await checkSecret(pop, d?.pop_hash)) throw fail(403, 'bad_pairing_code', 'Unknown base unit or wrong pairing code.');
 }
 
+// A unit can be added only while it is connected, and not before it has handled the "released" message
+// of its last owner. So after a removal someone must set it up over Bluetooth again.
+const READY = `d.online AND (d.config->'released' IS NULL OR d.config_ack_version IS NOT DISTINCT FROM d.config_version)`;
+
 export async function sharingRoutes(app) {
   app.addHook('onRequest', requireUser);
+
+  // Right after the QR scan. ready = the unit is connected and can be claimed without Wi-Fi setup.
+  app.post('/devices/check', {
+    config: slow,
+    schema: {
+      body: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['deviceId', 'pop'],
+        properties: { deviceId: text(32), pop: text(64) },
+      },
+    },
+  }, async (req) => {
+    await checkPairingCode(req.body.deviceId, req.body.pop);
+    const { rows: [d] } = await db.query(
+      `SELECT p.id AS "potId", m.role, ${READY} AS ready FROM device d
+       LEFT JOIN pot p ON p.device_id = d.id LEFT JOIN pot_member m ON m.pot_id = p.id AND m.user_id = $2
+       WHERE d.id = $1`,
+      [req.body.deviceId, req.user.id],
+    );
+    if (d.role) return { status: 'yours', potId: d.potId };
+    if (d.potId) return { status: 'owned' };
+    return { status: 'free', ready: d.ready };
+  });
 
   app.post('/devices/claim', {
     config: slow,
@@ -43,13 +71,14 @@ export async function sharingRoutes(app) {
     await checkPairingCode(deviceId, pop);
     const range = goodRange(species);
     const potId = await transaction(async (tx) => {
-      await tx.query('SELECT 1 FROM device WHERE id = $1 FOR UPDATE', [deviceId]);
+      const { rows: [device] } = await tx.query(`SELECT ${READY} AS ready FROM device d WHERE id = $1 FOR UPDATE`, [deviceId]);
       const { rows: [taken] } = await tx.query(
         'SELECT m.role FROM pot p LEFT JOIN pot_member m ON m.pot_id = p.id AND m.user_id = $2 WHERE p.device_id = $1',
         [deviceId, req.user.id],
       );
       if (taken?.role) throw fail(409, 'already_yours', 'This pot is already in your list.');
       if (taken) throw fail(409, 'already_owned', 'This pot already has an owner.');
+      if (!device.ready) throw fail(409, 'device_offline', 'The base unit is not connected. Set up its Wi-Fi first.');
       const { rows: [pot] } = await tx.query(
         `INSERT INTO pot (device_id, name, species, location, good_min, good_max)
          VALUES ($1, $2, $3, $4, $5, $6) RETURNING *`,

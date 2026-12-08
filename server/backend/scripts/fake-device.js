@@ -2,7 +2,8 @@
 // Don't run it together with the real ESP32: the same ID makes them disconnect each other.
 //
 // Keys (then Enter): e = tank empty, f = tank full, d = dry soil reminder,
-//                    x = sensor fault, o = sensor OK, q = quit (goes offline)
+//                    x = sensor fault, o = sensor OK, q = quit (goes offline),
+//                    b = Bluetooth setup done (after its pot was removed)
 import { createInterface } from 'node:readline';
 import mqtt from 'mqtt';
 
@@ -13,6 +14,8 @@ let seq = 0;
 let tankOk = true;
 let moisture = 50;
 let config = null;
+let justSetUp = true;      // no settings message since the last Bluetooth setup
+let releasedVersion = 0;   // last "released" message handled
 
 const c = mqtt.connect(process.env.MQTT_URL, {
   username: id,
@@ -37,7 +40,7 @@ const sendReading = () => publish('telemetry', {
 });
 
 c.on('connect', () => {
-  console.log(`connected as ${id}. Keys + Enter: e/f tank empty/full, d dry, x/o sensor fault/OK, q quit`);
+  console.log(`connected as ${id}. Keys + Enter: e/f tank empty/full, d dry, x/o sensor fault/OK, b Bluetooth setup done, q quit`);
   c.subscribe([t('config'), t('cmd')], { qos: 1 });
   c.publish(t('status'), 'online', { qos: 1, retain: true });
   sendReading();
@@ -48,8 +51,17 @@ c.on('message', (topic, payload) => {
   const m = JSON.parse(payload.toString());
   console.log('got', topic, JSON.stringify(m));
   if (topic === t('config')) {
-    config = m;
+    const firstMessage = justSetUp;
+    justSetUp = false;
+    config = m.released ? null : m;
     publish('config/ack', { version: m.version, ok: true });
+    if (!m.released || m.version === releasedVersion) return;
+    releasedVersion = m.version;
+    if (firstMessage) return;   // like the firmware: keeps the Wi-Fi it has just been given
+    c.publish(t('status'), 'offline', { qos: 1, retain: true }, () => c.end());
+    console.log('POT REMOVED: offline, waiting for Bluetooth setup. Press b + Enter when the app would send the Wi-Fi.');
+  } else if (!config) {
+    sendEvent('blocked', { cause: 'cmd', reason: 'no_config', cmd: m.id });
   } else if (m.type === 'water') {
     if (!tankOk) return sendEvent('blocked', { cause: 'cmd', reason: 'tank_low', cmd: m.id });
     const ml = m.ml ?? config?.[config.mode]?.doseMl ?? 30;
@@ -74,5 +86,7 @@ createInterface({ input: process.stdin }).on('line', (key) => {
   else if (key === 'd') { moisture = 20; sendEvent('dry', { moisture }); }
   else if (key === 'x') sendEvent('sensor_fault', { raw: 0 });
   else if (key === 'o') sendEvent('sensor_ok', { raw: 2000 });
+  else if (key === 'b' && !c.connected) { justSetUp = true; c.reconnect(); }
+  else if (key === 'q' && !c.connected) process.exit(0);
   else if (key === 'q') c.publish(t('status'), 'offline', { qos: 1, retain: true }, () => process.exit(0));
 });

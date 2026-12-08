@@ -138,7 +138,7 @@ fm_reserved2: ""
 | Part | State | Where |
 |---|---|---|
 | Test sketches for the hardware | Work on the board | [Bench tests](../../../../../../../../docs/HARDWARE_BENCH_TESTS.en.md) |
-| Firmware 0.1.0 | Written; simulated sensors, LED instead of the pump; not yet run on the board | [Firmware](../../../../../../../../firmware/plantsignal/README.md) |
+| Firmware 0.2.0 | Written; simulated sensors, LED instead of the pump; not yet run on the board | [Firmware](../../../../../../../../firmware/plantsignal/README.md) |
 | Backend | Accounts, pots, watering, sharing, alerts and live updates; runs locally | [Backend](../../../../../../../../server/backend/README.md) |
 | Mobile app | Clickable HTML design only | [Prototype](../../../../../../../../prototypes/app/index.html) |
 | Push, care assistant, HTTPS | Not built | — |

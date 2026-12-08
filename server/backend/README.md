@@ -7,6 +7,7 @@ Node.js 22, Fastify, PostgreSQL, MQTT. First setup, and an example call and resp
 | Feature | Where it goes |
 |---|---|
 | Care assistant | `POST /pots/:id/advice` in `src/routes/pots.js`; answers `503 advice_unavailable` |
+| Secure password reset | `passwordResetRoute` in `src/routes/users.js`. The current one is **for testing only** and works only with `INSECURE_PASSWORD_RESET=true`. Replace it with a link sent by e-mail |
 | Push notifications | `src/push.js`; already called for every new alert and share answer |
 | HTTPS | Caddy in front of the backend, with `TRUST_PROXY=true`. No code change |
 
@@ -30,14 +31,16 @@ The page (`src/routes/test-page.html`) is a local file, not in Git. With `DEV_EN
 
 ## Requests
 
-Send `Authorization: Bearer <token>` with everything except `/health`, `/auth/register` and `/auth/login`. A token lasts 90 days. Errors always look like `{ "error": "tank_low", "message": "Refill the water tank first." }`: use `error` in the code and `message` for people.
+Send `Authorization: Bearer <token>` with everything except `/health`, `/auth/register`, `/auth/login` and `/auth/reset-password`. A token lasts 90 days. Errors always look like `{ "error": "tank_low", "message": "Refill the water tank first." }`: use `error` in the code and `message` for people.
 
 | Request | Body |
 |---|---|
 | `POST /auth/register` | `username`, `email`, `password` (at least 8 characters) → `token`, `user` |
 | `POST /auth/login` | `email`, `password` → `token`, `user` |
+| `POST /auth/reset-password` | `email`, `newPassword`. Testing only |
 | `PUT /me` | `username`, `email` |
 | `POST /me/password` | `currentPassword`, `newPassword`. Signs out the other phones |
+| `POST /devices/check` | `deviceId`, `pop` → `status` (`free`, `yours`, `owned`), `ready`, `potId` |
 | `POST /devices/claim` | `deviceId`, `pop`, `name`, `mode`, optional `species`, `location` |
 | `PUT /pots/:id` | Any of `name`, `species`, `location`, `goodRange: {min, max}`, `calibration: {dry, wet}` (raw sensor values) |
 | `PUT /pots/:id/config` | `mode`, and any of `auto`, `schedule`, `manual`, `limits`. Sections you leave out keep their values |
@@ -77,6 +80,7 @@ Connect, then send `{ "type": "auth", "token": "..." }` within 10 seconds. The s
 ## Behaviour worth knowing
 
 - **Offline alert:** after 30 minutes, once per outage.
-- **Deleting a pot** deletes its history. The base unit gets manual mode, so it stops watering on its own, and keeps its Wi-Fi.
-- **Moisture** is empty until the pot is calibrated; `raw` is always there.
+- **Deleting a pot** deletes its history. The base unit is reset: no watering, no Wi-Fi, waiting for Bluetooth setup. With `fake-device`, press `b` to pretend that the setup was done.
+- **Adding a pot** needs a connected base unit, so start `fake-device` first.
+- **Moisture** uses an estimated calibration (3090 in air, 900 in water) until the owner sends a better one.
 - **`send-config`** bypasses the backend: the app won't know about settings sent with it.

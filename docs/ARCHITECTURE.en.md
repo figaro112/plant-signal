@@ -5,7 +5,7 @@
 | Part | State |
 |---|---|
 | Backend, database, Mosquitto | Built and running locally ([setup and API examples](SERVER_SETUP.en.md)). Care assistant and push notifications not built |
-| Firmware | Written with simulated sensors ([firmware README](../firmware/plantsignal/README.md)); not yet run on the board |
+| Firmware | Written with simulated sensors ([firmware README](../firmware/plantsignal/README.md)); compiles for the ESP32, not yet run on the board |
 | TLS, HTTPS, public server | Planned. Local development uses plain MQTT (1883) and HTTP (3000) |
 | Mobile app | [Design prototype](APP_DESIGN.en.md) only |
 
@@ -13,9 +13,10 @@
 - One server runs **Mosquitto** (MQTT broker), the **backend** and the **database**.
 - Each ESP32 base unit talks to the server only over **MQTT with TLS**.
 - The mobile app talks only to the backend over **HTTPS REST + WebSocket**.
+- The mobile app is **React Native (Expo) + TypeScript**, Android first ([plan](APP_PLAN.en.md)).
 - **Bluetooth LE** is used only to give a new base unit the Wi-Fi details.
 
-**Still open:** mobile framework, hosting provider, plant-care API provider and exact dose parameters.
+**Still open:** hosting provider, plant-care API provider and exact dose parameters.
 
 ![Components](../assets/architecture/components.png)
 
@@ -125,15 +126,19 @@ Access rules are in [`server/mosquitto/config/acl`](../server/mosquitto/config/a
    - `npm run add-device` registers the device ID and the pairing code; the backend stores only a hash of the code.
    - The QR sticker under the lid holds the device ID + PoP. The prototype prints the QR code in the Serial Monitor instead.
    - A real product would generate the code at flashing time.
-2. **In the app:** the user scans the QR code. The app sends the Wi-Fi name + password over Bluetooth LE, encrypted with the PoP (ESP32 Wi-Fi provisioning).
+2. **In the app:** the user scans the QR code. `POST /devices/check` says whether the unit is free. The app sends the Wi-Fi name + password over Bluetooth LE, encrypted with the PoP (ESP32 Wi-Fi provisioning).
 3. **The ESP32:**
    - joins Wi-Fi and sets its clock (NTP, needed for schedules)
    - connects to Mosquitto
    - publishes `status = online`
-4. **The app** calls `POST /devices/claim` with the device ID, PoP, plant name, species and watering mode. The backend checks the PoP, links the device to the user, creates the pot and publishes the first `config`.
-5. **The ESP32** acknowledges the config, and the app shows the pot. Automatic watering stays off until the soil sensor is calibrated.
+4. **The app** calls `POST /devices/claim` with the device ID, PoP, plant name, species and watering mode. The unit must be connected. The backend checks the PoP, links the device to the user, creates the pot and publishes the first `config`.
+5. **The ESP32** acknowledges the config, and the app shows the pot. The soil sensor starts with an estimated calibration (3090 in air, 900 in water).
 
 A claimed device can't be claimed by another account until its owner removes the pot.
+
+### Removing a pot
+
+A base unit without an owner never waters. When the owner removes the pot, the backend publishes a retained `{ "version": …, "released": true }` in the `config` topic. The unit stops the pump, deletes its watering settings and Wi-Fi, and waits in Bluetooth setup until someone adds it again. An offline unit keeps its last settings until it reconnects and gets the message. Special cases: [APP_PLAN](APP_PLAN.en.md#removing-a-pot).
 
 ### Changing the Wi-Fi later (re-provisioning)
 
@@ -155,7 +160,7 @@ Later, with MQTT: a **Reset Wi-Fi** action in the pot's settings (owner only) fo
 - The request still needs the valid pairing code from the sticker, so only someone with physical access to the pot can ask. It expires after 7 days; the requester can cancel it ([18](../assets/app/v2/18-request-sent.png)).
 - The owner gets an item (later also a push notification) at the top of **Alerts** with **Approve / Decline** ([05](../assets/app/v2/05-alerts.png)). The owner sees the requester's name, e-mail and message.
 - **Approve:** the pot appears in the requester's list. A shared user can see readings, statistics and alerts and can change watering (mode, schedule, Water now). They can't delete the base unit, change its Wi-Fi, share it further or remove other people.
-- The owner manages access in the pot's settings under **People with access** and can remove anyone at any time ([19](../assets/app/v2/19-people-with-access.png)). When the owner deletes the pot, everyone loses access, its history is deleted and the base unit switches to manual mode.
+- The owner manages access in the pot's settings under **People with access** and can remove anyone at any time ([19](../assets/app/v2/19-people-with-access.png)). When the owner deletes the pot, everyone loses access, its history is deleted and the base unit is [reset](#removing-a-pot).
 - **Decline**, expiry or removal: the requester gets a short notice; no details about the owner are revealed.
 
 ## App ↔ backend API
@@ -172,6 +177,8 @@ An example call and response for every endpoint: [SERVER_SETUP](SERVER_SETUP.en.
 | `POST /pots/{id}/water` | Water now |
 | `POST /pots/{id}/reset-wifi` | Pot settings → change Wi-Fi (owner only) |
 | `GET /pots/{id}/stats?period=week\|month` · `GET /pots/{id}/events` | Statistics tab |
+| `POST /auth/reset-password` | Forgot password. **Testing only, not secure**; off by default |
+| `POST /devices/check` | Add a pot, right after the scan: free, yours or owned |
 | `POST /devices/claim` | Add a pot (`409` if the unit already has an owner) |
 | `POST /devices/{id}/share-requests` · `GET /share-requests` · `DELETE /share-requests/{id}` | Already owned → *Send request to owner* · my sent requests · *Cancel request* |
 | `POST /share-requests/{id}/approve` · `POST /share-requests/{id}/decline` | Alerts → share request |

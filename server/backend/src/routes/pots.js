@@ -88,8 +88,8 @@ export async function potRoutes(app) {
     return (await potSummaries(req.user.id, pot.id))[0];
   });
 
-  // Frees the base unit for a new owner. Its history is deleted, and it gets manual mode so that
-  // it stops watering on its own.
+  // Frees the base unit for a new owner and deletes its history. "released" makes the unit delete its
+  // watering settings and Wi-Fi and wait for Bluetooth setup. An offline unit gets it when it reconnects.
   app.delete('/pots/:id', { schema }, async (req, reply) => {
     const pot = await requirePot(req.user.id, req.params.id, { owner: true });
     const users = await potUserIds(pot.id);
@@ -98,7 +98,7 @@ export async function potRoutes(app) {
       if (!rowCount) throw fail(404, 'not_found', 'Pot not found.');
       await tx.query('DELETE FROM reading WHERE device_id = $1', [pot.device_id]);
       await tx.query('DELETE FROM watering_event WHERE device_id = $1', [pot.device_id]);
-      await storeDeviceConfig(tx, pot.device_id, { mode: 'manual', manual: { remindBelow: -1 } });
+      await storeDeviceConfig(tx, pot.device_id, { released: true });
     });
     await publishConfig(pot.device_id);
     notifyUsers(users, { type: 'pot_removed', potId: pot.id });
@@ -120,7 +120,6 @@ export async function potRoutes(app) {
   }, async (req, reply) => {
     const pot = await requirePot(req.user.id, req.params.id);
     await requireOnline(pot);
-    if (pot.cal_dry === null) throw fail(409, 'not_calibrated', 'Calibrate the soil sensor first.');
     if (await tankIsLow(pot)) throw fail(409, 'tank_low', 'Refill the water tank first.');
     reply.code(202);
     return sendCommand(pot.device_id, { type: 'water', ...req.body });

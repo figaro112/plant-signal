@@ -50,7 +50,7 @@ export async function potSummaries(userId, potId = null) {
     location: p.location,
     role: p.role,
     goodRange: { min: p.good_min, max: p.good_max },
-    calibration: p.cal_dry === null ? null : { dry: p.cal_dry, wet: p.cal_wet },
+    calibration: { dry: p.cal_dry, wet: p.cal_wet },
     device: { id: p.device_id, online: p.online, lastSeen: p.last_seen, firmware: p.firmware_version },
     reading: p.reading_ts && { ts: p.reading_ts, raw: p.raw, moisture: p.moisture, tankOk: p.tank_ok, rssi: p.rssi },
     config: {
@@ -68,7 +68,6 @@ export async function potSummaries(userId, potId = null) {
 
 function nextWatering(p) {
   if (p.config.mode === 'manual') return { type: 'manual' };
-  if (p.config.mode === 'auto' && p.cal_dry === null) return { type: 'paused', reason: 'not_calibrated' };
   if (p.tank_ok === false) return { type: 'paused', reason: 'tank_low' };
   if (!p.online) return { type: 'unknown', reason: 'offline' };
   if (p.config.mode === 'schedule') return { type: 'schedule', ...nextSchedule(p.config.schedule) };
