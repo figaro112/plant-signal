@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "Knowledge Contribution"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal student project: concept and documentation; physical verification pending."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,7 +73,7 @@ locale: "en"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
 status: "inprogress"
@@ -135,11 +135,20 @@ fm_reserved2: ""
 
 # Knowledge Contribution
 
-Two repository-local KNIFE drafts record digital work. Their identifiers are not allocated global course numbers.
+Two KNIFE drafts. Their identifiers are local, not official course numbers.
 
-- [K-LOCAL-001 — measurable mechanical concept, revised to design 04](../../../../knifes/K-LOCAL-001-PlantSignal-3D-Concept/index.md): four parametric printed parts generated from one script and rebuilt after measuring real parts; physical fit untested.
-- [K-LOCAL-002 — course repository setup](../../../../knifes/K-LOCAL-002-STHDF-Repository-Setup/index.md): original template import and independent project history.
+- [K-LOCAL-001 — measurable mechanical concept](../../../../knifes/K-LOCAL-001-PlantSignal-3D-Concept/index.md): four printed parts generated from one script and easy to refit after measuring the real tank and sensor.
+- [K-LOCAL-002 — course repository setup](../../../../knifes/K-LOCAL-002-STHDF-Repository-Setup/index.md): moving an existing project into the course template.
 
-Proposed future topics: Marek — mechanical/print integration; Matuš — sensing, pump control and communications; Richard — mobile/backend/API integration and end-to-end verification. Assignments remain to be agreed and work is shared across integration and measurements. No real app, API, watering or plant-recovery result exists yet.
+Topics we already have material for:
+
+| Topic | Source |
+|---|---|
+| Testing and calibrating a capacitive soil sensor | [TEST 2](../../../../../../../docs/HARDWARE_BENCH_TESTS.en.md) |
+| Sending Wi-Fi details to an ESP32 over Bluetooth | [TEST 1](../../../../../../../docs/HARDWARE_BENCH_TESTS.en.md) |
+| Why a float switch should be fail-safe | [Watering control](../../../../../../../docs/WATERING_CONTROL.en.md#known-risk-broken-float-switch-wire) |
+| Controlling a device behind a home router with MQTT | [Architecture](../../../../../../../docs/ARCHITECTURE.en.md#why-mqtt-with-a-broker) |
+
+The team still has to decide who writes which one.
 
 [Deliverables](../index.md)

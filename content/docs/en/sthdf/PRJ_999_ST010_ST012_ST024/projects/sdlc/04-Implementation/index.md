@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "04 Implementation"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal concept 02: mobile plant care, connected sensors and automatic watering; not implemented."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,10 +73,10 @@ locale: "en"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "inprogress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -135,8 +135,14 @@ fm_reserved2: ""
 
 # Implementation boundary
 
-The local HTML design prototype and interactive GLB viewer are implemented. They do not provide an installed/native mobile app, backend, device firmware, pump control, accounts, notification delivery or external advice calls. Continue with measured hardware selection, sensing and bounded local control before live integration.
+| Part | State | Where |
+|---|---|---|
+| Test sketches for the hardware | Work on the board | [Bench tests](../../../../../../../../docs/HARDWARE_BENCH_TESTS.en.md) |
+| Firmware 0.1.0 | Written; simulated sensors, LED instead of the pump; not yet run on the board | [Firmware](../../../../../../../../firmware/plantsignal/README.md) |
+| Backend | Accounts, pots, watering, sharing, alerts and live updates; runs locally | [Backend](../../../../../../../../server/backend/README.md) |
+| Mobile app | Clickable HTML design only | [Prototype](../../../../../../../../prototypes/app/index.html) |
+| Push, care assistant, HTTPS | Not built | — |
 
-[Design guide and screenshots](../../../../../../../../docs/DESIGN_PREVIEW.en.md) · [Current CAD](../../../../../../../../models/README.md) · [Electronics](../../../../../../../../docs/ELECTRONICS.en.md)
+[Code structure](code-structure.md) · [Setup](setup-instructions.md) · [Technologies](used-technologies.md)
 
 [Project dashboard](../../../index.md)

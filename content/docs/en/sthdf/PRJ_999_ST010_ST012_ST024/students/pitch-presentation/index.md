@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "Pitch Presentation — draft outline"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal concept 02: mobile plant care, connected sensors and automatic watering; not implemented."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,7 +73,7 @@ locale: "en"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
 status: "inprogress"
@@ -133,22 +133,18 @@ fm_reserved1: ""
 fm_reserved2: ""
 ---
 
-# Pitch Presentation — concept 02 outline
+# Pitch Presentation — outline
 
-Draft outline, not a completed slide deck. Confirm the teacher's current timing instructions.
+Outline, not a finished slide deck. Confirm the teacher's current time limit.
 
-1. **Problem:** the user wants help with routine watering and understanding plant condition.
-2. **Physical solution:** a printed base unit beside any pot with a refillable tank, float switch, pump and ESP32; only a hose and the sensor cable go into the pot.
-3. **Mobile solution:** plant type profiles, readings/history, notifications and photos/questions for API-mediated care advice.
-4. **User routine:** refill the tank; follow relevant care advice. There are no status LEDs; a window shows the water level.
-5. **Architecture:** local device control plus backend/mobile services; no dependency on an open phone app for an approved local cycle.
-6. **Current evidence:** show [the design 04 CAD render](../../../../../../../assets/product/base-unit.png) and [parts list](../../../../../../../docs/ELECTRONICS.en.md), explicitly identifying them as unbuilt.
-7. **Plan and feedback:** confirm scope, parts order, data path to the phone, framework, provider and integration responsibilities.
+1. **Problem:** it is easy to forget to water a plant.
+2. **Solution:** a base unit beside any pot waters it automatically; you only refill the tank.
+3. **How it works:** soil sensor → ESP32 → pump. The device decides by itself, so it needs no internet to water. Show the [components](../../../../../../../assets/architecture/components.png).
+4. **App:** several pots, three watering modes, statistics, alerts, sharing and plant advice with a photo. Show the [screens](../../../../../../../assets/app/app-screens-v2.png).
+5. **What works today:** every hardware part separately on the [breadboard](../../../../../../../assets/electronics/breadboard.png), and the server running locally.
+6. **What is next:** connect the real parts to the firmware, print the [base unit](../../../../../../../assets/product/base-unit.png), build the app.
+7. **Feedback:** what would you want from it?
 
-No validated business model, market demand, certain plant diagnosis or recovery outcome is claimed.
+Say clearly that the base unit image is a CAD render and the app screens are a design. We make no claims about market demand or curing plants.
 
 [Project Summary](../project-summary/index.md) · [Deliverables](../index.md)
-
-## First screen designs
-
-[App screen board](../../../../../../../assets/app/app-screens-v1.png) · [Prototype instructions and verified boundaries](../../../../../../../docs/DESIGN_PREVIEW.en.md)

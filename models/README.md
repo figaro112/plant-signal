@@ -28,6 +28,14 @@ Estimated print: about 440 g PETG and 13–21 h. See the [electronics and parts 
 
 Open them in the [interactive viewer](../prototypes/model/index.html); it opens directly from disk. `build_model.py` also writes `prototypes/model/models-data.js`, which embeds the three viewer GLBs so the viewer works without a server.
 
+The viewer needs a browser with WebGL. It is one bundled script (`prototypes/model/viewer.js`), built from `viewer.src.js` and the Three.js files in `prototypes/vendor/` (MIT license). After editing `viewer.src.js`, rebuild it from the repository root:
+
+```sh
+npx esbuild prototypes/model/viewer.src.js --bundle --minify --format=iife --alias:three=./prototypes/vendor/three.module.js --outfile=prototypes/model/viewer.js
+```
+
+More views: [opened base unit](../assets/product/base-unit-opened.png) · [sensor cap on a pot](../assets/product/sensor-cap-on-pot.png). They are renders of these GLB files, not photos.
+
 ## Rebuild after measuring real parts
 
 All tank and sensor sizes are **placeholders**: a 110 × 110 × 120 mm (about 1 L) tank and a typical capacitive soil-sensor v2.0. Buy the tank, measure it and the sensor, then edit `PARAMS` and `SENSOR` at the top of [build_model.py](build_model.py) and rerun:

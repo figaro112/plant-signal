@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "Final Presentation"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal student project: concept and documentation; physical verification pending."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,10 +73,10 @@ locale: "en"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-19 14:19"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "inprogress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -135,10 +135,27 @@ fm_reserved2: ""
 
 # Final Presentation
 
-**Not started.** Do not present the concept illustration as an assembled or tested product.
+**Not started.**
 
-After implementation, prepare the final presentation around the original need, agreed requirements, design changes, real assembly, measurements, limitations, actual contributions and next steps. The upstream template suggests 10–12 minutes plus questions; confirm the teacher's current instructions.
+Suggested structure:
 
-Evidence to collect: physical photos, a working demonstration, raw sensor data, test results and links to reviewed KNIFE contributions.
+1. The problem and our solution
+2. How the design changed: LED pot → integrated planter → base unit
+3. How the system works
+4. Live demonstration
+5. Measurements and test results
+6. Who did what
+7. Limits, lessons learned and next steps
+
+| Evidence | State |
+|---|---|
+| Sensor measurements | [Available](../../../../../../../docs/HARDWARE_BENCH_TESTS.en.md) |
+| Design history | [Available](../../../../../../../docs/SCOPE_CHANGELOG.en.md) |
+| Backend test results | [Available](../../projects/sdlc/05-Testing/test-results.md) |
+| Photos of the hardware | To add |
+| Working demonstration | To prepare |
+| Automatic watering results | To measure |
+
+The course template suggests 10–12 minutes plus questions; confirm the teacher's current instructions.
 
 [Deliverables](../index.md)

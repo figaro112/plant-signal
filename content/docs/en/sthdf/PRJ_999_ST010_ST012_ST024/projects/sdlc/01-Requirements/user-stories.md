@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "user stories"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal concept 02: mobile plant care, connected sensors and automatic watering; not implemented."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,10 +73,10 @@ locale: "en"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "inprogress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -135,13 +135,25 @@ fm_reserved2: ""
 
 # User stories
 
-As a plant owner I can add a plant type, see timestamped readings and history, get refill/fault alerts, submit a photo and care question, and have the system dose water automatically. I refill the tank during normal watering. Stale data, denied push permission and unavailable advice must be visible, not shown as success.
+As a plant owner I want to:
+
+| # | Story | State |
+|---|---|---|
+| 1 | add a pot by scanning its QR code | Wi-Fi setup tested with Espressif's app; own app not built |
+| 2 | have the plant watered automatically, by schedule or only when I say so | Firmware written |
+| 3 | tap *Water now* | Backend and firmware written |
+| 4 | see moisture, tank state and history | Backend done |
+| 5 | be told when to refill the tank or when something is wrong | Alerts done, push not built |
+| 6 | share a pot with someone who helps me | Backend done |
+| 7 | ask about a sick plant with a photo | Not built |
+
+The screens exist in the [clickable prototype](../../../../../../../../docs/APP_DESIGN.en.md).
 
 ## Current design references
 
 - [Current concept](../../../../../../../../docs/CONCEPT.en.md)
 - [Architecture](../../../../../../../../docs/ARCHITECTURE.en.md)
-- [App scope](../../../../../../../../docs/APP_FEATURES.en.md)
+- [App design](../../../../../../../../docs/APP_DESIGN.en.md)
 - [Watering policy](../../../../../../../../docs/WATERING_CONTROL.en.md)
 - [Electronics and parts](../../../../../../../../docs/ELECTRONICS.en.md)
 - [Change record](../../../../../../../../docs/SCOPE_CHANGELOG.en.md)

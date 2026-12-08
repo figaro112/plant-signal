@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "09 ChangeManagement"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal concept 02: mobile plant care, connected sensors and automatic watering; not implemented."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,10 +73,10 @@ locale: "en"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "inprogress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -133,15 +133,17 @@ fm_reserved1: ""
 fm_reserved2: ""
 ---
 
-# Change management — concept 02
+# Change management
 
-On 26 October 2026 the user replaced a local reminder with a mobile-connected automatic-watering and photo-advice system. Keep this change linked to requirements, architecture, CAD, plan and acceptance cases. Old commits retain concept 01 and the integrated planter (design 03); on 26 November 2026 design 04, a base unit beside the pot, replaced it.
+Larger changes are written into the [scope change record](../../../../../../../../docs/SCOPE_CHANGELOG.en.md) with their date and reason; older versions stay in Git history.
+
+[Change log](change-log.md) · [Impact analysis](impact-analysis.md) · [Change requests](change-request.md)
 
 ## Current design references
 
 - [Current concept](../../../../../../../../docs/CONCEPT.en.md)
 - [Architecture](../../../../../../../../docs/ARCHITECTURE.en.md)
-- [App scope](../../../../../../../../docs/APP_FEATURES.en.md)
+- [App design](../../../../../../../../docs/APP_DESIGN.en.md)
 - [Watering policy](../../../../../../../../docs/WATERING_CONTROL.en.md)
 - [Electronics and parts](../../../../../../../../docs/ELECTRONICS.en.md)
 - [Change record](../../../../../../../../docs/SCOPE_CHANGELOG.en.md)

@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "test results"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal concept 02: mobile plant care, connected sensors and automatic watering; not implemented."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,10 +73,10 @@ locale: "en"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "inprogress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -135,8 +135,37 @@ fm_reserved2: ""
 
 # Current verification evidence
 
-Design 04 CAD: `models/build_model.py` reruns cleanly and reproduces the committed STL files byte-for-byte; all four parts are closed, positive-volume single solids. All three 3D-viewer modes (closed, opened, sensor cap on pot) loaded their GLB without browser errors. Five mobile layouts rendered at 390 × 844 without browser errors after the plant-illustration change; earlier checks of navigation, plant/species editing, the watering switch, simulation feedback and the 320 px layout still apply. No physical, hydraulic, sensor, backend or advice-provider results exist.
+## Hardware
 
-[Design guide and screenshots](../../../../../../../../docs/DESIGN_PREVIEW.en.md) · [Current CAD](../../../../../../../../models/README.md) · [Electronics](../../../../../../../../docs/ELECTRONICS.en.md)
+| Test | Date | Result |
+|---|---|---|
+| Wi-Fi setup over Bluetooth | 7 Dec 2026 | ✅ Passed, including recovery from a wrong password |
+| Soil sensor | 29 Nov 2026 | ✅ Dry ≈ 3090, wet ≈ 900 |
+| Float switch | 29 Nov 2026 | ✅ Empty = LOW, water = HIGH |
+| Relay and pump | 29 Nov 2026 | ✅ Pump runs and stops, no ESP32 restart; flow not measured |
+
+Details: [hardware bench tests](../../../../../../../../docs/HARDWARE_BENCH_TESTS.en.md).
+
+## Backend
+
+`npm test`, 8 December 2026, with a temporary database and broker: **5 passed, 0 failed.**
+
+1. The database upgrade keeps old data.
+2. Accounts.
+3. A pot from claim to delete.
+4. Two people claim the same unit: only one wins.
+5. The next scheduled watering uses local time.
+
+## Firmware
+
+39 scripted checks of the logic passed on a PC ([firmware README](../../../../../../../../firmware/plantsignal/README.md#known-limits)). Not yet run on the ESP32.
+
+## 3D model and app design
+
+All four CAD parts are closed solids, and the 3D viewer loads them. The app prototype was clicked through without browser errors.
+
+## No results yet
+
+Automatic watering with the real pump, printed parts, leaks, siphoning, push notifications and the care assistant.
 
 [Project dashboard](../../../index.md)

@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "PlantSignal — slovenský rozcestník"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal design 04: mobile plant care, connected sensors and automatic watering from a base unit beside the pot; not implemented."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,7 +73,7 @@ locale: "sk"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
 status: "inprogress"
@@ -135,16 +135,20 @@ fm_reserved2: ""
 
 # PlantSignal — slovenský rozcestník
 
-**Aktívny dizajn 04, 26. novembra 2026.** Marek Hužvar, Matuš Plško a Richard Sič. ID projektu: `PRJ_999_ST010_ST012_ST024`.
+**Stav k 8. decembru 2026.** Marek Hužvar, Matuš Plško a Richard Sič. ID projektu: `PRJ_999_ST010_ST012_ST024`.
 
-Vyvíjať chceme mobilnú aplikáciu pre rastlinu so senzormi, profilom druhu rastliny, upozorneniami, fotkami a radami cez externé API. Rastlinu v bežnom kvetináči bude automaticky zalievať základná jednotka s nádržkou, ktorá stojí vedľa neho; používateľ iba dopĺňa vodu. Zariadenie nemá LED kontrolky.
+PlantSignal je malá základná jednotka, ktorá bude stáť vedľa bežného kvetináča a rastlinu sama zalievať. Používateľ iba doplní vodu do nádržky. V mobilnej aplikácii uvidí stav rastliny, históriu a upozornenia a pomocou fotky sa bude môcť opýtať na radu.
 
-Máme návrh a aktualizované digitálne 3D diely, nie fungujúcu aplikáciu ani zalievanie. Súčiastky sú vybrané (ESP32, snímač vlhkosti, plavák, čerpadlo, relé), zatiaľ neobjednané. Spôsob prenosu dát do telefónu, mobilný framework, poskytovateľ API a parametre dávkovania ešte nie sú vybrané.
+- **Hotové:** súčiastky sú doručené a každá samostatne funguje na breadboarde; server (backend, databáza, MQTT) beží lokálne; máme 3D model a klikateľný návrh aplikácie.
+- **Rozpracované:** firmvér so zalievaním, zatiaľ so simulovanými snímačmi.
+- **Chýba:** test všetkých častí spolu, 3D tlač, mobilná aplikácia, notifikácie a rady podľa fotky.
 
-- [Anglický projektový dashboard](../../../en/sthdf/PRJ_999_ST010_ST012_ST024/index.md)
+Ďalšie informácie:
+
 - [Slovenské zhrnutie](../../../../../docs/PROJECT_BRIEF.sk.md)
-- [Podrobný koncept](../../../../../docs/CONCEPT.en.md)
-- [Elektronika a zoznam súčiastok](../../../../../docs/ELECTRONICS.en.md)
+- [Anglický projektový dashboard](../../../en/sthdf/PRJ_999_ST010_ST012_ST024/index.md)
+- [Koncept](../../../../../docs/CONCEPT.en.md) · [Architektúra](../../../../../docs/ARCHITECTURE.en.md)
+- [Elektronika a zapojenie](../../../../../docs/ELECTRONICS.en.md) · [Testy hardvéru](../../../../../docs/HARDWARE_BENCH_TESTS.en.md)
 - [3D modely](../../../../../models/README.md)
 
 Osobné profily a reflexie doplnia členovia; triedny import rieši vyučujúci.

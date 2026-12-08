@@ -160,7 +160,7 @@ Design 04 also follows a build-risk rule: the integrated planter (design 03) nee
 
 The base unit envelope is 167 × 121 × 136 mm for a placeholder 110 × 110 × 120 mm tank. It exports base shell, cover (with float-switch hanger), refill lid and sensor cap. The cover, lid and cap are exported upside down so they print without supports. There are no status LEDs; the front slot is a passive water-level window.
 
-Rerunning the script reproduced the committed STL files byte-for-byte, and each part reloaded as a closed, positive-volume single solid. The GLB files loaded in the WebGL viewer in all three modes. See [the mesh report](../../../../../models/mesh-report.json) and [preview verification](../../../../../docs/DESIGN_PREVIEW.en.md).
+Rerunning the script reproduced the committed STL files byte-for-byte, and each part reloaded as a closed, positive-volume single solid. The GLB files loaded in the WebGL viewer in all three modes. See [the mesh report](../../../../../models/mesh-report.json).
 
 ## Tips and notes
 

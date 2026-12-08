@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "Design — digital concept"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal concept 02: mobile plant care, connected sensors and automatic watering; not implemented."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,7 +73,7 @@ locale: "en"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
 status: "inprogress"
@@ -135,8 +135,10 @@ fm_reserved2: ""
 
 # Design — base unit and app preview
 
-The active mechanical model is design 04: a printed base unit beside any pot, with a tank bay (bought tank, pump, float switch), a separate electronics bay, cover, refill lid and water-level window, plus a sensor cap for the soil sensor. CAD, STL and GLB files come from one Python script; product images are browser renders of that CAD. Five HTML app-screen designs and a clickable local prototype are available; no backend/hardware integration exists.
+- **Base unit (design 04):** stands beside any pot. A bought tank with the pump and float switch on one side, electronics behind a wall on the other, and a printed cap on the soil sensor. Four printed parts come from one Python script.
+- **App:** many pots, three watering modes, statistics, alerts and sharing, as a clickable prototype with sample data.
+- **System:** device ↔ MQTT broker ↔ backend ↔ app.
 
-[Design guide and screenshots](../../../../../../../../docs/DESIGN_PREVIEW.en.md) · [Current CAD](../../../../../../../../models/README.md) · [Electronics](../../../../../../../../docs/ELECTRONICS.en.md)
+[Architecture diagram](architecture-diagram.md) · [Data model](data-model.md) · [UI mockups](ui-mockups.md) · [3D model](../../../../../../../../models/README.md)
 
 [Project dashboard](../../../index.md)

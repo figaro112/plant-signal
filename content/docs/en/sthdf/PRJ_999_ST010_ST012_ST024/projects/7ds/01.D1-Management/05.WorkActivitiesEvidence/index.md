@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "05.WorkActivitiesEvidence"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal student project: concept and documentation; physical verification pending."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,10 +73,10 @@ locale: "en"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-19 14:19"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "inprogress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -135,10 +135,16 @@ fm_reserved2: ""
 
 # 05.WorkActivitiesEvidence
 
-**Status: planning placeholder.** This section is reserved for PlantSignal work in the STHDF structure. No implementation, experiment or personal reflection is claimed here.
+| Date | Work | Evidence |
+|---|---|---|
+| 19 Oct 2026 | First concept and course structure | [Scope record](../../../../../../../../../docs/SCOPE_CHANGELOG.en.md) |
+| 26 Oct 2026 | Mobile app and automatic watering added to the scope | [Scope record](../../../../../../../../../docs/SCOPE_CHANGELOG.en.md) |
+| 26 Nov 2026 | Base unit CAD, parts list and wiring | [Models](../../../../../../../../../models/README.md) · [Electronics](../../../../../../../../../docs/ELECTRONICS.en.md) |
+| 29 Nov 2026 | Soil sensor, float switch, relay and pump tested | [Bench tests](../../../../../../../../../docs/HARDWARE_BENCH_TESTS.en.md) |
+| 30 Nov 2026 | Architecture with MQTT; app design for many pots | [Architecture](../../../../../../../../../docs/ARCHITECTURE.en.md) · [App design](../../../../../../../../../docs/APP_DESIGN.en.md) |
+| 7 Dec 2026 | Wi-Fi setup over Bluetooth tested; firmware and backend written | [Firmware](../../../../../../../../../firmware/plantsignal/README.md) · [Backend](../../../../../../../../../server/backend/README.md) |
+| 8 Dec 2026 | Backend tests passed; documentation updated | [Test results](../../../sdlc/05-Testing/test-results.md) |
 
-## To complete
-
-Record the relevant decision, actual evidence, responsible team member and next step when work starts.
+Who did what is for the team members to add.
 
 [Back](../index.md)

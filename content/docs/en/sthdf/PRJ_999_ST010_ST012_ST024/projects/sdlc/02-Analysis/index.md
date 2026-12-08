@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "02 Analysis"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal concept 02: mobile plant care, connected sensors and automatic watering; not implemented."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,10 +73,10 @@ locale: "en"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "inprogress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -135,13 +135,15 @@ fm_reserved2: ""
 
 # Analysis — expanded scope
 
-The scope now spans mobile, backend, external advice, connected sensors, mechanical assembly and water control. Check the chosen ESP32, relay and pump together on the bench, sensor calibration, provider photo capability, ongoing cost and mobile-platform support. No feasibility experiment has been completed.
+The system is split into a device that decides about watering, a server that stores data, and an app for the user. The ESP32 sits behind a home router, so the server can't call it; the device therefore keeps an MQTT connection open.
+
+The hardware is proven part by part. Still unknown: pump flow, the right threshold in real soil, siphoning, and the cost and quality of a plant-care API. See the [feasibility study](feasibility-study.md).
 
 ## Current design references
 
 - [Current concept](../../../../../../../../docs/CONCEPT.en.md)
 - [Architecture](../../../../../../../../docs/ARCHITECTURE.en.md)
-- [App scope](../../../../../../../../docs/APP_FEATURES.en.md)
+- [App design](../../../../../../../../docs/APP_DESIGN.en.md)
 - [Watering policy](../../../../../../../../docs/WATERING_CONTROL.en.md)
 - [Electronics and parts](../../../../../../../../docs/ELECTRONICS.en.md)
 - [Change record](../../../../../../../../docs/SCOPE_CHANGELOG.en.md)

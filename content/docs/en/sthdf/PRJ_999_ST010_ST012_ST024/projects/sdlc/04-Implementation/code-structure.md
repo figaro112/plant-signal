@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "code structure"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal student project: concept and documentation; physical verification pending."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,10 +73,10 @@ locale: "en"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-19 14:19"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "inprogress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -135,10 +135,21 @@ fm_reserved2: ""
 
 # code structure
 
-**Status: planning placeholder.** This section is reserved for PlantSignal work in the STHDF structure. No implementation, experiment or personal reflection is claimed here.
-
-## To complete
-
-Record the relevant decision, actual evidence, responsible team member and next step when work starts.
+```text
+firmware/plantsignal/      ESP32 firmware
+  plantsignal.ino          watering, sensors, Wi-Fi, MQTT
+  config.h                 pins, timing, hard safety limits
+server/
+  docker-compose.yaml      database, MQTT broker, backend
+  mosquitto/config/        broker settings and access rules
+  backend/src/             API, MQTT, alerts, background jobs
+  backend/src/routes/      endpoints: users, pots, sharing, development
+  backend/migrations/      database tables
+  backend/scripts/         fake device, add-device, test commands
+  backend/test/            automated tests
+prototypes/firmware/       small test sketches
+prototypes/app/            clickable app design
+models/build_model.py      generates the 3D parts
+```
 
 [Back](../index.md)

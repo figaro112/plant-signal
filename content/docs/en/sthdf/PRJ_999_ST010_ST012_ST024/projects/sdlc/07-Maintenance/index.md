@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "07 Maintenance"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal concept 02: mobile plant care, connected sensors and automatic watering; not implemented."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,10 +73,10 @@ locale: "en"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "inprogress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -135,13 +135,23 @@ fm_reserved2: ""
 
 # Operation and maintenance — proposed
 
-Normal watering operation includes refilling the tank. Plan inspection/cleaning of the hose, tank and sensor cap, calibration checks, pump/tube maintenance, connectivity and credentials/provider changes. The user still performs other plant care; no maintenance-free or guaranteed plant-recovery claim is made.
+A plan for the finished device:
+
+| Task | When |
+|---|---|
+| Refill the tank | When the app reports a low tank |
+| Clean the tank, hose and pump | Interval to be found in use |
+| Check the sensor depth and calibration | After repotting or moving the sensor |
+| Check the float-switch wires | When assembling, and after any change |
+| Back up the database, renew certificates | Automatic, once on a public server |
+
+The owner still does other plant care. [Improvement log](improvement-log.md)
 
 ## Current design references
 
 - [Current concept](../../../../../../../../docs/CONCEPT.en.md)
 - [Architecture](../../../../../../../../docs/ARCHITECTURE.en.md)
-- [App scope](../../../../../../../../docs/APP_FEATURES.en.md)
+- [App design](../../../../../../../../docs/APP_DESIGN.en.md)
 - [Watering policy](../../../../../../../../docs/WATERING_CONTROL.en.md)
 - [Electronics and parts](../../../../../../../../docs/ELECTRONICS.en.md)
 - [Change record](../../../../../../../../docs/SCOPE_CHANGELOG.en.md)

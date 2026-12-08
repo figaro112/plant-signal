@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "used technologies"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal concept 02: mobile plant care, connected sensors and automatic watering; not implemented."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,10 +73,10 @@ locale: "en"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "inprogress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -135,13 +135,25 @@ fm_reserved2: ""
 
 # Technology choices
 
-Prototype hardware is chosen: ESP32 DevKit V1 (USB-C), capacitive soil-moisture sensor v2.0, M8 float switch, 3–5 V submersible pump with 6 × 8 mm silicone hose, 5 V relay module, breadboard and screw terminals, powered by a 5 V USB charger ([parts and wiring](../../../../../../../../docs/ELECTRONICS.en.md)). Firmware starts in the Arduino IDE with the Espressif ESP32 board package; parts are printed in PETG. How data reaches the phone, mobile framework, backend/database, telemetry protocol, push service and photo/advice provider are open decisions. No paid resources or keys are provisioned.
+| Area | Technology |
+|---|---|
+| Hardware | ESP32 DevKit V1, capacitive soil sensor v2.0, M8 float switch, 5 V relay, 3–5 V pump ([parts](../../../../../../../../docs/ELECTRONICS.en.md)) |
+| Firmware | C++ in the Arduino IDE, ArduinoJson, MQTT library, ESP32 Bluetooth provisioning |
+| Communication | MQTT (device), HTTP and WebSocket (app) |
+| Broker | Eclipse Mosquitto |
+| Backend | Node.js 22, Fastify, JavaScript |
+| Database | PostgreSQL 17 |
+| Running | Docker Compose |
+| 3D model | Python script, STL and GLB files; PETG planned for printing |
+| App design | HTML, CSS, JavaScript |
+
+Not chosen yet: mobile framework, push service, plant-care API, hosting.
 
 ## Current design references
 
 - [Current concept](../../../../../../../../docs/CONCEPT.en.md)
 - [Architecture](../../../../../../../../docs/ARCHITECTURE.en.md)
-- [App scope](../../../../../../../../docs/APP_FEATURES.en.md)
+- [App design](../../../../../../../../docs/APP_DESIGN.en.md)
 - [Watering policy](../../../../../../../../docs/WATERING_CONTROL.en.md)
 - [Electronics and parts](../../../../../../../../docs/ELECTRONICS.en.md)
 - [Change record](../../../../../../../../docs/SCOPE_CHANGELOG.en.md)

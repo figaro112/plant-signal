@@ -27,7 +27,7 @@ services:
     restart: unless-stopped
 
   backend:
-    profiles: ["full"]               # started only with --profile full (step 10)
+    profiles: ["full"]               # started only with --profile full
     build: ./backend
     environment:
       DATABASE_URL: postgres://plantsignal:${DB_PASSWORD}@postgres:5432/plantsignal

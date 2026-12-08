@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "03.Plans Roadmaps"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal student project: concept and documentation; physical verification pending."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,10 +73,10 @@ locale: "en"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-19 14:19"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "inprogress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -135,10 +135,14 @@ fm_reserved2: ""
 
 # 03.Plans Roadmaps
 
-**Status: planning placeholder.** This section is reserved for PlantSignal work in the STHDF structure. No implementation, experiment or personal reflection is claimed here.
+Order of the remaining work (no fixed dates yet):
 
-## To complete
-
-Record the relevant decision, actual evidence, responsible team member and next step when work starts.
+1. Run the firmware on the ESP32 against the local server.
+2. Replace the simulated sensors and LED with the real sensor, float switch and pump. Make the float switch [fail-safe](../../../../../../../../../docs/WATERING_CONTROL.en.md#known-risk-broken-float-switch-wire).
+3. Measure the pump flow and calibrate the sensor in real soil.
+4. Buy and measure the tank, adjust the CAD and print the four parts.
+5. Build the mobile app; add notifications and the care assistant.
+6. Move the server to a public address with TLS.
+7. Test the whole system and prepare the final presentation.
 
 [Back](../index.md)

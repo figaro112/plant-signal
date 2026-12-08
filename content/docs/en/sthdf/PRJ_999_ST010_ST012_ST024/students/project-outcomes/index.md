@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "Project Outcomes"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal concept 02: mobile plant care, connected sensors and automatic watering; not implemented."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,7 +73,7 @@ locale: "en"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
 status: "inprogress"
@@ -135,20 +135,20 @@ fm_reserved2: ""
 
 # Project Outcomes — current design evidence
 
-**Design 04 and app design 01, 26 November 2026.**
+**Status on 8 December 2026.**
 
-| Available output | Evidence | Boundary |
+| Output | Evidence | Limits |
 |---|---|---|
-| CAD renders of the base unit | [Closed](../../../../../../../assets/product/base-unit.png) · [Opened](../../../../../../../assets/product/base-unit-opened.png) · [Sensor cap on pot](../../../../../../../assets/product/sensor-cap-on-pot.png) | Browser renders of the actual CAD; tank, pump and electronics are reference objects |
-| Parametric mechanical geometry | [Four STL parts, GLB files and source](../../../../../../../models/README.md) | Tank and sensor sizes are placeholders; fit, printing and water operation untested |
-| Parts list and wiring plan | [Electronics, wiring and shopping list](../../../../../../../docs/ELECTRONICS.en.md) | Chosen, not yet ordered or wired |
-| Interactive 3D viewer | [Closed / opened / sensor cap](../../../../../../../prototypes/model/index.html) | Opens directly from disk; needs WebGL |
-| Five initial app designs | [Screens and verification](../../../../../../../docs/DESIGN_PREVIEW.en.md) | Sample data, not native mobile/backend integration |
-| Clickable local UI | [App prototype](../../../../../../../prototypes/app/index.html) | Navigation, profile edits and simulated feedback only |
-| Requirements and control design | [Current scope](../../../../../../../docs/CONCEPT.en.md) | No physical sensing, pump or API operation |
+| Tested hardware parts | [Four bench tests passed](../../../../../../../docs/HARDWARE_BENCH_TESTS.en.md) · [breadboard layout](../../../../../../../assets/electronics/breadboard.png) | Tested one at a time; pump flow not measured |
+| Sensor calibration | Dry ≈ 3090, wet ≈ 900 raw | In air and water, not in real soil |
+| Firmware 0.1.0 | [Source and description](../../../../../../../firmware/plantsignal/README.md) | Simulated sensors, LED instead of the pump; not yet run on the board |
+| Backend, database and MQTT broker | [API with examples](../../../../../../../docs/SERVER_SETUP.en.md) · [test results](../../projects/sdlc/05-Testing/test-results.md) | Runs locally; no push, care assistant or HTTPS |
+| System architecture | [Description and diagrams](../../../../../../../docs/ARCHITECTURE.en.md) | Public server not deployed |
+| Base unit CAD | [Four parts and source](../../../../../../../models/README.md) · [3D viewer](../../../../../../../prototypes/model/index.html) | Not printed; tank and sensor sizes are placeholders |
+| App design | [Screens](../../../../../../../docs/APP_DESIGN.en.md) · [clickable prototype](../../../../../../../prototypes/app/index.html) | Sample data; no real mobile app |
 
-The CAD script reproduces the committed STL files exactly, and every part is a closed, positive-volume single solid. All three viewer modes and the five app screens rendered without browser errors.
+![App screens](../../../../../../../assets/app/app-screens-v2.png)
 
-There are no real sensor readings, automatic doses, push deliveries, external photo-analysis calls or plant-recovery outcomes. Add actual experiment logs, hardware photos and measured results during implementation.
+**Not available yet:** automatic watering with the real pump, a printed and assembled device, the mobile app, push notifications and photo advice. Photos of the hardware should be added.
 
 [Deliverables](../index.md)

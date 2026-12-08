@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "7Ds — PlantSignal"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal student project: concept and documentation; physical verification pending."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,7 +73,7 @@ locale: "en"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-19 14:19"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
 status: "inprogress"
@@ -148,6 +148,6 @@ Management, motivation, analysis, design, implementation, verification and lesso
 - [06.D6-Verification-Testing](06.D6-Verification-Testing/index.md)
 - [07.D7-LessonLearned](07.D7-LessonLearned/index.md)
 
-Current stage: concept. Use actual observations and link evidence as work progresses.
+Current stage: implementation. Parts are tested separately; integration is next.
 
 [Project work](../index.md)

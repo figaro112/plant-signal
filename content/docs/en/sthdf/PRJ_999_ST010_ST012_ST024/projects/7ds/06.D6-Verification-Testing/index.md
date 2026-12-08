@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "06.D6 Verification Testing"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal concept 02: mobile plant care, connected sensors and automatic watering; not implemented."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,10 +73,10 @@ locale: "en"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "inprogress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -135,13 +135,15 @@ fm_reserved2: ""
 
 # D6 — verification
 
-Verify the complete physical/device/backend/app path and failure conditions. Record raw values and event timing. Test pump limits and low-water stop locally, then offline/notification/provider failures. No hardware or mobile test results exist yet.
+Four hardware bench tests and five automated backend tests have passed. The parts have not been tested together, and no automatic watering has run with the real pump.
+
+[Test results](../../sdlc/05-Testing/test-results.md) · [Test cases](../../sdlc/05-Testing/test-cases.md)
 
 ## Current design references
 
 - [Current concept](../../../../../../../../docs/CONCEPT.en.md)
 - [Architecture](../../../../../../../../docs/ARCHITECTURE.en.md)
-- [App scope](../../../../../../../../docs/APP_FEATURES.en.md)
+- [App design](../../../../../../../../docs/APP_DESIGN.en.md)
 - [Watering policy](../../../../../../../../docs/WATERING_CONTROL.en.md)
 - [Electronics and parts](../../../../../../../../docs/ELECTRONICS.en.md)
 - [Change record](../../../../../../../../docs/SCOPE_CHANGELOG.en.md)

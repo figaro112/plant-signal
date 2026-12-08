@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "03.SWOT"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal student project: concept and documentation; physical verification pending."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,10 +73,10 @@ locale: "en"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-19 14:19"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "inprogress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -135,10 +135,17 @@ fm_reserved2: ""
 
 # 03.SWOT
 
-**Status: planning placeholder.** This section is reserved for PlantSignal work in the STHDF structure. No implementation, experiment or personal reflection is claimed here.
+| Strengths | Weaknesses |
+|---|---|
+| Works with any pot | Many areas at once: mechanics, electronics, firmware, server, app |
+| Designed to water without internet | No mobile app yet |
+| Cheap parts, no soldering | The float switch shows only low / not low |
+| Each hardware part is tested | Parts not yet tested together |
 
-## To complete
-
-Record the relevant decision, actual evidence, responsible team member and next step when work starts.
+| Opportunities | Threats |
+|---|---|
+| Several pots in one account, shared with other people | Water leaking or siphoning near electronics |
+| Temperature and air-humidity sensors can be added | Cost, limits or quality of the external plant-care API |
+| Photo-based plant advice | Not enough time to finish the app and the assembly |
 
 [Back](../index.md)

@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "07.TroubleShooting"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal student project: concept and documentation; physical verification pending."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,10 +73,10 @@ locale: "en"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-19 14:19"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "inprogress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -135,10 +135,14 @@ fm_reserved2: ""
 
 # 07.TroubleShooting
 
-**Status: planning placeholder.** This section is reserved for PlantSignal work in the STHDF structure. No implementation, experiment or personal reflection is claimed here.
+| Problem | Cause and fix |
+|---|---|
+| The ESP32 does not appear as a COM port | Charge-only USB cable. Use a data cable |
+| The Bluetooth sketch does not fit | Choose the partition scheme *Huge APP* |
+| Wi-Fi setup was stuck after a wrong password | Fixed: the device now restarts the setup |
+| No free holes next to the ESP32 pins | Place it across two separated breadboards |
+| Mosquitto keeps restarting | The `passwd` file is not readable; run the `chmod` command |
 
-## To complete
-
-Record the relevant decision, actual evidence, responsible team member and next step when work starts.
+More: [server troubleshooting](../../../../../../../../../docs/SERVER_SETUP.en.md#troubleshooting) · [bench-test findings](../../../../../../../../../docs/HARDWARE_BENCH_TESTS.en.md).
 
 [Back](../index.md)

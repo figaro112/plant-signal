@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "01.ProductServiceLifeCycle"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal student project: concept and documentation; physical verification pending."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,10 +73,10 @@ locale: "en"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-19 14:19"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "inprogress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -135,11 +135,7 @@ fm_reserved2: ""
 
 # 01.ProductServiceLifeCycle
 
-**Status: planning placeholder.** This section is reserved for PlantSignal work in the STHDF structure. No implementation, experiment or personal reflection is claimed here.
-
-## To complete
-
-Record the relevant decision, actual evidence, responsible team member and next step when work starts.
+Development and maintenance describe the real project. Marketing and sales are not started: this is a student prototype and no business model has been tested.
 
 ## Sections
 

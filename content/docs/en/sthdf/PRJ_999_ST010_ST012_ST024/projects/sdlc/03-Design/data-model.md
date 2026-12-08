@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "data model"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal concept 02: mobile plant care, connected sensors and automatic watering; not implemented."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,10 +73,10 @@ locale: "en"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "inprogress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -135,13 +135,27 @@ fm_reserved2: ""
 
 # Data model — proposal
 
-Plan Plant, Device, Telemetry, WateringEvent, DeviceConfiguration, Photo and AdviceRequest records. Preserve observation time, validity, event IDs and configuration acknowledgment. Distinguish raw moisture from a relative calibrated index and low-water state from exact volume. No database schema has been implemented.
+The database is PostgreSQL. Its tables are created by [SQL migrations](../../../../../../../../server/backend/migrations/002_users_pots_alerts.sql).
+
+| Table | Content |
+|---|---|
+| `app_user`, `session` | Accounts and sign-ins |
+| `device` | Base unit, pairing-code hash, online state, last settings |
+| `pot` | Name, species, location, good moisture range, calibration |
+| `pot_member` | Who has access: one owner, others shared |
+| `share_request` | Requests for access |
+| `settings_version` | Every settings change and whether the device confirmed it |
+| `reading` | Raw value, moisture, tank state, Wi-Fi signal |
+| `watering_event` | Watered, blocked, skipped, tank low and other events |
+| `alert` | Open and closed alerts |
+
+Moisture is a relative index from the calibration, not a percentage of water in the soil. Photos and advice requests have no tables yet.
 
 ## Current design references
 
 - [Current concept](../../../../../../../../docs/CONCEPT.en.md)
 - [Architecture](../../../../../../../../docs/ARCHITECTURE.en.md)
-- [App scope](../../../../../../../../docs/APP_FEATURES.en.md)
+- [App design](../../../../../../../../docs/APP_DESIGN.en.md)
 - [Watering policy](../../../../../../../../docs/WATERING_CONTROL.en.md)
 - [Electronics and parts](../../../../../../../../docs/ELECTRONICS.en.md)
 - [Change record](../../../../../../../../docs/SCOPE_CHANGELOG.en.md)

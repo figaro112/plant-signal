@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "non functional"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal concept 02: mobile plant care, connected sensors and automatic watering; not implemented."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,10 +73,10 @@ locale: "en"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "inprogress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -135,13 +135,23 @@ fm_reserved2: ""
 
 # Quality requirements
 
-Keep local dosing bounded and default the pump off on invalid setup/input. Handle offline operation, duplicate messages and reboots without unintended doses. Show data freshness. Keep external API keys server-side. Test electrical compatibility, leaks, siphoning, dose accuracy, access control and photo handling; define numeric acceptance limits before testing.
+| Area | Requirement | State |
+|---|---|---|
+| Safety | Pump off at start, on a fault, with a low tank and without valid settings | In firmware, not tested with the pump |
+| Safety | One dose at most 60 s; at most 6 doses a day | In firmware, not tested with the pump |
+| Safety | A broken float-switch wire must stop the pump | **Not met yet** ([risk](../../../../../../../../docs/WATERING_CONTROL.en.md#known-risk-broken-float-switch-wire)) |
+| Reliability | Watering works offline; up to 20 events are kept and sent later | In firmware, not tested on the board |
+| Reliability | A repeated command never causes a second dose | In firmware, not tested on the board |
+| Security | Passwords and pairing codes stored in the database only as hashes | Done |
+| Security | Each device can use only its own MQTT topics | Done |
+| Security | Encrypted connections (TLS, HTTPS) | Planned for the public server |
+| Clarity | The user sees the time of a reading and whether a setting is confirmed | Backend done, app not built |
 
 ## Current design references
 
 - [Current concept](../../../../../../../../docs/CONCEPT.en.md)
 - [Architecture](../../../../../../../../docs/ARCHITECTURE.en.md)
-- [App scope](../../../../../../../../docs/APP_FEATURES.en.md)
+- [App design](../../../../../../../../docs/APP_DESIGN.en.md)
 - [Watering policy](../../../../../../../../docs/WATERING_CONTROL.en.md)
 - [Electronics and parts](../../../../../../../../docs/ELECTRONICS.en.md)
 - [Change record](../../../../../../../../docs/SCOPE_CHANGELOG.en.md)

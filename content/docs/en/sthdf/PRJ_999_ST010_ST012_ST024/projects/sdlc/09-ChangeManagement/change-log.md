@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "change log"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal concept 02: mobile plant care, connected sensors and automatic watering; not implemented."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,10 +73,10 @@ locale: "en"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "inprogress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -135,16 +135,23 @@ fm_reserved2: ""
 
 # Scope log
 
-**26 November 2026 — design 04.** Replaced the integrated planter with a printed base unit beside any pot (tank bay, separate electronics bay, cover, refill lid, sensor cap). Chose prototype hardware: ESP32 DevKit V1, capacitive soil sensor, float switch and a pump switched by a relay. Temperature sensing is left out for now.
+| Date | Change |
+|---|---|
+| 8 Dec 2026 | Documentation updated; float-switch risk recorded |
+| 7 Dec 2026 | Firmware and full backend; app design finished with sharing; Wi-Fi setup over Bluetooth tested |
+| 30 Nov 2026 | Own server with MQTT; app design for many pots |
+| 29 Nov 2026 | Soil sensor, float switch, relay and pump work on the breadboard |
+| 26 Nov 2026 | Base unit beside the pot replaced the integrated planter; parts chosen |
+| 26 Oct 2026 | Mobile app and automatic watering replaced the LED reminder |
+| 19 Oct 2026 | First concept and course structure |
 
-**26 October 2026 — concept 02.**
-Added mobile profiles/species, connected readings, history, notifications, photos/API questions and reservoir/pump watering. Removed product LEDs and LED holes. Revised CAD with a solid lid and dry reservoir support. All new runtime features remain unimplemented.
+Details and dropped ideas: [scope change record](../../../../../../../../docs/SCOPE_CHANGELOG.en.md).
 
 ## Current design references
 
 - [Current concept](../../../../../../../../docs/CONCEPT.en.md)
 - [Architecture](../../../../../../../../docs/ARCHITECTURE.en.md)
-- [App scope](../../../../../../../../docs/APP_FEATURES.en.md)
+- [App design](../../../../../../../../docs/APP_DESIGN.en.md)
 - [Watering policy](../../../../../../../../docs/WATERING_CONTROL.en.md)
 - [Electronics and parts](../../../../../../../../docs/ELECTRONICS.en.md)
 - [Change record](../../../../../../../../docs/SCOPE_CHANGELOG.en.md)

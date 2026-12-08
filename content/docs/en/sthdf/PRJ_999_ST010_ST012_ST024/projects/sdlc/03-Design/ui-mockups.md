@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "ui mockups"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal concept 02: mobile plant care, connected sensors and automatic watering; not implemented."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,10 +73,10 @@ locale: "en"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "inprogress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -135,8 +135,8 @@ fm_reserved2: ""
 
 # Initial app designs — available
 
-The initial screens are My plants, Plant detail, Care assistant, Watering and Plant profile. The HTML prototype supports local navigation, profile/type editing, image preview and clearly labelled example advice/refill/watering feedback. Readings, trend points, timing, volume and answers are sample data. The mobile framework and live services remain undecided.
+![App screens](../../../../../../../../assets/app/app-screens-v2.png)
 
-[Design guide and screenshots](../../../../../../../../docs/DESIGN_PREVIEW.en.md) · [Current CAD](../../../../../../../../models/README.md) · [Electronics](../../../../../../../../docs/ELECTRONICS.en.md)
+Screens: My pots, pot overview, watering mode, statistics, alerts, adding a pot, care assistant, settings, user account and sharing. The [prototype](../../../../../../../../prototypes/app/index.html) opens in a browser. All data in it is sample data, and the mobile framework is not chosen. Description: [app design](../../../../../../../../docs/APP_DESIGN.en.md).
 
 [Project dashboard](../../../index.md)

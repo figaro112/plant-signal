@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "Project work — PlantSignal"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal student project: concept and documentation; physical verification pending."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,10 +73,10 @@ locale: "en"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-19 14:19"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "inprogress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -141,6 +141,6 @@ fm_reserved2: ""
 - [Agreed-scope draft and milestones](../students/project-summary/index.md)
 - [Mechanical design 04](../../../../../../models/README.md)
 
-Only the concept and digital geometry have evidence at this stage. Remaining sections are planning placeholders.
+Hardware bench tests, firmware, backend, CAD and app design have evidence. Sections that are still empty are marked as placeholders.
 
 [Project dashboard](../index.md)

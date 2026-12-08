@@ -37,7 +37,7 @@ What it does ([architecture](../../docs/ARCHITECTURE.en.md), [watering policy](.
 2. Copy `secrets.example.h` to `secrets.h`. Set `MQTT_HOST` to your PC's IPv4 address and `MQTT_PASSWORD` to the device's Mosquitto password (`DEV_DEVICE_PASSWORD` in `server/.env`).
 3. Choose the board **ESP32 Dev Module** and set *Partition Scheme* to **Huge APP (3MB No OTA/1MB SPIFFS)**.
 4. Upload, then open the Serial Monitor at **115200** baud with line ending **Newline**.
-5. The first time, the board starts Bluetooth setup and prints the QR code; scan it as in [BENCH_TESTS step 1](../../docs/BENCH_TESTS.en.md). A board that already went through the provisioning test reuses its saved Wi-Fi and its PoP.
+5. The first time, the board starts Bluetooth setup and prints the QR code; scan it as in [hardware bench TEST 1](../../docs/HARDWARE_BENCH_TESTS.en.md). A board that already went through the provisioning test reuses its saved Wi-Fi and its PoP.
 
 The device ID is printed at boot (e.g. `PLANT_4D43F0`) and is also the MQTT username. It must exist in Mosquitto's `passwd` file.
 
@@ -123,7 +123,7 @@ Telemetry (`…/telemetry`) contains:
 ## Switching to the real hardware
 
 1. **Soil sensor:** in `readSoilRawOnce()`, uncomment the `analogRead` line and delete the `SIMULATED` line.
-2. **Float switch:** in `readFloatHasWaterOnce()`, uncomment the `digitalRead` line and delete the `SIMULATED` line. In `setup()`, uncomment `pinMode(PIN_FLOAT, INPUT_PULLUP)`.
+2. **Float switch:** in `readFloatHasWaterOnce()`, uncomment the `digitalRead` line and delete the `SIMULATED` line. In `setup()`, uncomment `pinMode(PIN_FLOAT, INPUT_PULLUP)`. **As written, a broken float wire reads as "water present".** Flip the float and change `HIGH` to `LOW` first: [why and how](../../docs/WATERING_CONTROL.en.md#known-risk-broken-float-switch-wire).
 3. **Pump:** in `pumpOn()`, uncomment `digitalWrite(PIN_PUMP, HIGH)` and delete the LED line. **The pump must be in water.**
 4. **Simulation code:** delete the `SIMULATION` section and the `simApplyWater(ml)` line in `stopDose()`. Optionally delete the `d w x e f` keys in `handleSerial()`.
 5. **Flow rate:** measure it and set `PUMP_ML_PER_S` in `config.h`. Until then, every ml value is an estimate based on 5 ml/s.

@@ -27,7 +27,7 @@ dao: "sthdf"
 title: "PlantSignal — STHDF project dashboard"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal design 04: mobile plant care, connected sensors and automatic watering from a base unit beside the pot; not implemented."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -74,7 +74,7 @@ locale: "en"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
 status: "inprogress"
@@ -136,35 +136,41 @@ fm_reserved2: ""
 
 # PlantSignal — STHDF project dashboard
 
-**Design 04 / app design 01, 26 November 2026.** Project ID: `PRJ_999_ST010_ST012_ST024`. Team: Marek Hužvar · Matuš Plško · Richard Sič.
+**Status on 8 December 2026.** Project ID: `PRJ_999_ST010_ST012_ST024`. Team: Marek Hužvar · Matuš Plško · Richard Sič.
 
 ![Design 04 base unit](../../../../../assets/product/base-unit.png)
 
-The active direction is a mobile app linked to sensors and automatic watering from a refillable reservoir. The app holds a plant species/type profile, readings/history, notifications and photo-based care questions through an external API. A printed base unit with a bought tank, pump, float switch and ESP32 stands beside any pot; only the hose and the soil-sensor cable go into the pot. The device has no status LEDs.
+PlantSignal is a small base unit that stands beside any plant pot and waters the plant automatically. The owner only refills the tank. A mobile app will show readings, history and alerts, change the watering settings and answer questions about the plant with the help of a photo.
+
+## Current state
+
+| Part | State |
+|---|---|
+| Electronics | Delivered; each part works separately on the breadboard |
+| Firmware | Written, still with simulated sensors and an LED instead of the pump |
+| Server | Backend, database and MQTT broker run locally; tests pass |
+| Base unit | CAD ready, not printed |
+| Mobile app | Clickable design with sample data |
+| Push notifications, care assistant | Not built |
 
 ## Seven required deliverables
 
 1. [About Me](students/about-me/index.md) — team identified; personal profiles pending.
 2. [Knowledge Contribution](students/knowledge-contribution/index.md) — two local KNIFE drafts.
-3. [Project Summary](students/project-summary/index.md) — revised scope and proposed milestones.
-4. [Project Outcomes](students/project-outcomes/index.md) — digital concept evidence only.
-5. [Pitch Presentation](students/pitch-presentation/index.md) — revised outline.
+3. [Project Summary](students/project-summary/index.md) — scope, milestones and risks.
+4. [Project Outcomes](students/project-outcomes/index.md) — tested hardware parts, firmware, backend and designs.
+5. [Pitch Presentation](students/pitch-presentation/index.md) — outline.
 6. [Final Presentation](students/final-presentation/index.md) — not started.
-7. [Reflexia](students/reflexia/index.md) — to be completed by the actual members.
+7. [Reflexia](students/reflexia/index.md) — to be written by each member.
 
-## Design and work
+## Project documents
 
 - [7Ds / SDLC / Q12](projects/index.md)
-- [Current concept](../../../../../docs/CONCEPT.en.md)
-- [Proposed architecture](../../../../../docs/ARCHITECTURE.en.md)
-- [App scope](../../../../../docs/APP_FEATURES.en.md)
-- [Electronics, wiring and shopping list](../../../../../docs/ELECTRONICS.en.md)
-- [Local watering policy and planned tests](../../../../../docs/WATERING_CONTROL.en.md)
-- [CAD and print assumptions](../../../../../models/README.md)
-- [Slovak summary](../../../../../docs/PROJECT_BRIEF.sk.md)
+- [Concept](../../../../../docs/CONCEPT.en.md) · [Slovak summary](../../../../../docs/PROJECT_BRIEF.sk.md)
+- [Architecture](../../../../../docs/ARCHITECTURE.en.md) · [Server setup and API](../../../../../docs/SERVER_SETUP.en.md)
+- [Electronics and wiring](../../../../../docs/ELECTRONICS.en.md) · [Hardware bench tests](../../../../../docs/HARDWARE_BENCH_TESTS.en.md)
+- [Watering control](../../../../../docs/WATERING_CONTROL.en.md) · [Firmware](../../../../../firmware/plantsignal/README.md)
+- [App design](../../../../../docs/APP_DESIGN.en.md) · [3D models](../../../../../models/README.md)
+- [Scope change record](../../../../../docs/SCOPE_CHANGELOG.en.md)
 
-**Available:** editable CAD for four printed parts, a chosen parts list and wiring plan, an interactive GLB viewer and five clickable HTML app-screen designs. **Not implemented:** integrated/native mobile app, firmware, backend, sensor/pump integration, notifications, photo API, physical printing and watering tests. Prototype hardware is chosen but not yet ordered; data path to the phone, framework and providers are open decisions. Class-dashboard integration remains the teacher's process.
-
-## New design artifacts
-
-[CAD renders, 3D viewer and app screens](../../../../../docs/DESIGN_PREVIEW.en.md)
+The teacher handles the import into the class dashboard.

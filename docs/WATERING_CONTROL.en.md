@@ -1,8 +1,8 @@
-# Automatic watering — proposed control and verification
+# Automatic watering — control and verification
 
-**Concept 02, updated 26 November 2026 for design 04. Not implemented or physically tested.** A refillable tank in the base unit beside the pot supplies a pump; the user refills it. The controller decides locally when a bounded watering cycle is allowed. The app, push service and photo-advice API are outside the direct pump-control loop.
+**Updated 8 December 2026. Being implemented:** the rules below are written in the [firmware](../firmware/plantsignal/README.md), which still runs with simulated sensors and an LED instead of the pump. The real sensor, float switch and pump each work [on the breadboard](HARDWARE_BENCH_TESTS.en.md); automatic watering with all of them together has not been tested yet. A refillable tank in the base unit beside the pot supplies a pump; the user refills it. The controller decides locally when a bounded watering cycle is allowed. The app, push service and photo-advice API are outside the direct pump-control loop.
 
-## Operating policy to implement
+## Operating policy
 
 1. Start with the pump off. Require a valid calibration, current trustworthy moisture reading, confirmed local configuration and enough water.
 2. Filter several readings. If the calibrated dry trigger is met and the cooldown/budget allows it, deliver one short calibrated dose.
@@ -12,7 +12,7 @@
 
 Do not keep the pump running continuously while waiting for the probe to become wet. Flow rate, dose, maximum runtime, daily budget, settling time and moisture thresholds must come from experiments with the chosen plant, substrate and pump; none is specified as a universal safe constant here.
 
-## Proposed states
+## States
 
 | State | Pump behavior | Next condition |
 |---|---|---|
@@ -29,6 +29,28 @@ The prototype uses a 3–5 V submersible pump switched by a 5 V relay module on 
 
 The tank is a bought watertight container in the base unit's tank bay; the electronics sit behind a dividing wall, and cables cross only through a notch above the water line. Check hose retention on the pump spout and in the sensor cap, leaks and backflow. **Siphon rule:** the water level in the tank must stay below the hose end in the pot; otherwise water keeps flowing after the pump stops. If that can't be guaranteed, a ~1 mm hole at the hose's highest point breaks the siphon. Tank placement and hose height must be validated on the real assembly; the CAD is not a hydraulic design approval.
 
+## Known risk: broken float-switch wire
+
+**Status: open. The firmware does not detect this.**
+
+The float switch only opens or closes a connection between GPIO18 and GND. When it is open, the ESP32's internal pull-up makes the pin read HIGH. A broken or loose wire is also an open connection, so the ESP32 can't tell the two apart:
+
+| Situation | Connection | GPIO18 | Firmware understands |
+|---|---|---|---|
+| Water in the tank (float up) | open | HIGH | Water present ✅ |
+| Tank empty (float down) | closed | LOW | Tank low, pump blocked ✅ |
+| **Wire broken or loose, tank empty** | open | HIGH | **Water present ❌: the pump may run dry** |
+
+**What the firmware does now:** `readFloatHasWaterOnce()` in `plantsignal.ino` contains `digitalRead(PIN_FLOAT) == HIGH` as "has water". The line is still commented out (the tank is simulated), so the risk starts when the real switch is enabled. If the wire breaks while the tank is low, the firmware even reports `tank_refilled`. The runtime limit (20 s by default, never above 60 s) and the daily dose limit shorten a dry run but don't prevent it.
+
+**Fix, to do when the real switch is enabled:**
+
+1. Flip the float on its stem. Water then closes the switch (LOW), and an empty tank opens it (HIGH).
+2. In `readFloatHasWaterOnce()`, use `digitalRead(PIN_FLOAT) == LOW`. Update the pin comment in `config.h` too.
+3. Test: full tank → "Water present"; empty tank → "Tank low"; **full tank with one float wire pulled out → "Tank low"** and the pump stays off.
+
+Do steps 1 and 2 together: with only one of them, the readings are reversed. After the fix a broken wire looks like an empty tank, so the pump stays off and the user gets a low-tank alert. A short circuit between the two wires would still read as "water present", but that is much less likely than a loose wire.
+
 ## Planned tests
 
 | Scenario | Expected behavior to verify |
@@ -36,6 +58,7 @@ The tank is a bought watertight container in the base unit's tank bay; the elect
 | Calibrated dry sample, adequate water | One bounded dose, stop, settling delay and event record |
 | Wet sample | No unnecessary pump start |
 | Low/empty tank | Pump inhibited/stopped; refill event recorded |
+| Float-switch wire pulled out, tank full | Read as tank low; pump off (needs the [fix above](#known-risk-broken-float-switch-wire)) |
 | Sensor disconnected, implausible or stale | Pump off; fault recorded |
 | Repeated dry readings / blocked delivery | Runtime/daily budget prevents unlimited watering; fault/action-needed state |
 | Wi-Fi/backend/phone unavailable | Valid local policy remains bounded; events sync later |
@@ -46,4 +69,4 @@ The tank is a bought watertight container in the base unit's tank bay; the elect
 
 These are acceptance-test intentions, not completed results. Also verify that any app-provided settings remain proposals until the controller confirms application.
 
-[Architecture](ARCHITECTURE.en.md) · [Electronics](ELECTRONICS.en.md) · [App features](APP_FEATURES.en.md) · [Concept](CONCEPT.en.md)
+[Architecture](ARCHITECTURE.en.md) · [Electronics](ELECTRONICS.en.md) · [App features](APP_DESIGN.en.md) · [Concept](CONCEPT.en.md)

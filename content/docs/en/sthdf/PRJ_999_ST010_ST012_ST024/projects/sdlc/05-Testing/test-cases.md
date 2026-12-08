@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "test cases"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal concept 02: mobile plant care, connected sensors and automatic watering; not implemented."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,10 +73,10 @@ locale: "en"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "inprogress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -135,13 +135,28 @@ fm_reserved2: ""
 
 # Planned acceptance cases
 
-Use the watering-policy test table and app feature cases. Record exact conditions, chosen thresholds, expected outcome, observation and pass/fail only after running each case. No automatic watering or app test has run.
+Cases for the real device. None has been run yet.
+
+| # | Case | Expected result |
+|---|---|---|
+| 1 | Dry soil, water in the tank | One dose, then a pause |
+| 2 | Wet soil | Pump stays off |
+| 3 | Empty tank | Pump stays off, alert |
+| 4 | Tank becomes empty during a dose | Pump stops |
+| 5 | Float-switch wire pulled out | Pump stays off (needs the [fix](../../../../../../../../docs/WATERING_CONTROL.en.md#known-risk-broken-float-switch-wire)) |
+| 6 | Soil sensor disconnected | Pump stays off, fault reported |
+| 7 | Daily limit reached | No more doses that day |
+| 8 | Wi-Fi or server down | Watering continues, events arrive later |
+| 9 | Restart during a dose | Pump off, no repeated dose |
+| 10 | Pump switched off | No water keeps flowing |
+
+Write down the conditions, the measured values and pass or fail for each run.
 
 ## Current design references
 
 - [Current concept](../../../../../../../../docs/CONCEPT.en.md)
 - [Architecture](../../../../../../../../docs/ARCHITECTURE.en.md)
-- [App scope](../../../../../../../../docs/APP_FEATURES.en.md)
+- [App design](../../../../../../../../docs/APP_DESIGN.en.md)
 - [Watering policy](../../../../../../../../docs/WATERING_CONTROL.en.md)
 - [Electronics and parts](../../../../../../../../docs/ELECTRONICS.en.md)
 - [Change record](../../../../../../../../docs/SCOPE_CHANGELOG.en.md)

@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "improvement log"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal student project: concept and documentation; physical verification pending."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,10 +73,10 @@ locale: "en"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-19 14:19"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "inprogress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -135,10 +135,12 @@ fm_reserved2: ""
 
 # improvement log
 
-**Status: planning placeholder.** This section is reserved for PlantSignal work in the STHDF structure. No implementation, experiment or personal reflection is claimed here.
-
-## To complete
-
-Record the relevant decision, actual evidence, responsible team member and next step when work starts.
+| Date | Problem | Improvement |
+|---|---|---|
+| 7 Dec 2026 | A wrong Wi-Fi password left the device stuck | The setup restarts by itself |
+| 7 Dec 2026 | Changed Wi-Fi could be fixed only with a button inside the unit | Bluetooth setup starts after 5 minutes offline (not tested on the board) |
+| 7 Dec 2026 | Events from a second pot were dropped, because event IDs repeat between devices | Duplicates are checked per device |
+| 7 Dec 2026 | Database scripts ran only on an empty database | Replaced by migrations that keep the data |
+| 8 Dec 2026 | A broken float-switch wire reads as "water present" | Fix described, **to do** |
 
 [Back](../index.md)

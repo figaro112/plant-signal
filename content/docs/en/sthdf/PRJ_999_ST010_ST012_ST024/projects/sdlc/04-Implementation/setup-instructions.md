@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "setup instructions"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal student project: concept and documentation; physical verification pending."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,10 +73,10 @@ locale: "en"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-19 14:19"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "inprogress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -135,10 +135,10 @@ fm_reserved2: ""
 
 # setup instructions
 
-**Status: planning placeholder.** This section is reserved for PlantSignal work in the STHDF structure. No implementation, experiment or personal reflection is claimed here.
+1. [Wire the breadboard](../../../../../../../../docs/ELECTRONICS.en.md#breadboard-layout).
+2. [Start the server](../../../../../../../../docs/SERVER_SETUP.en.md#startup-guide) on a PC.
+3. [Connect the ESP32](../../../../../../../../docs/SERVER_SETUP.en.md#connect-the-esp32) and [upload the firmware](../../../../../../../../firmware/plantsignal/README.md#setup-arduino-ide).
 
-## To complete
-
-Record the relevant decision, actual evidence, responsible team member and next step when work starts.
+Without an ESP32, `npm run fake-device` pretends to be the base unit. The current firmware also runs without the sensors and pump.
 
 [Back](../index.md)

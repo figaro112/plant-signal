@@ -1,21 +1,25 @@
-# PlantSignal — bench test log
+# PlantSignal — hardware bench tests
 
-Results from testing each part on the breadboard, one at a time, following the build order in [ELECTRONICS.en.md](ELECTRONICS.en.md#build-order).
+Each part tested on the breadboard, one at a time. Wiring and layout: [ELECTRONICS.en.md](ELECTRONICS.en.md#breadboard-layout).
 
-## Setup
+| Test | What was tested | Date | Result |
+| --- | --- | --- | --- |
+| TEST 1 | ESP32: Wi-Fi setup over Bluetooth | 7 Dec 2026 | ✅ Passed |
+| TEST 2 | Soil moisture sensor | 29 Nov 2026 | ✅ Passed |
+| TEST 3 | Float switch | 29 Nov 2026 | ✅ Passed |
+| TEST 4 | Relay and pump | 29 Nov 2026 | ✅ Passed; flow in ml still to measure |
 
-- ESP32-DevKitV1 30-pin (USB-C), Arduino IDE 2.3.11, board "ESP32 Dev Module", COM3, 115200 baud.
-- 750-pin breadboard = two 30-row boards plus three separate rail strips. Each rail strip runs the full length (no break in the middle).
-- The ESP32 sits across **both** boards, over the middle rail (the middle rail is not used). On one board alone, the ESP32 covers every free hole next to its pins.
-- Rails: left = **3V3 (+) / GND (−)**, right = **5 V from VIN (+) / GND (−)**. The rails are identical; only the wiring decides which voltage they carry. Never join a left + to a right +.
+Not tested yet: all parts working together.
 
-## Step 1 — ESP32 alone: Wi-Fi over BLE provisioning (7 Dec 2026) ✅
+Tested with: ESP32-DevKitV1 (30-pin, USB-C), Arduino IDE 2.3.11, board "ESP32 Dev Module", 115200 baud.
+
+## TEST 1 — ESP32 alone: Wi-Fi over BLE provisioning (7 Dec 2026) ✅
 
 No wiring needed (the breadboard stayed connected; the sketch does not drive GPIO26, so keep the pump in water or unplug the relay IN wire). First upload failed earlier because of a charge-only USB cable; with a data cable the board appears as COM3.
 
 Test sketch: [`prototypes/firmware/ble_provisioning_test/ble_provisioning_test.ino`](../prototypes/firmware/ble_provisioning_test/ble_provisioning_test.ino). Arduino IDE: **Tools → Partition Scheme → "Huge APP (3MB No OTA/1MB SPIFFS)"** (Wi-Fi + BLE does not fit the default). Phone app: Espressif **"ESP BLE Provisioning"**. Wi-Fi: phone hotspot "HONOR 200 Lite" (2.4 GHz).
 
-Device: `PLANT_4D43F0`, PoP `3ebp6db8` (both printed in Serial Monitor at boot, together with the QR code).
+Device: `PLANT_4D43F0`. The ESP32 prints its name, pairing code (PoP) and QR code in the Serial Monitor at boot. Don't write the pairing code into the repository.
 
 | # | Test | Result |
 | --- | --- | --- |
@@ -34,9 +38,9 @@ Findings:
 - **Wrong password bug (fixed):** with the first version, a wrong password left the ESP32 retrying the bad credentials forever. The app could not send new ones (`sta is connecting, cannot set config`, `0x3006`) and then reported "Device not found"; only BOOT 3 s helped. The bad password was also saved to flash, so a power cycle would have kept retrying it with BLE off. Retrying inside the same BLE session clashed with the Wi-Fi library's own reconnect and with the app's own reset request.
 - **Fix:** after a failed attempt the sketch stops connecting, waits 3 s (so the app can show the error), clears the credentials and restarts into provisioning. Scan the QR code again and send the right password. Verified: wrong password → restart → right password → connected.
 - Also fixed: the QR code is printed only when provisioning really starts, and the extra `WiFi.begin()` before provisioning was removed (it caused `sta is connecting, cannot set config` on a normal boot).
-- Once provisioned, the ESP32 retries the saved Wi-Fi forever when it disappears. That is wanted (router restart, short outage), but it means a changed Wi-Fi password can only be fixed with BOOT 3 s for now. _To do:_ automatic BLE fallback after ~5 min offline, see [ARCHITECTURE.en.md – Changing the Wi-Fi later](ARCHITECTURE.en.md#changing-the-wi-fi-later-re-provisioning).
+- Once provisioned, the ESP32 retries the saved Wi-Fi forever when it disappears. That is wanted (router restart, short outage), but it means a changed Wi-Fi password can only be fixed with BOOT 3 s in this test sketch. The automatic Bluetooth fallback after 5 minutes offline is now in the [firmware](../firmware/plantsignal/README.md), not yet tested on the board.
 
-## Step 2 — Soil moisture sensor (29 Nov 2026) ✅
+## TEST 2 — Soil moisture sensor (29 Nov 2026) ✅
 
 Wiring: VCC → left + (3V3), GND → left −, AOUT → D34 (GPIO34). Cable: two 40 cm M-F jumpers chained per wire, joints taped.
 
@@ -64,7 +68,7 @@ Conversion used in code:
 int percent = constrain(map(raw, 3090, 900, 0, 100), 0, 100);
 ```
 
-## Step 3 — Float switch (29 Nov 2026) ✅
+## TEST 3 — Float switch (29 Nov 2026) ✅
 
 Wiring: one wire → D18 (GPIO18), other wire → left − (GND), through a screw terminal. `INPUT_PULLUP`, no resistor.
 
@@ -81,7 +85,7 @@ Findings:
 - Watch out: if the float wire breaks or falls out of the terminal, the pull-up makes the pin read `1` = "water present". That failure would allow pumping, so check the float wiring when assembling the final build. Flipping the float on its stem makes a broken wire read as "empty" instead (safer); if you flip it, swap the two values above.
 - In the watering logic, treat the "empty" state (and any unexpected reading) as **do not pump**.
 
-## Step 4 — Relay and pump (29 Nov 2026) ✅
+## TEST 4 — Relay and pump (29 Nov 2026) ✅
 
 Wiring (right board, 5 V side): VIN → right +, GND → right −, 470 µF capacitor across the right rails (long leg +). Relay DC+ → right +, DC− → right −, IN → D26 (GPIO26), jumper on H. Relay COM → right +, NO → pump red (screw terminal, row 20). Pump black (row 21) → right −. 1N4148 across the pump: black band on pump red.
 

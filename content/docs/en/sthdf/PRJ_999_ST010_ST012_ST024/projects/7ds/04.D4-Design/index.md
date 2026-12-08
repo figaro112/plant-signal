@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "04.D4 Design"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal concept 02: mobile plant care, connected sensors and automatic watering; not implemented."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,10 +73,10 @@ locale: "en"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "inprogress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -135,13 +135,20 @@ fm_reserved2: ""
 
 # D4 — system design
 
-Design physical water routing, local control states, app screens, data ownership and service boundaries together. Keep external advice outside the direct pump-control loop. The printed model is a dimensional concept, not proven hardware or a running app.
+The design has four parts, documented separately:
+
+- **Base unit:** [CAD and 3D model](../../../../../../../../models/README.md), [wiring](../../../../../../../../docs/ELECTRONICS.en.md)
+- **Watering control:** [rules, states and limits](../../../../../../../../docs/WATERING_CONTROL.en.md)
+- **Communication:** [architecture, MQTT topics and API](../../../../../../../../docs/ARCHITECTURE.en.md)
+- **Mobile app:** [screens and clickable prototype](../../../../../../../../docs/APP_DESIGN.en.md)
+
+The external advice service is kept outside the pump control.
 
 ## Current design references
 
 - [Current concept](../../../../../../../../docs/CONCEPT.en.md)
 - [Architecture](../../../../../../../../docs/ARCHITECTURE.en.md)
-- [App scope](../../../../../../../../docs/APP_FEATURES.en.md)
+- [App design](../../../../../../../../docs/APP_DESIGN.en.md)
 - [Watering policy](../../../../../../../../docs/WATERING_CONTROL.en.md)
 - [Electronics and parts](../../../../../../../../docs/ELECTRONICS.en.md)
 - [Change record](../../../../../../../../docs/SCOPE_CHANGELOG.en.md)

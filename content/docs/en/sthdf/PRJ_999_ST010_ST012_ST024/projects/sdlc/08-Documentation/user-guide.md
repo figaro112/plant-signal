@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "user guide"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal concept 02: mobile plant care, connected sensors and automatic watering; not implemented."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,10 +73,10 @@ locale: "en"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "inprogress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -135,13 +135,20 @@ fm_reserved2: ""
 
 # Future user guide — outline
 
-Document adding/linking a plant, selecting a type, reading data freshness, refilling the tank through the base unit's refill lid, checking watering/fault history, granting notifications, submitting photos/questions and applying advice. These are proposed flows; no app instructions can be confirmed until implementation.
+How the finished product is meant to be used. The mobile app is not built yet; the steps follow the [app prototype](../../../../../../../../docs/APP_DESIGN.en.md).
+
+1. Put the base unit beside the pot and the sensor and hose into the pot. Fill the tank. The water level must stay below the hose end.
+2. Plug in the USB charger.
+3. In the app, choose **Add a pot**, scan the QR code and enter the Wi-Fi password.
+4. Enter the plant's name and species, and choose automatic, schedule or manual watering.
+5. Calibrate the soil sensor. Automatic watering stays off until then.
+6. Refill the tank when the app tells you to.
 
 ## Current design references
 
 - [Current concept](../../../../../../../../docs/CONCEPT.en.md)
 - [Architecture](../../../../../../../../docs/ARCHITECTURE.en.md)
-- [App scope](../../../../../../../../docs/APP_FEATURES.en.md)
+- [App design](../../../../../../../../docs/APP_DESIGN.en.md)
 - [Watering policy](../../../../../../../../docs/WATERING_CONTROL.en.md)
 - [Electronics and parts](../../../../../../../../docs/ELECTRONICS.en.md)
 - [Change record](../../../../../../../../docs/SCOPE_CHANGELOG.en.md)

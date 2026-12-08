@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "Project Summary — PlantSignal"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal concept 02: mobile plant care, connected sensors and automatic watering; not implemented."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,7 +73,7 @@ locale: "en"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
 status: "inprogress"
@@ -133,30 +133,31 @@ fm_reserved1: ""
 fm_reserved2: ""
 ---
 
-# Project Summary — PlantSignal concept 02
+# Project Summary — PlantSignal
 
 ## Identification and team
 
-Project ID: `PRJ_999_ST010_ST012_ST024`. Course: STHDF 2026–2027. Repository: https://github.com/figaro112/plant-signal. Marek Hužvar, Matuš Plško and Richard Sič are the three members (ST024, ST010 and ST012); individual competencies remain to be supplied.
+Project ID: `PRJ_999_ST010_ST012_ST024`. Course: STHDF 2026–2027. Repository: https://github.com/figaro112/plant-signal. Team: Marek Hužvar (ST024), Matuš Plško (ST010) and Richard Sič (ST012).
 
 ## Motivation and goal
 
-Connect a physical plant-care prototype to a mobile app and automate routine watering from a user-refilled tank. Provide plant-specific context, sensor history, alerts and access to photo/question-based care guidance. The previous local indicator and manual-watering-only scope are superseded.
+It is easy to forget to water a plant. The goal is a device that waters it automatically, so that the owner only refills the tank, and an app that shows how the plant is doing.
 
-## Requested solution
+## Solution
 
-- Plant profile with selected species/type and linked device.
-- Soil-moisture readings, reservoir/refill state and timestamped history.
-- Automatic watering using a pump and refillable tank, with a locally enforced policy.
-- Mobile notifications and an in-app event log.
-- Photos and questions sent through a backend to an external plant-care API.
-- A printed base unit beside any pot: tank bay, separate electronics bay, cover with refill lid, water-level window and a sensor cap holding the hose end; no status LEDs.
+- A printed base unit beside any pot: tank, pump and float switch on one side, electronics on the other.
+- A soil sensor and three watering modes: automatic, schedule and manual.
+- Safety limits inside the device. Watering does not need the internet.
+- A mobile app with several pots, statistics, alerts and sharing.
+- Photos and questions answered through an external plant-care API.
 
-## Proposed architecture
+## Architecture
 
-An ESP32 DevKit V1 controls the device and switches the pump through a relay ([parts and wiring](../../../../../../../docs/ELECTRONICS.en.md)). A backend mediates records, device/app access, push notifications and provider secrets. Watering runs locally with confirmed configuration and valid sensors, independent of the phone or photo service. Advice does not directly operate the pump.
+The ESP32 talks over MQTT to our own server (Mosquitto, Node.js backend, PostgreSQL). The app will talk to the backend over HTTPS and WebSocket. Bluetooth is used only to set up Wi-Fi.
 
-[Architecture](../../../../../../../docs/ARCHITECTURE.en.md) · [Watering behavior](../../../../../../../docs/WATERING_CONTROL.en.md) · [Mobile features](../../../../../../../docs/APP_FEATURES.en.md)
+![PlantSignal components](../../../../../../../assets/architecture/components.png)
+
+[Architecture](../../../../../../../docs/ARCHITECTURE.en.md) · [Electronics](../../../../../../../docs/ELECTRONICS.en.md) · [Watering control](../../../../../../../docs/WATERING_CONTROL.en.md) · [App design](../../../../../../../docs/APP_DESIGN.en.md)
 
 ## Suggested workstreams — not confirmed assignments
 
@@ -166,36 +167,36 @@ An ESP32 DevKit V1 controls the device and switches the pump through a relay ([p
 | Matuš Plško | Controller, sensors, pump relay and device communications |
 | Richard Sič | Mobile/backend integration, notifications and plant-care API |
 
-Everyone shares integration, measurements and documentation. Rebalance the app/backend workload when agreeing the implementation stack.
+Everyone shares integration, measurements and documentation.
 
 ## Milestones
 
-| Milestone | Intended evidence | State |
-|---|---|---|
-| M1 — scope and parts | Parts chosen; order and measure them, print the base unit; agree stack and providers | In progress |
-| M2 — connected readings | One device and plant profile with timestamped sensor data | Not started |
-| M3 — bounded watering | Flow calibration, low-water stop, dosing/settling and fault tests | Not started |
-| M4 — app services | History, notifications, photos and external advice responses | Not started |
-| M5 — complete prototype | Revised prints, integrated demo and real test records | Not started |
+| Milestone | Done | Remaining | State |
+|---|---|---|---|
+| M1 — scope and parts | Parts chosen, delivered and tested separately; server technology decided | Measure the tank and sensor, print the base unit | In progress |
+| M2 — connected readings | Wi-Fi setup tested; firmware and backend written | Real sensor readings from the base unit firmware on the server | In progress |
+| M3 — safe watering | Modes and limits written in the firmware | Real pump, flow calibration, low-tank and fault tests | In progress |
+| M4 — app and services | App design; backend with history, alerts and sharing | Mobile app, push notifications, photo advice | In progress |
+| M5 — complete prototype | — | Assembly, full test and demonstration | Not started |
 
-Dates, weekly capacity and the final course deadline are not supplied. The order stages the work; it does not remove requested features from the target system.
+Dates for the remaining milestones are not set.
 
-## Value, outcomes and acceptance
+## How we will know it works
 
-The intended user refills the reservoir during the normal watering routine, sees care status in the app and can request advice. Other plant care can still require human action. Market demand, willingness to pay and rescue effectiveness have not been tested.
+- Readings are calibrated in real soil.
+- A dry plant gets one measured dose.
+- An empty tank or a disconnected float switch stops the pump.
+- The user sees the history and gets an alert.
+- The care assistant answers, or clearly says it is unavailable.
 
-Success should include calibrated readings, a demonstrated bounded water dose, empty-tank inhibition, useful timestamped mobile history, a tested notification path and a real or clearly unavailable photo-API response. A CAD render or mock data alone is not an end-to-end result.
+We have not tested market demand or whether the advice saves plants.
 
-## Risks and dependencies
+## Risks
 
-The scope now includes mechanics, embedded control, networking, backend, mobile and an external service. Controller/pump compatibility, voltage levels, flow, substrate calibration, leakage/siphoning, stale data, offline operation, push permissions and API capability/cost must be resolved. Exact numeric limits require experiments. Provider credentials stay out of the app/device/repository.
+The main ones are a broken float-switch wire, siphoning and leaks, the wrong moisture threshold, parts that don't fit, and too little time for the mobile app. [Full risk table](../../projects/7ds/01.D1-Management/04.Decisions/04.Risks/index.md).
 
 ## Next step
 
-Agree the first mobile platform and framework, order the chosen hardware and choose a photo-capable advice provider; measure the tank and sensor before printing. Then prove sensing and local dosing before full integration.
+Run the firmware on the ESP32 against the local server, then replace the simulated sensors and LED with the real parts. [Roadmap](../../projects/7ds/01.D1-Management/03.Plans-Roadmaps/index.md)
 
 [Deliverables](../index.md)
-
-## Design progress
-
-[Design 04 base unit CAD and five interactive UI designs](../../../../../../../docs/DESIGN_PREVIEW.en.md) are available as prototypes with sample data; runtime hardware/services remain unimplemented.

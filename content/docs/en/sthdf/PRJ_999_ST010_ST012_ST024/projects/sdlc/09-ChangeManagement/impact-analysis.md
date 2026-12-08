@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "impact analysis"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal concept 02: mobile plant care, connected sensors and automatic watering; not implemented."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,10 +73,10 @@ locale: "en"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "inprogress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -135,13 +135,18 @@ fm_reserved2: ""
 
 # Change impact
 
-The change adds communications, mobile/backend code, external service capability/cost, photo data handling, pump/driver power, water-level sensing and hydraulic/control verification. Design 04 trades the integrated look for a much shorter print, a larger tank and physical separation of water and electronics. Rebalance team work and update milestones. Do not treat the previous sensor-only effort estimate or hardware list as current.
+| Change | Benefit | Cost |
+|---|---|---|
+| LED reminder → app and automatic watering | The device does the watering | Adds a pump, server, app and safety rules |
+| Integrated planter → base unit | Less printing, bigger tank, water away from electronics, works with any pot | A second object beside the pot, visible hose and cable |
+| IoT platform → own server with MQTT | Full control, instant commands, own accounts | We write and run the backend ourselves |
+| One plant → many pots and sharing | Useful for a household | More screens, access rights and tests |
 
 ## Current design references
 
 - [Current concept](../../../../../../../../docs/CONCEPT.en.md)
 - [Architecture](../../../../../../../../docs/ARCHITECTURE.en.md)
-- [App scope](../../../../../../../../docs/APP_FEATURES.en.md)
+- [App design](../../../../../../../../docs/APP_DESIGN.en.md)
 - [Watering policy](../../../../../../../../docs/WATERING_CONTROL.en.md)
 - [Electronics and parts](../../../../../../../../docs/ELECTRONICS.en.md)
 - [Change record](../../../../../../../../docs/SCOPE_CHANGELOG.en.md)

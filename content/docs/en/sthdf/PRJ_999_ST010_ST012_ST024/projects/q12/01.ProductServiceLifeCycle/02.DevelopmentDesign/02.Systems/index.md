@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "02.Systems"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal student project: concept and documentation; physical verification pending."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,10 +73,10 @@ locale: "en"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-19 14:19"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "inprogress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -135,10 +135,6 @@ fm_reserved2: ""
 
 # 02.Systems
 
-**Status: planning placeholder.** This section is reserved for PlantSignal work in the STHDF structure. No implementation, experiment or personal reflection is claimed here.
-
-## To complete
-
-Record the relevant decision, actual evidence, responsible team member and next step when work starts.
+Base unit (ESP32, sensors, pump), MQTT broker, backend, database and mobile app. Planned: push service and plant-care API. How they connect: [architecture](../../../../../../../../../../docs/ARCHITECTURE.en.md).
 
 [Back](../index.md)

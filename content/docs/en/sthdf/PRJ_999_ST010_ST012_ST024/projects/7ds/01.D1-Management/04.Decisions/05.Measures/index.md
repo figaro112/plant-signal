@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "05.Measures"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal student project: concept and documentation; physical verification pending."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,10 +73,10 @@ locale: "en"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-19 14:19"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "inprogress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -135,10 +135,15 @@ fm_reserved2: ""
 
 # 05.Measures
 
-**Status: planning placeholder.** This section is reserved for PlantSignal work in the STHDF structure. No implementation, experiment or personal reflection is claimed here.
+| What we measure | Value |
+|---|---|
+| Soil sensor in air / in water | ≈ 3090 / ≈ 900 raw |
+| Soil sensor noise | ± 60 raw (about 3 % of the range) |
+| Backend tests | 5 of 5 passed (8 December 2026) |
+| Pump flow (ml per 10 s) | To measure |
+| Delivered dose compared with the requested dose | To measure |
+| Moisture before and after watering in real soil | To measure |
 
-## To complete
-
-Record the relevant decision, actual evidence, responsible team member and next step when work starts.
+Sources: [hardware bench tests](../../../../../../../../../../docs/HARDWARE_BENCH_TESTS.en.md) · [test results](../../../../sdlc/05-Testing/test-results.md).
 
 [Back](../index.md)

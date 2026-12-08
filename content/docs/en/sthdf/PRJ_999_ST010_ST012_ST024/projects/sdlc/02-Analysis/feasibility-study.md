@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "feasibility study"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal concept 02: mobile plant care, connected sensors and automatic watering; not implemented."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,10 +73,10 @@ locale: "en"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "inprogress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -135,13 +135,24 @@ fm_reserved2: ""
 
 # Feasibility study — pending
 
-Build the December prototype with the chosen parts and one pot/plant. Measure the actual tank and sensor before printing; calibrate moisture and pump flow; establish low-water inhibition and check that no water siphons after the pump stops. Prototype one timestamped reading path and one photo-advice request before choosing the complete stack. API capabilities and pricing are not verified for any selected provider because none is selected.
+| Question | Answer |
+|---|---|
+| Can the sensor tell dry from wet? | Yes: ≈ 3090 in air, ≈ 900 in water. Real soil not measured yet |
+| Can the ESP32 switch the pump? | Yes, through the relay from a 3.3 V signal |
+| Is one USB supply enough? | Yes, the ESP32 did not restart when the pump started |
+| Can Wi-Fi be set up without typing it into the code? | Yes, over Bluetooth with a QR code |
+| Can the server handle accounts, settings and device messages? | Yes, tested locally with a fake device |
+| Will water stop when the pump stops? | Not tested yet |
+| Do the printed parts fit? | Not tested yet |
+| Is a photo-advice API good and affordable? | No provider chosen yet |
+
+Measurements: [hardware bench tests](../../../../../../../../docs/HARDWARE_BENCH_TESTS.en.md).
 
 ## Current design references
 
 - [Current concept](../../../../../../../../docs/CONCEPT.en.md)
 - [Architecture](../../../../../../../../docs/ARCHITECTURE.en.md)
-- [App scope](../../../../../../../../docs/APP_FEATURES.en.md)
+- [App design](../../../../../../../../docs/APP_DESIGN.en.md)
 - [Watering policy](../../../../../../../../docs/WATERING_CONTROL.en.md)
 - [Electronics and parts](../../../../../../../../docs/ELECTRONICS.en.md)
 - [Change record](../../../../../../../../docs/SCOPE_CHANGELOG.en.md)

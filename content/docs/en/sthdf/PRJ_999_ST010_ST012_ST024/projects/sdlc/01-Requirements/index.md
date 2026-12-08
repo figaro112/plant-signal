@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "Requirements — proposed MVP"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal concept 02: mobile plant care, connected sensors and automatic watering; not implemented."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,7 +73,7 @@ locale: "en"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
 status: "inprogress"
@@ -133,15 +133,26 @@ fm_reserved1: ""
 fm_reserved2: ""
 ---
 
-# Requirements — concept 02
+# Requirements
 
-Capture plant type, sensor readings, notifications, photos/questions via an external API and automatic watering from a refillable tank. Remove product status LEDs. Separate the confirmed feature list from proposed hardware, frameworks and providers.
+**The system must:**
+
+1. Measure soil moisture and detect an almost empty tank.
+2. Water the plant in one of three modes: automatic, schedule or manual.
+3. Keep working without internet, within its safety limits.
+4. Show readings, history and alerts in a mobile app.
+5. Support several pots in one account and sharing a pot.
+6. Answer a photo and a question through an external plant-care API.
+
+The device has no status LEDs. Temperature is not measured.
+
+[User stories](user-stories.md) · [Non-functional requirements](non-functional.md)
 
 ## Current design references
 
 - [Current concept](../../../../../../../../docs/CONCEPT.en.md)
 - [Architecture](../../../../../../../../docs/ARCHITECTURE.en.md)
-- [App scope](../../../../../../../../docs/APP_FEATURES.en.md)
+- [App design](../../../../../../../../docs/APP_DESIGN.en.md)
 - [Watering policy](../../../../../../../../docs/WATERING_CONTROL.en.md)
 - [Electronics and parts](../../../../../../../../docs/ELECTRONICS.en.md)
 - [Change record](../../../../../../../../docs/SCOPE_CHANGELOG.en.md)

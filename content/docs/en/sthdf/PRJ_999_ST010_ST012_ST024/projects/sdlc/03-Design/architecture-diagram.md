@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "architecture diagram"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal concept 02: mobile plant care, connected sensors and automatic watering; not implemented."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,10 +73,10 @@ locale: "en"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "inprogress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -135,13 +135,17 @@ fm_reserved2: ""
 
 # Architecture — proposed boundaries
 
-Use the linked architecture as the current design input for an EA/system model. Separate mobile, backend, advice/push services, device control and physical water path. Model normal, offline, low-water, fault and restart scenarios. No validated EA model is supplied by this change.
+![PlantSignal components](../../../../../../../../assets/architecture/components.png)
+
+Detailed diagrams: [system architecture](../../../../../../../../assets/architecture/system-architecture.png) · [message flows](../../../../../../../../assets/architecture/message-flows.png). Explanation: [architecture](../../../../../../../../docs/ARCHITECTURE.en.md).
+
+There is no Enterprise Architect model in the repository.
 
 ## Current design references
 
 - [Current concept](../../../../../../../../docs/CONCEPT.en.md)
 - [Architecture](../../../../../../../../docs/ARCHITECTURE.en.md)
-- [App scope](../../../../../../../../docs/APP_FEATURES.en.md)
+- [App design](../../../../../../../../docs/APP_DESIGN.en.md)
 - [Watering policy](../../../../../../../../docs/WATERING_CONTROL.en.md)
 - [Electronics and parts](../../../../../../../../docs/ELECTRONICS.en.md)
 - [Change record](../../../../../../../../docs/SCOPE_CHANGELOG.en.md)

@@ -3,7 +3,7 @@
 //   npm run add-device -- PLANT_4D43F0 abcd2345
 //
 // The firmware prints both values at boot ("PoP" in the Serial Monitor).
-// The device also needs its password in Mosquitto: docs/SERVER_SETUP.en.md, step 6.
+// The device also needs its password in Mosquitto: docs/SERVER_SETUP.en.md, startup guide.
 import { hashSecret } from '../src/auth.js';
 import { db, migrate } from '../src/db.js';
 

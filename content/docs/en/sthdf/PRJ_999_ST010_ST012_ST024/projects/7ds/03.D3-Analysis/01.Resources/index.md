@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "01.Resources"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal student project: concept and documentation; physical verification pending."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,10 +73,10 @@ locale: "en"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-19 14:19"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "inprogress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -135,10 +135,13 @@ fm_reserved2: ""
 
 # 01.Resources
 
-**Status: planning placeholder.** This section is reserved for PlantSignal work in the STHDF structure. No implementation, experiment or personal reflection is claimed here.
-
-## To complete
-
-Record the relevant decision, actual evidence, responsible team member and next step when work starts.
+| Resource | State |
+|---|---|
+| Electronics ([parts list](../../../../../../../../../docs/ELECTRONICS.en.md)) | Delivered and tested separately |
+| Water tank, about 1 L | To choose and measure |
+| 3D printing: about 440 g PETG, 13–21 h, roughly €55–80 at SmartLab Bratislava (estimate) | Not started |
+| Server | Runs locally on a PC; public hosting not chosen |
+| Software | Arduino IDE, Node.js, PostgreSQL, Mosquitto, Docker, Python for CAD |
+| Plant-care API | Provider and cost not chosen |
 
 [Back](../index.md)

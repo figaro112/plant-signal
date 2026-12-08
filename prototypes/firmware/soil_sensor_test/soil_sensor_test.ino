@@ -1,5 +1,5 @@
 // PlantSignal bench test: soil moisture sensor on GPIO34.
-// Calibrated 29 Nov 2026 (see docs/BENCH_TESTS.en.md).
+// Calibrated 29 Nov 2026 (see docs/HARDWARE_BENCH_TESTS.en.md).
 
 const int SOIL_PIN = 34;
 const int DRY = 3090;   // in air

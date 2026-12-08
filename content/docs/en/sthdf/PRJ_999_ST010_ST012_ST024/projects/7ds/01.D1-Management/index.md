@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "01.D1 Management"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal concept 02: mobile plant care, connected sensors and automatic watering; not implemented."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,10 +73,10 @@ locale: "en"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "inprogress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -133,15 +133,21 @@ fm_reserved1: ""
 fm_reserved2: ""
 ---
 
-# D1 — management of concept 02
+# D1 — Management
 
-Reconfirm scope, stack, budget, capacity and roles for the expanded mobile/backend/device/mechanical work. Suggested workstreams are Marek: mechanics/integration; Matuš: device/sensors/pump; Richard: app/backend/API. These are proposals; everyone shares integration and evidence.
+**State on 8 December 2026:** the scope, the hardware and the server technology are decided. Still to decide: mobile framework, plant-care API provider and hosting.
+
+Suggested workstreams: Marek — mechanics and integration; Matuš — device, sensors and pump; Richard — app, backend and API. These are proposals the team has not confirmed; everyone shares integration and evidence.
+
+- [Goals](01.Goals-Expectation/index.md) · [Milestones](02.Plans-Milestones/index.md) · [Roadmap](03.Plans-Roadmaps/index.md)
+- [Strategy](02.Strategy/index.md) · [Decisions](04.Decisions/index.md)
+- [Evidence of work](05.WorkActivitiesEvidence/index.md) · [Reporting](06.Reportings/index.md) · [Publishing](07.Publishing/index.md)
 
 ## Current design references
 
 - [Current concept](../../../../../../../../docs/CONCEPT.en.md)
 - [Architecture](../../../../../../../../docs/ARCHITECTURE.en.md)
-- [App scope](../../../../../../../../docs/APP_FEATURES.en.md)
+- [App design](../../../../../../../../docs/APP_DESIGN.en.md)
 - [Watering policy](../../../../../../../../docs/WATERING_CONTROL.en.md)
 - [Electronics and parts](../../../../../../../../docs/ELECTRONICS.en.md)
 - [Change record](../../../../../../../../docs/SCOPE_CHANGELOG.en.md)

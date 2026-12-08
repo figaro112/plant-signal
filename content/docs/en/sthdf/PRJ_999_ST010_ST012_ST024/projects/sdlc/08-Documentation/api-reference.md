@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "api reference"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal concept 02: mobile plant care, connected sensors and automatic watering; not implemented."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,10 +73,10 @@ locale: "en"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "inprogress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -135,13 +135,19 @@ fm_reserved2: ""
 
 # API boundaries — proposal
 
-Define authenticated telemetry/event upload, plant/profile access, versioned device configuration, notification events, photo upload and care-question requests. External calls go through a backend. Document timestamps, ownership, deduplication, errors and configuration acknowledgment. Endpoint names and provider schemas remain to be specified; this is not an implemented API.
+The API is implemented and runs locally.
+
+- [HTTP API](../../../../../../../../docs/SERVER_SETUP.en.md#http-api): an example call and response for every endpoint
+- [WebSocket](../../../../../../../../docs/SERVER_SETUP.en.md#websocket-live): live updates for the app
+- [MQTT topics](../../../../../../../../docs/SERVER_SETUP.en.md#mqtt-topics): who publishes, who reads, and message examples
+
+The care-assistant endpoint exists but answers "not available yet".
 
 ## Current design references
 
 - [Current concept](../../../../../../../../docs/CONCEPT.en.md)
 - [Architecture](../../../../../../../../docs/ARCHITECTURE.en.md)
-- [App scope](../../../../../../../../docs/APP_FEATURES.en.md)
+- [App design](../../../../../../../../docs/APP_DESIGN.en.md)
 - [Watering policy](../../../../../../../../docs/WATERING_CONTROL.en.md)
 - [Electronics and parts](../../../../../../../../docs/ELECTRONICS.en.md)
 - [Change record](../../../../../../../../docs/SCOPE_CHANGELOG.en.md)

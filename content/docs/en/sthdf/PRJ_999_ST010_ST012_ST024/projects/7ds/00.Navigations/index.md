@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "00.Navigations"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal student project: concept and documentation; physical verification pending."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,10 +73,10 @@ locale: "en"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-19 14:19"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "inprogress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -135,10 +135,15 @@ fm_reserved2: ""
 
 # 00.Navigations
 
-**Status: planning placeholder.** This section is reserved for PlantSignal work in the STHDF structure. No implementation, experiment or personal reflection is claimed here.
+Where to find things:
 
-## To complete
-
-Record the relevant decision, actual evidence, responsible team member and next step when work starts.
+| I want to know | Page |
+|---|---|
+| What the project is | [Concept](../../../../../../../../docs/CONCEPT.en.md) · [Slovak summary](../../../../../../../../docs/PROJECT_BRIEF.sk.md) |
+| What is done | [Project Outcomes](../../../students/project-outcomes/index.md) |
+| How it works | [Architecture](../../../../../../../../docs/ARCHITECTURE.en.md) |
+| How to run it | [Setup instructions](../../sdlc/04-Implementation/setup-instructions.md) |
+| What was tested | [Test results](../../sdlc/05-Testing/test-results.md) |
+| What changed and why | [Scope change record](../../../../../../../../docs/SCOPE_CHANGELOG.en.md) |
 
 [Back](../index.md)

@@ -33,7 +33,7 @@ const uint32_t STATUS_PRINT_MS       = 30UL * 1000;       // Serial Monitor stat
 // ---------------------------------------------------------------------------
 // Pump
 // ---------------------------------------------------------------------------
-// TODO MEASURE: ml pumped in 10 s / 10 (BENCH_TESTS step 4). Dose time = ml / this.
+// TODO MEASURE: ml pumped in 10 s / 10 (HARDWARE_BENCH_TESTS, TEST 4). Dose time = ml / this.
 const float PUMP_ML_PER_S = 5.0f;
 
 // Hard limits: a config outside these is rejected, whatever the app sends.

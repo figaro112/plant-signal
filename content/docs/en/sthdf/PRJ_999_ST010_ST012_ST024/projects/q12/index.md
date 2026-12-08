@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "Q12 — PlantSignal"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal student project: concept and documentation; physical verification pending."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,7 +73,7 @@ locale: "en"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-19 14:19"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
 status: "inprogress"
@@ -141,6 +141,6 @@ The template's product lifecycle perspectives: marketing, development/design, sa
 
 - [01.ProductServiceLifeCycle](01.ProductServiceLifeCycle/index.md)
 
-Current stage: concept. Use actual observations and link evidence as work progresses.
+Development and maintenance are filled in; marketing and sales are not started.
 
 [Project work](../index.md)

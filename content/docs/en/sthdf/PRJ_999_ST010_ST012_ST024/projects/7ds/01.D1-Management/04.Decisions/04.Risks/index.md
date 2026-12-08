@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "04.Risks"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal student project: concept and documentation; physical verification pending."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,10 +73,10 @@ locale: "en"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-19 14:19"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "inprogress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -135,10 +135,15 @@ fm_reserved2: ""
 
 # 04.Risks
 
-**Status: planning placeholder.** This section is reserved for PlantSignal work in the STHDF structure. No implementation, experiment or personal reflection is claimed here.
-
-## To complete
-
-Record the relevant decision, actual evidence, responsible team member and next step when work starts.
+| Risk | What we do about it | State |
+|---|---|---|
+| Broken float-switch wire reads as "water present", pump may run dry | Flip the float and the logic in the firmware ([details](../../../../../../../../../../docs/WATERING_CONTROL.en.md#known-risk-broken-float-switch-wire)) | **Open** |
+| Water keeps flowing after the pump stops (siphon) | Keep the tank level below the hose end, or make a small hole at the hose's highest point | Open, test on the assembly |
+| Too much water | Dose, runtime and daily limits in the firmware | Written, not tested with the pump |
+| Wrong watering threshold | Calibrate in real soil | Open |
+| ESP32 restarts when the pump starts | Capacitor on the 5 V supply | ✅ Did not happen in TEST 4 |
+| Wi-Fi changes and the device is lost | Automatic Bluetooth setup after 5 minutes offline | Written, not tested on the board |
+| Printed parts don't fit | Measure the bought tank and sensor first; print the small cap first | Open |
+| The test device's pairing code is in the Git history | Generate a new code before the server goes public | **Open** |
 
 [Back](../index.md)

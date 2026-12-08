@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "01.Goals Expectation"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal student project: concept and documentation; physical verification pending."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,10 +73,10 @@ locale: "en"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-19 14:19"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "inprogress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -135,10 +135,15 @@ fm_reserved2: ""
 
 # 01.Goals Expectation
 
-**Status: planning placeholder.** This section is reserved for PlantSignal work in the STHDF structure. No implementation, experiment or personal reflection is claimed here.
+**Goal:** a working prototype that waters a plant by itself, so that the owner only refills the tank.
 
-## To complete
+We expect to show:
 
-Record the relevant decision, actual evidence, responsible team member and next step when work starts.
+1. A base unit that gives one measured dose when the soil is dry.
+2. A pump that stays off when the tank is empty or the sensor fails.
+3. Readings and watering history that reach the user.
+4. Settings changed by the user and confirmed by the device.
+
+The photo-based care assistant and push notifications are part of the target, but come after these four.
 
 [Back](../index.md)

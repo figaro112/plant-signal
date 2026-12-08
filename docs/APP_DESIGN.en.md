@@ -1,22 +1,24 @@
-# PlantSignal — physical design 04 and app design 01
+# PlantSignal — mobile app design
 
-**26 November 2026.** The product is a compact printed base unit that stands next to any plant pot: matte ivory shell, forest-green bottom band, sage refill lid and a passive water-level window at the front. A bought tank, the pump and a float switch sit on one side; the electronics sit behind a dividing wall on the other. Only the hose and the soil-sensor cable go to the pot, where a printed sensor cap holds the hose end beside the sensor. There are no product status LEDs.
+**Final design, 7 December 2026.** What the app does, its screens and the rules behind them. It exists as a [clickable HTML prototype](../prototypes/app/index.html) with sample data; the real mobile app is not built yet. The [backend](SERVER_SETUP.en.md) it will use already runs locally.
 
-![Design 04 base unit](../assets/product/base-unit.png)
+## What the app does
 
-| View | Image |
-|---|---|
-| Base unit, closed | [base-unit.png](../assets/product/base-unit.png) |
-| Opened: refill lid, cover with float hanger, shell with tank and electronics bay | [base-unit-opened.png](../assets/product/base-unit-opened.png) |
-| Sensor cap in a pot, with hose and cable | [sensor-cap-on-pot.png](../assets/product/sensor-cap-on-pot.png) |
+1. **Pots:** add pots with a name, species and location, each linked to its base unit.
+2. **Readings:** soil moisture and tank state, with their time.
+3. **Watering:** choose the mode and its settings, *Water now*, see the last and next watering and why a watering was blocked.
+4. **Statistics and history** for each pot.
+5. **Alerts:** refill the tank, dry soil, device offline, sensor fault.
+6. **Care assistant:** send a photo and a question to an external API through the backend.
+7. **Account and sharing:** profile, password, sharing a pot with other people.
 
-All three images are browser renders of the actual GLB files produced by [`models/build_model.py`](../models/build_model.py). Tank, water, pump, float, breadboard, ESP32, relay, pot, soil, sensor, hose and cable are reference objects, not measured parts. [Model guide](../models/README.md) · [Electronics and parts](ELECTRONICS.en.md).
+The base unit has no status LEDs, only a water-level window. The app is where the user sees its state.
 
-## App design 02 — multiple pots (30 November 2026, final update 7 December 2026)
+## Screens
 
-![App design 02](../assets/app/app-screens-v2.png)
+![App screens](../assets/app/app-screens-v2.png)
 
-Design 02 keeps the visual style of design 01 (ivory and forest green, the plant illustration, the cards) but changes the structure from one plant to **many pots**. The bottom tabs are now **Pots · Alerts · Settings**. Care, watering and statistics have moved into each pot's own page.
+The app is built around **many pots**. The bottom tabs are **Pots · Alerts · Settings**; care, watering and statistics are on each pot's own page.
 
 | # | Screen | Preview | What it shows / does |
 |---|---|---|---|
@@ -64,40 +66,32 @@ Water amounts are **estimates** (dose × calibrated pump flow). The float switch
 
 [`prototypes/app/index.html`](../prototypes/app/index.html) (prototype) and [`board.html`](../prototypes/app/board.html) (overview board). Single screens: `index.html?screen=<pots|pot|add|alerts|settings|user|care|edit>&pot=<monstera|basil|pothos>&tab=<overview|watering|stats>&period=<week|month>&step=<1-4>&theme=<dark>&export=1`. The sample data comes from a small 28-day simulation inside the page, so readings, events and statistics agree with each other. Illustrations: [sample-plant.svg](../assets/app/sample-plant.svg), [plant-basil.svg](../assets/app/plant-basil.svg), [plant-pothos.svg](../assets/app/plant-pothos.svg). Exports were made at 390 × 844 (2×), with the board at 1.5×.
 
-### Verification performed (design 02)
+### Checked
 
-- All exported screens and the board rendered in headless Chrome without console errors.
-- Tested: staging a mode change and discarding it; slider updates the next-watering preview; Apply shows *Sending…* then confirmed; switching to Manual opens the confirmation, and *Keep current mode* leaves the mode unchanged. A script listed the interactive elements smaller than 40 px; the controls it found were enlarged.
-- Clicked through: pot card → watering tab → switch to schedule (simulated confirmation) → toggle a day → *Water now* → statistics week/month → add-a-pot flow (scan → Wi-Fi → plant → mode → new pot appears with an empty-statistics state).
-- 7 December 2026: screens 02, 03, 11, 12, 15, 16 and the board were re-exported and screen 20 added, without console errors. Checked that the watering-mode panel opens only on a mode change or a tap on the selected tile and no longer replays its animation when settings inside it change; the skip-above moisture limit updates the next-watering tile; the change-password form rejects short or mismatched passwords.
+All screens and the board were exported without browser errors. Clicked through: changing the watering mode with Apply, Discard and the Manual confirmation, *Water now*, statistics, adding a pot and the change-password form. Nothing was tested on a phone or with the real device.
 
-## App design 01 — first single-plant screens (26 November 2026)
+## Care assistant rules
 
-![Four first screen designs](../assets/app/app-screens-v1.png)
+- The answer is a **suggestion**, not a certain diagnosis. Ask for a clearer photo when needed.
+- Advice never runs the pump or changes settings. The user confirms every change.
+- If the API is down, the app says so and everything else keeps working. Never show an invented or old answer as a new one.
 
-Superseded by design 02; only the combined image above is kept. The single screen PNGs and the single-plant prototype are in Git history (commit `b9cb5dd`).
+## Notification rules
 
-## Interactive 3D model
+- Notify about: refill needed, dry soil (manual mode), device offline, sensor fault, share requests.
+- Push can be delayed or switched off, so every alert is also in the **Alerts** tab.
+- Say "refill needed", never an amount of water left: the float switch knows only *low* or *not low*.
+- A command that failed or is still waiting must not be shown as done.
 
-Open the [model viewer](../prototypes/model/index.html) to rotate the actual GLB files and switch between the closed base unit, the opened base unit with reference parts, and the sensor cap in a pot. Each view has a download link for its GLB.
+## Still open
 
-## Run locally
+- First platform (Android or iOS) and framework (Flutter, React Native or native)
+- Species catalogue
+- Photo/advice API provider, how long photos are kept, cost and usage limits
+- Push notifications (FCM / APNs)
 
-Both prototypes open directly from disk: double-click `prototypes/app/index.html` or `prototypes/model/index.html`. The 3D viewer needs a browser with WebGL.
+## Open the prototype
 
-The viewer is a single bundled script (`prototypes/model/viewer.js`, built from `viewer.src.js` and the Three.js files under `prototypes/vendor/`, MIT license) plus `models-data.js`, which `models/build_model.py` regenerates with the GLB files embedded. No CDN or server is needed. After editing `viewer.src.js`, rebuild the bundle from the repository root:
+Double-click `prototypes/app/index.html`; it needs no server. The 3D model of the base unit and its viewer are described in [models/README.md](../models/README.md).
 
-```sh
-npx esbuild prototypes/model/viewer.src.js --bundle --minify --format=iife --alias:three=./prototypes/vendor/three.module.js --outfile=prototypes/model/viewer.js
-```
-
-Serving the repository over HTTP (`python -m http.server 8765`) also works.
-
-## Verification performed
-
-- `models/build_model.py` ran cleanly and its STL output was byte-identical to the committed STL files; every part is a closed, positive-volume single solid.
-- All three viewer modes loaded and rendered without browser errors, both opened directly from disk (`file://`) and over HTTP.
-- Five 390 × 844 screen designs rendered without browser errors after the illustration change.
-- Earlier checks of app navigation, profile edits, species selection, the watering toggle, refill/advice feedback and the 320 px layout still apply; that logic was not changed.
-
-These checks cover design assets and the local prototypes. Physical fit, printing, water containment, sensors, pump control and mobile/backend integration remain untested.
+[Architecture](ARCHITECTURE.en.md) · [Watering policy](WATERING_CONTROL.en.md) · [Concept](CONCEPT.en.md)

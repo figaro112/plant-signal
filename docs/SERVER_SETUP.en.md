@@ -1,103 +1,26 @@
-# Server setup — local development (Node.js, PostgreSQL, Mosquitto)
+# Server — startup guide, MQTT topics and API examples
 
-**Written 7 December 2026.** This guide sets up the server side from [ARCHITECTURE.en.md](ARCHITECTURE.en.md) on your own PC, first for development. Deploying to a public server (TLS, Caddy, port 8883) is a later step and is only outlined at the end.
+**Updated 8 December 2026.** How to run the server on your PC, and what every MQTT message and API call looks like. The code is in [`server/`](../server/backend/README.md); the design behind it is in [ARCHITECTURE.en.md](ARCHITECTURE.en.md).
 
-**Decided:**
-- Backend in **Node.js 22** (the version in `.nvmrc`), plain JavaScript (ES modules).
-- **One Docker container per service** (`postgres`, `mosquitto`, `backend`), all started from one `docker-compose.yml`.
+| Service | What it is | Address on your PC |
+|---|---|---|
+| `postgres` | PostgreSQL 17 database | `localhost:5432` |
+| `mosquitto` | MQTT broker | port `1883`, open to your network for the ESP32 |
+| `backend` | Node.js 22 + Fastify: HTTP API, WebSocket, MQTT client | <http://localhost:3000> |
 
-**Order of work:** broker and database first → test them by hand → backend running on your PC → ESP32 talks to your PC → backend in a container.
-
----
-
-## 0. Where it goes in the repo
-
-All server code lives in a new top-level folder **`server/`**, not `dev/`: the same folder later runs in production, and `prototypes/` is for throw-away tests. The ESP32 test sketch goes with the other sketches in `prototypes/firmware/`.
-
-```text
-plant-signal/
-├── server/
-│   ├── docker-compose.yml      all services
-│   ├── .env.example            template for secrets (committed)
-│   ├── .env                    your real secrets (NOT committed)
-│   ├── mosquitto/
-│   │   └── config/
-│   │       ├── mosquitto.conf  broker settings (committed)
-│   │       ├── acl             who may use which topic (committed)
-│   │       └── passwd          hashed passwords (NOT committed)
-│   └── backend/
-│       ├── package.json
-│       ├── Dockerfile
-│       ├── .dockerignore
-│       ├── migrations/         database tables
-│       ├── src/                MQTT → database, HTTP API, WebSocket
-│       ├── test/               end-to-end tests
-│       └── scripts/fake-device.js  pretends to be a base unit
-├── prototypes/firmware/mqtt_telemetry_test/mqtt_telemetry_test.ino
-└── docs/SERVER_SETUP.en.md     this guide
-```
+**Contents:** [Startup guide](#startup-guide) · [Connect the ESP32](#connect-the-esp32) · [MQTT topics](#mqtt-topics) · [HTTP API](#http-api) · [WebSocket](#websocket-live) · [Everyday commands](#everyday-commands) · [Troubleshooting](#troubleshooting)
 
 ---
 
-## 1. Install the tools (Windows)
+## Startup guide
 
-1. **Docker Desktop** — <https://www.docker.com/products/docker-desktop/>. Use the WSL 2 backend (the installer's default). Restart, start Docker Desktop, then check in PowerShell:
-   ```powershell
-   docker --version
-   docker compose version
-   ```
-2. **Node.js 22** — the LTS installer from <https://nodejs.org/>, or `nvm-windows` and `nvm install 22`. Check: `node -v` → `v22.x`.
-3. **Git** (you already have it) and **VS Code**.
-4. Optional: **MQTT Explorer** or **MQTTX** — a GUI to watch MQTT messages.
+### First time
 
-You do **not** need to install PostgreSQL or Mosquitto on Windows; they run in Docker. If you already have a local PostgreSQL service running on port 5432, stop it, or change the port in step 6.
+Commands are for PowerShell.
 
----
+**1. Install** [Docker Desktop](https://www.docker.com/products/docker-desktop/) (WSL 2 backend) and [Node.js 22](https://nodejs.org/). PostgreSQL and Mosquitto run in Docker; don't install them.
 
-## 2. Create the folders and protect secrets in Git
-
-In PowerShell, from the repo root:
-
-```powershell
-mkdir server\mosquitto\config, server\db\init, server\backend\src, server\backend\scripts
-mkdir prototypes\firmware\mqtt_telemetry_test
-```
-
-Append to the **end** of the root `.gitignore`. The existing rule `.env.*` would otherwise also hide `.env.example`:
-
-```gitignore
-# Server (docs/SERVER_SETUP.en.md)
-!.env.example
-server/mosquitto/config/passwd
-server/mosquitto/certs/
-```
-
-`node_modules/` and `.env` are already ignored.
-
----
-
-## 3. Secrets: `server/.env.example` and `server/.env`
-
-Create `server/.env.example`:
-
-```dotenv
-# Copy this file to .env and change every value.
-# Use letters and digits only (no @ : / # ?), because some values go into URLs.
-DB_PASSWORD=changeMeDb1
-MQTT_BACKEND_PASSWORD=changeMeBackend1
-
-# Used only when the backend runs directly on your PC (npm run dev).
-# The password here must be the same as DB_PASSWORD.
-DATABASE_URL=postgres://plantsignal:changeMeDb1@localhost:5432/plantsignal
-MQTT_URL=mqtt://localhost:1883
-PORT=3000
-
-# Test device: the fake-device script and the ESP32 test sketch log in with these.
-DEV_DEVICE_ID=PLANT_4D43F0
-DEV_DEVICE_PASSWORD=changeMeDevice1
-```
-
-Then copy it and put real values in the copy:
+**2. Create your secrets file.** Change every password, and use letters and digits only. The password inside `DATABASE_URL` must be the same as `DB_PASSWORD`. Set `DEV_DEVICE_ID` to your base unit's ID, e.g. `PLANT_4D43F0`.
 
 ```powershell
 cd server
@@ -105,479 +28,614 @@ copy .env.example .env
 notepad .env
 ```
 
-Docker Compose reads `server/.env` automatically.
-
----
-
-## 4. Mosquitto configuration
-
-`server/mosquitto/config/mosquitto.conf` (development version — plain port 1883, no TLS yet):
-
-```conf
-listener 1883
-
-allow_anonymous false
-password_file /mosquitto/config/passwd
-acl_file      /mosquitto/config/acl
-
-persistence true
-persistence_location /mosquitto/data/
-log_dest stdout
-```
-
-`server/mosquitto/config/acl` — the same rules as in ARCHITECTURE (`%u` = the username = the device ID):
-
-```conf
-user backend
-topic readwrite plantsignal/#
-
-pattern read  plantsignal/%u/config
-pattern read  plantsignal/%u/cmd
-pattern write plantsignal/%u/telemetry
-pattern write plantsignal/%u/event
-pattern write plantsignal/%u/status
-pattern write plantsignal/%u/config/ack
-```
-
-The `passwd` file is created in step 6, once `docker-compose.yml` exists.
-
----
-
-## 5. Database schema
-
-The tables are in `server/backend/migrations/*.sql`. The backend runs every new file once, in alphabetical order, when it starts; existing data stays. To change the schema, **add a new file** (`003_...sql`). Never edit one that has already run.
-
-There is nothing to do here by hand. The tables appear when the backend starts for the first time (step 8).
-
----
-
-## 6. `server/docker-compose.yml` and first start
-
-```yaml
-name: plantsignal
-
-services:
-  postgres:
-    image: postgres:17
-    environment:
-      POSTGRES_DB: plantsignal
-      POSTGRES_USER: plantsignal
-      POSTGRES_PASSWORD: ${DB_PASSWORD}
-    ports:
-      - "127.0.0.1:5432:5432"        # only this PC can connect
-    volumes:
-      - pgdata:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U plantsignal -d plantsignal"]
-      interval: 5s
-      retries: 10
-    restart: unless-stopped
-
-  mosquitto:
-    image: eclipse-mosquitto:2.1.4-alpine   # pinned: 2.1.x tags exist only with -alpine
-    ports:
-      - "1883:1883"                  # open to your network, so the ESP32 can connect
-    volumes:
-      - ./mosquitto/config:/mosquitto/config
-      - mosquitto-data:/mosquitto/data
-    restart: unless-stopped
-
-  backend:
-    profiles: ["full"]               # started only with --profile full (step 10)
-    build: ./backend
-    environment:
-      DATABASE_URL: postgres://plantsignal:${DB_PASSWORD}@postgres:5432/plantsignal
-      MQTT_URL: mqtt://mosquitto:1883
-      MQTT_BACKEND_PASSWORD: ${MQTT_BACKEND_PASSWORD}
-      PORT: 3000
-    ports:
-      - "127.0.0.1:3000:3000"
-    depends_on:
-      postgres:
-        condition: service_healthy
-      mosquitto:
-        condition: service_started
-    restart: unless-stopped
-
-volumes:
-  pgdata:
-  mosquitto-data:
-```
-
-Inside Docker, the containers reach each other by service name (`postgres`, `mosquitto`). From your PC they are `localhost`.
-
-**Create the Mosquitto password file** (run in `server/`; use the passwords from your `.env`). `-c` creates a new file, so use it **only for the first user**:
+**3. Create the MQTT users** (in `server/`, with the passwords from `.env`). `-c` creates a new file, so use it only for the first user:
 
 ```powershell
 docker compose run --rm --no-deps mosquitto mosquitto_passwd -c -b /mosquitto/config/passwd backend <MQTT_BACKEND_PASSWORD>
-docker compose run --rm --no-deps mosquitto mosquitto_passwd -b /mosquitto/config/passwd PLANT_4D43F0 <DEV_DEVICE_PASSWORD>
-```
-
-Make the file readable for Mosquitto. `mosquitto_passwd` creates it as `root` with mode `0600`, but the broker runs as the user `mosquitto` and would stop at start with *"Unable to open pwfile"* (container status `Restarting (13)`). Run this again after every `mosquitto_passwd` command:
-
-```powershell
+docker compose run --rm --no-deps mosquitto mosquitto_passwd -b /mosquitto/config/passwd <DEV_DEVICE_ID> <DEV_DEVICE_PASSWORD>
 docker compose run --rm --no-deps --entrypoint chmod mosquitto 0644 /mosquitto/config/passwd
 ```
 
-When you add a device later while the broker runs, reload it: `docker compose kill -s SIGHUP mosquitto`.
+Run the last line again after every `mosquitto_passwd` command, otherwise Mosquitto can't read the file. A warning about "world readable permissions" is fine in development.
 
-A warning like *"File /mosquitto/config/passwd has world readable permissions"* is expected on Windows and can be ignored in development.
-
-Start the database and broker (in `server/`):
+**4. Start the database and broker:**
 
 ```powershell
 docker compose up -d
-docker compose ps          # both "running", postgres "healthy"
-docker compose logs mosquitto
+docker compose ps        # both running, postgres "healthy"
 ```
 
-Check the tables (after the first backend start, step 8):
+**5. Install the backend and register the base unit.** The ESP32 prints its pairing code (`PoP`) in the Serial Monitor at boot. Without an ESP32, use any code, e.g. `abcd2345`.
 
 ```powershell
-docker compose exec postgres psql -U plantsignal -d plantsignal -c "\dt"
+cd backend
+npm install
+npm run add-device -- <DEV_DEVICE_ID> <pairing code>
+```
+
+**6. Start the backend.** It creates the database tables by itself.
+
+```powershell
+npm run dev              # "MQTT connected", "HTTP on http://localhost:3000"
+```
+
+**7. Check it.** <http://localhost:3000/health> must show `{"ok":true,"mqtt":true}`. Then start a pretend base unit in a second terminal in `server\backend`:
+
+```powershell
+npm run fake-device
+```
+
+<http://localhost:3000/devices> now shows the device with `"online": true`.
+
+### Every other time
+
+```powershell
+cd server
+docker compose up -d
+cd backend
+npm run dev
+```
+
+### Everything in Docker
+
+Stop `npm run dev` first: two backends keep disconnecting each other. Then, in `server/`:
+
+```powershell
+docker compose --profile full up -d --build
 ```
 
 ---
 
-## 7. Test the broker by hand
+## Connect the ESP32
 
-Terminal 1 — listen as the backend to everything:
+1. Put the PC and the ESP32 on the **same Wi-Fi** (phone hotspot or home router). Some hotspots block devices from seeing each other; then use a router.
+2. Find the PC's address with `ipconfig` → *IPv4 Address*. It can change when you reconnect.
+3. Allow port 1883 in the Windows Firewall, in PowerShell **as administrator**. Remove the rule when you no longer need it.
+   ```powershell
+   New-NetFirewallRule -DisplayName "PlantSignal MQTT dev" -Direction Inbound -Protocol TCP -LocalPort 1883 -Action Allow -Profile Any
+   ```
+4. Put that address and the device's MQTT password into `firmware/plantsignal/secrets.h`, then upload: [firmware README](../firmware/plantsignal/README.md#setup-arduino-ide).
+
+Stop `fake-device` first. It uses the same device ID, so the two would keep disconnecting each other.
+
+---
+
+## MQTT topics
+
+Every topic starts with `plantsignal/<deviceId>/`. All messages go through Mosquitto. The mobile app never uses MQTT.
+
+| Topic | Who publishes | Who reads | When | QoS | Retained |
+|---|---|---|---|---|---|
+| `telemetry` | **ESP32** | **Backend** | Every 5 minutes | 0 | no |
+| `event` | **ESP32** | **Backend** | When something happens | 1 | no |
+| `status` | **ESP32**; **Mosquitto** sends `offline` for it when the connection is lost (Last Will) | **Backend** | On connect and disconnect | 1 | **yes** |
+| `config/ack` | **ESP32** | **Backend** | After receiving settings | 1 | no |
+| `config` | **Backend** | **ESP32** | When settings change; also right after the ESP32 connects | 1 | **yes** |
+| `cmd` | **Backend** | **ESP32** | *Water now*, *Change Wi-Fi* | 1 | no |
+
+*Retained* = Mosquitto keeps the last message and gives it to whoever connects later. A device can use only its own topics ([`acl`](../server/mosquitto/config/acl)).
+
+### `telemetry` — ESP32 → backend
+
+```json
+{ "ts": "2026-12-08T14:55:00Z", "raw": 1886, "moisture": 55, "calibrated": true, "tankOk": true, "rssi": -52, "fw": "0.1.0",
+  "mode": "auto", "cfgVersion": 1796741867, "waterToday": 1, "uptimeS": 86400 }
+```
+
+### `event` — ESP32 → backend
+
+```json
+{ "id": "e-12-4", "ts": "2026-12-08T14:57:46Z", "type": "watered", "ml": 20, "requestedMl": 20, "runtimeS": 4,
+  "cause": "cmd", "cmd": "c-6ff1d93d-08af", "stop": "dose_reached", "cfgVersion": 1796741867 }
+{ "id": "e-12-5", "ts": "2026-12-08T15:10:02Z", "type": "tank_low" }
+{ "id": "e-12-6", "ts": "2026-12-08T15:30:00Z", "type": "blocked", "cause": "schedule", "reason": "tank_low" }
+```
+
+All event types and block reasons: [firmware README](../firmware/plantsignal/README.md#messages).
+
+### `status` — ESP32 (or Mosquitto for it) → backend
+
+Plain text, not JSON: `online` or `offline`.
+
+### `config` — backend → ESP32
+
+```json
+{ "version": 1796741867, "mode": "auto",
+  "auto":     { "waterBelow": 45, "doseMl": 35, "maxPerDay": 2 },
+  "schedule": { "days": [1, 3, 5], "time": "07:30", "doseMl": 40, "skipIfAbove": 70 },
+  "manual":   { "remindBelow": 45 },
+  "limits":   { "maxRuntimeS": 20, "settleMin": 30 },
+  "calib":    { "dry": 3090, "wet": 900 } }
+```
+
+### `config/ack` — ESP32 → backend
+
+```json
+{ "version": 1796741867, "ok": true }
+{ "version": 1796741868, "ok": false, "error": "bad_maxRuntimeS" }
+```
+
+### `cmd` — backend → ESP32
+
+The ESP32 ignores a command after `expiresAt` (2 minutes), and answers with an `event` that has the same id in `cmd`.
+
+```json
+{ "id": "c-6ff1d93d-08af", "type": "water", "ml": 20, "expiresAt": "2026-12-08T14:59:46.562Z" }
+{ "id": "c-4e226028-d871", "type": "reset_wifi", "expiresAt": "2026-12-08T14:59:47.061Z" }
+```
+
+### Watch the messages
+
+In `server/`:
 
 ```powershell
 docker compose exec mosquitto mosquitto_sub -u backend -P <MQTT_BACKEND_PASSWORD> -t "plantsignal/#" -v
 ```
 
-Terminal 2 — publish as the device:
-
-```powershell
-docker compose exec mosquitto mosquitto_pub -u PLANT_4D43F0 -P <DEV_DEVICE_PASSWORD> -t plantsignal/PLANT_4D43F0/telemetry -m hello
-```
-
-Terminal 1 shows `plantsignal/PLANT_4D43F0/telemetry hello`.
-
-**Check the ACL:** publish as `PLANT_4D43F0` to `plantsignal/PLANT_OTHER/telemetry`. Terminal 1 must show **nothing** (Mosquitto drops it without an error). A wrong password must be refused with "not authorised".
-
 ---
 
-## 8. Backend on your PC
+## HTTP API
 
-> **Now:** the backend is built, so don't create the files below. They show how the first version started. The current code and API: [`server/backend/README.md`](../server/backend/README.md). What you need:
->
-> 1. Add `DEV_ENDPOINTS=true` to `server/.env`; without it, the `/devices` pages below don't exist.
-> 2. `cd server\backend`, then `npm install`.
-> 3. `npm run add-device -- PLANT_4D43F0 <pairing code>`. The ESP32 prints the code (`PoP`) in the Serial Monitor at boot.
-> 4. `npm run dev`
+The responses below were recorded from the running backend on 8 December 2026. IDs and tokens are shortened with `…`.
 
-Run the backend directly with Node while you develop (fast restarts with `--watch`); the database and broker stay in Docker.
+- Address: `http://localhost:3000`. Send bodies as `Content-Type: application/json`.
+- Everything except `/health`, register, login and the development endpoints needs `Authorization: Bearer <token>`.
+- `204` means done, with no response body. `202` means sent to the device but **not done yet**; the result comes over the [WebSocket](#websocket-live).
+- Limits for every field: [backend README](../server/backend/README.md#requests).
 
-`server/backend/package.json`:
+A full call in PowerShell:
+
+```powershell
+$login = Invoke-RestMethod http://localhost:3000/auth/login -Method Post -ContentType application/json -Body '{"email":"anna@example.com","password":"password1"}'
+Invoke-RestMethod http://localhost:3000/pots -Headers @{ Authorization = "Bearer $($login.token)" }
+```
+
+Every error has the same form:
 
 ```json
-{
-  "name": "plantsignal-backend",
-  "version": "0.1.0",
-  "private": true,
-  "type": "module",
-  "engines": { "node": ">=22" },
-  "scripts": {
-    "dev": "node --watch --env-file=../.env src/index.js",
-    "start": "node src/index.js",
-    "fake-device": "node --env-file=../.env scripts/fake-device.js"
-  }
-}
+{ "error": "tank_low", "message": "Refill the water tank first." }
 ```
 
-Install the three libraries (this also fills in `dependencies` and creates `package-lock.json` — commit both):
+| Code | Examples of `error` |
+|---|---|
+| `400` | `bad_request`, `bad_range`, `bad_calibration` |
+| `401` | `unauthorized`, `bad_login` |
+| `403` | `owner_only`, `bad_pairing_code`, `bad_password` |
+| `404` | `not_found` (also for a pot you have no access to) |
+| `409` | `already_owned`, `already_yours`, `not_owned`, `already_requested`, `email_taken`, `device_offline`, `not_calibrated`, `tank_low`, `answer_request` |
+| `429` | `too_many_requests` (register, login, password, claim and share request: 10 per minute) |
+| `503` | `advice_unavailable`, `broker_unavailable` |
 
-```powershell
-cd server\backend
-npm install fastify mqtt pg
+### Account
+
+#### `GET /health`
+
+```http
+200 OK
+{ "ok": true, "mqtt": true }
 ```
 
-`server/backend/src/index.js` — the first slice: save what devices send, plus two HTTP endpoints:
+#### `POST /auth/register`
 
-```js
-import Fastify from 'fastify';
-import mqtt from 'mqtt';
-import pg from 'pg';
+```http
+POST /auth/register
+{ "username": "Anna", "email": "anna@example.com", "password": "password1" }
 
-const db = new pg.Pool({ connectionString: process.env.DATABASE_URL });
-
-// ---------- MQTT: device → database ----------
-const broker = mqtt.connect(process.env.MQTT_URL, {
-  username: 'backend',
-  password: process.env.MQTT_BACKEND_PASSWORD,
-  clientId: 'plantsignal-backend',
-});
-
-broker.on('connect', () => {
-  console.log('MQTT connected');
-  broker.subscribe(
-    ['plantsignal/+/telemetry', 'plantsignal/+/event', 'plantsignal/+/status'],
-    { qos: 1 },
-  );
-});
-broker.on('error', (err) => console.error('MQTT error:', err.message));
-
-broker.on('message', async (topic, payload) => {
-  const [, deviceId, kind] = topic.split('/');
-  const text = payload.toString();
-  try {
-    if (kind === 'status') {
-      await db.query(
-        'UPDATE device SET online = $2, last_seen = now() WHERE id = $1',
-        [deviceId, text === 'online'],
-      );
-    } else if (kind === 'telemetry') {
-      const m = JSON.parse(text);
-      await db.query(
-        `INSERT INTO reading (device_id, ts, raw, moisture, tank_ok, rssi)
-         VALUES ($1, COALESCE($2::timestamptz, now()), $3, $4, $5, $6)`,
-        [deviceId, m.ts ?? null, m.raw ?? null, m.moisture ?? null, m.tankOk ?? null, m.rssi ?? null],
-      );
-      await db.query(
-        'UPDATE device SET last_seen = now(), firmware_version = COALESCE($2, firmware_version) WHERE id = $1',
-        [deviceId, m.fw ?? null],
-      );
-    } else if (kind === 'event') {
-      const e = JSON.parse(text);
-      await db.query(
-        `INSERT INTO watering_event (id, device_id, ts, type, cause, ml, reason, payload)
-         VALUES ($1, $2, COALESCE($3::timestamptz, now()), $4, $5, $6, $7, $8)
-         ON CONFLICT (id) DO NOTHING`,
-        [e.id, deviceId, e.ts ?? null, e.type, e.cause ?? null, e.ml ?? null, e.reason ?? null, e],
-      );
-    }
-    console.log(topic, text);
-  } catch (err) {
-    console.error(`Could not handle ${topic}: ${err.message}`);
-  }
-});
-
-// ---------- HTTP API for the app ----------
-const app = Fastify({ routerOptions: { ignoreTrailingSlash: true } });  // /devices and /devices/ both work
-
-app.get('/health', async () => {
-  await db.query('SELECT 1');
-  return { ok: true, mqtt: broker.connected };
-});
-
-app.get('/devices', async () => {
-  const { rows } = await db.query(
-    'SELECT id, online, last_seen, firmware_version FROM device ORDER BY id',
-  );
-  return rows;
-});
-
-app.get('/devices/:id/readings', async (req) => {
-  const { rows } = await db.query(
-    `SELECT ts, raw, moisture, tank_ok, rssi FROM reading
-     WHERE device_id = $1 ORDER BY ts DESC LIMIT 50`,
-    [req.params.id],
-  );
-  return rows;
-});
-
-const port = Number(process.env.PORT ?? 3000);
-await app.listen({ host: '0.0.0.0', port });
-console.log(`HTTP on http://localhost:${port}`);
+201 Created
+{ "token": "9H-QD8qp…", "expiresAt": "2027-03-08T14:57:44.774Z",
+  "user": { "id": "640a04f1-…", "username": "Anna", "email": "anna@example.com" } }
 ```
 
-`server/backend/scripts/fake-device.js` — a pretend base unit, so you can test without hardware:
+#### `POST /auth/login`
 
-```js
-import mqtt from 'mqtt';
+```http
+POST /auth/login
+{ "email": "anna@example.com", "password": "password1" }
 
-const id = process.env.DEV_DEVICE_ID;
-const t = (name) => `plantsignal/${id}/${name}`;
-
-const c = mqtt.connect(process.env.MQTT_URL, {
-  username: id,
-  password: process.env.DEV_DEVICE_PASSWORD,
-  clientId: id,
-  will: { topic: t('status'), payload: 'offline', qos: 1, retain: true },
-});
-
-c.on('connect', () => {
-  console.log(`connected as ${id}`);
-  c.publish(t('status'), 'online', { qos: 1, retain: true });
-  const send = () => {
-    const msg = {
-      ts: new Date().toISOString(),
-      raw: 2000 + Math.round(Math.random() * 400),
-      moisture: 30 + Math.round(Math.random() * 20),
-      tankOk: true,
-      rssi: -50,
-      fw: 'fake-0.1',
-    };
-    c.publish(t('telemetry'), JSON.stringify(msg));
-    console.log('sent', msg);
-  };
-  send();
-  setInterval(send, 5000);
-});
-c.on('error', (err) => { console.error(err.message); process.exit(1); });
+200 OK
+{ "token": "XE15C5fP…", "expiresAt": "2027-03-08T14:57:44.908Z",
+  "user": { "id": "640a04f1-…", "username": "Anna", "email": "anna@example.com" } }
 ```
 
-Run it (two terminals in `server\backend`):
+#### `POST /auth/logout`
 
-```powershell
-npm run dev            # terminal 1: backend → "MQTT connected", "HTTP on ..."
-npm run fake-device    # terminal 2: a reading every 5 s
+```http
+POST /auth/logout
+
+204 No Content
 ```
 
-Check:
-- the backend terminal prints each message;
-- <http://localhost:3000/health> → `{"ok":true,"mqtt":true}`;
-- <http://localhost:3000/devices> → `PLANT_4D43F0` with `online: true`;
-- <http://localhost:3000/devices/PLANT_4D43F0/readings> → a list of readings;
-- stop the fake device with Ctrl+C: about 1–2 minutes later the backend prints `status offline` (Last Will), and `device.online` becomes `false`.
+#### `GET /me`
+
+```http
+GET /me
+
+200 OK
+{ "id": "640a04f1-…", "username": "Anna", "email": "anna@example.com" }
+```
+
+#### `PUT /me`
+
+```http
+PUT /me
+{ "username": "Anna N.", "email": "anna@example.com" }
+
+200 OK
+{ "id": "640a04f1-…", "username": "Anna N.", "email": "anna@example.com" }
+```
+
+#### `POST /me/password`
+
+Signs out all other phones.
+
+```http
+POST /me/password
+{ "currentPassword": "password1", "newPassword": "password2" }
+
+204 No Content
+```
+
+### Pots
+
+#### `POST /devices/claim`
+
+Add a pot. `pop` is the pairing code from the QR sticker.
+
+```http
+POST /devices/claim
+{ "deviceId": "PLANT_AAAAAA", "pop": "abcd2345", "name": "Basil",
+  "species": "Ocimum basilicum", "location": "Kitchen", "mode": "manual" }
+
+201 Created
+(the new pot, same form as one item of GET /pots)
+```
+
+If the base unit belongs to someone else:
+
+```http
+409 Conflict
+{ "error": "already_owned", "message": "This pot already has an owner." }
+```
+
+#### `GET /pots`
+
+```http
+GET /pots
+
+200 OK
+[ {
+  "id": "498901e4-…", "name": "Basil", "species": "Ocimum basilicum", "location": "Balcony",
+  "role": "owner",
+  "goodRange": { "min": 45, "max": 70 },
+  "calibration": { "dry": 3090, "wet": 900 },
+  "device": { "id": "PLANT_AAAAAA", "online": true, "lastSeen": "2026-12-08T14:57:45.909Z", "firmware": "0.1.0" },
+  "reading": { "ts": "2026-12-08T14:57:45.904Z", "raw": 1886, "moisture": 55, "tankOk": true, "rssi": -52 },
+  "config": {
+    "mode": "auto",
+    "auto": { "waterBelow": 45, "doseMl": 35, "maxPerDay": 2 },
+    "schedule": { "days": [1, 3, 5], "time": "07:30", "doseMl": 40, "skipIfAbove": 70 },
+    "manual": { "remindBelow": 45 },
+    "limits": { "maxRuntimeS": 20, "settleMin": 30 },
+    "version": 1796741867, "status": "confirmed", "error": null
+  },
+  "lastWatering": { "ts": "2026-12-08T14:57:46.572Z", "ml": 20, "cause": "cmd" },
+  "nextWatering": { "type": "unknown", "reason": "not_enough_data" },
+  "waterWeekMl": 20,
+  "openAlerts": 0
+} ]
+```
+
+- `config.status`: `pending`, `confirmed` or `rejected` by the device.
+- `nextWatering.type`: `manual`, `schedule` (with `date`, `time`), `estimate` (with `at`), `paused` or `unknown` (with `reason`).
+- `calibration`, `reading` and `lastWatering` are `null` until they exist.
+
+#### `GET /pots/{id}`
+
+One pot: the same fields as above, plus the last 2 days for the chart.
+
+```http
+GET /pots/498901e4-…
+
+200 OK
+{ "id": "498901e4-…", "name": "Basil", …,
+  "history": {
+    "moisture":  [ { "ts": "2026-12-08T14:30:00.000Z", "moisture": 55 } ],
+    "waterings": [ { "ts": "2026-12-08T14:57:46.572Z", "ml": 20, "cause": "cmd" } ]
+  } }
+```
+
+#### `PUT /pots/{id}`
+
+Owner only. Fields you leave out keep their values.
+
+```http
+PUT /pots/498901e4-…
+{ "location": "Balcony", "calibration": { "dry": 3090, "wet": 900 } }
+
+200 OK
+(the changed pot, same form as one item of GET /pots)
+```
+
+#### `DELETE /pots/{id}`
+
+Owner only. Deletes the history and frees the base unit for a new owner.
+
+```http
+DELETE /pots/498901e4-…
+
+204 No Content
+```
+
+### Watering
+
+#### `PUT /pots/{id}/config`
+
+Sections you leave out keep their values. The device's answer comes over the WebSocket as `config`.
+
+```http
+PUT /pots/498901e4-…/config
+{ "mode": "auto", "auto": { "waterBelow": 45, "doseMl": 35, "maxPerDay": 2 } }
+
+202 Accepted
+{ "version": 1796741867, "status": "pending" }
+```
+
+#### `POST /pots/{id}/water`
+
+*Water now.* `ml` is optional. The result comes over the WebSocket as an `event` with the same id in `cmd`.
+
+```http
+POST /pots/498901e4-…/water
+{ "ml": 20 }
+
+202 Accepted
+{ "commandId": "c-6ff1d93d-08af", "expiresAt": "2026-12-08T14:59:46.562Z" }
+```
+
+With an empty tank:
+
+```http
+409 Conflict
+{ "error": "tank_low", "message": "Refill the water tank first." }
+```
+
+#### `POST /pots/{id}/reset-wifi`
+
+Owner only. The base unit starts Bluetooth setup.
+
+```http
+POST /pots/498901e4-…/reset-wifi
+
+202 Accepted
+{ "commandId": "c-4e226028-d871", "expiresAt": "2026-12-08T14:59:47.061Z" }
+```
+
+#### `GET /pots/{id}/stats?period=week`
+
+`period` is `week` or `month`. `perDay` has one item for each day.
+
+```http
+GET /pots/498901e4-…/stats?period=week
+
+200 OK
+{ "period": "week", "waterMl": 20, "waterings": 1, "blocked": 0, "avgHoursBetween": null, "avgMoisture": 55,
+  "perDay": [ …, { "date": "2026-12-07", "ml": 0, "waterings": 0 }, { "date": "2026-12-08", "ml": 20, "waterings": 1 } ],
+  "moisture": [ { "ts": "2026-12-08T12:00:00.000Z", "moisture": 55 } ] }
+```
+
+#### `GET /pots/{id}/events`
+
+Newest first, 50 at a time. For the next page add `?before=<id of the last event>`.
+
+```http
+GET /pots/498901e4-…/events
+
+200 OK
+[ { "id": 1, "ts": "2026-12-08T14:57:46.572Z", "type": "watered", "cause": "cmd", "ml": 20, "reason": null,
+    "payload": { "id": "e-12-6ff", "type": "watered", "ml": 20, "cmd": "c-6ff1d93d-08af", "stop": "dose_reached", … } } ]
+```
+
+`payload` is the whole original MQTT message.
+
+#### `POST /pots/{id}/advice`
+
+Care assistant. Not built yet.
+
+```http
+POST /pots/498901e4-…/advice
+
+503 Service Unavailable
+{ "error": "advice_unavailable", "message": "The care assistant is not available yet." }
+```
+
+### Sharing
+
+#### `POST /devices/{deviceId}/share-requests`
+
+Ask the owner for access. `message` is optional.
+
+```http
+POST /devices/PLANT_AAAAAA/share-requests
+{ "pop": "abcd2345", "message": "Can I help with watering?" }
+
+201 Created
+{ "id": "515ebd41-…", "status": "pending", "expiresAt": "2026-12-15T14:57:47.193Z" }
+```
+
+#### `GET /share-requests`
+
+Requests I have sent.
+
+```http
+GET /share-requests
+
+200 OK
+[ { "id": "515ebd41-…", "deviceId": "PLANT_AAAAAA", "status": "pending",
+    "createdAt": "2026-12-08T14:57:47.193Z", "expiresAt": "2026-12-15T14:57:47.193Z" } ]
+```
+
+#### `DELETE /share-requests/{id}`
+
+Cancel my request.
+
+```http
+DELETE /share-requests/515ebd41-…
+
+204 No Content
+```
+
+#### `POST /share-requests/{id}/approve`
+
+Owner only.
+
+```http
+POST /share-requests/591cefff-…/approve
+
+204 No Content
+```
+
+#### `POST /share-requests/{id}/decline`
+
+Owner only.
+
+```http
+POST /share-requests/a2548506-…/decline
+
+204 No Content
+```
+
+#### `GET /pots/{id}/members`
+
+Owner only.
+
+```http
+GET /pots/498901e4-…/members
+
+200 OK
+[ { "id": "640a04f1-…", "username": "Anna N.", "email": "anna@example.com", "role": "owner",  "addedAt": "2026-12-08T14:57:45.135Z" },
+  { "id": "0871b11f-…", "username": "Boris",   "email": "boris@example.com", "role": "shared", "addedAt": "2026-12-08T14:57:47.385Z" } ]
+```
+
+#### `DELETE /pots/{id}/members/{userId}`
+
+Owner only. Removes a person's shared access.
+
+```http
+DELETE /pots/498901e4-…/members/0871b11f-…
+
+204 No Content
+```
+
+### Alerts
+
+#### `GET /alerts`
+
+`alerts` need action; `activity` is the recent history of all my pots. Alert types: `tank_low`, `offline`, `dry`, `fault`, `share_request`.
+
+```http
+GET /alerts
+
+200 OK
+{ "alerts": [ { "id": "7dbfa861-…", "potId": "498901e4-…", "potName": "Basil", "type": "share_request",
+                "data": { "requestId": "515ebd41-…", "username": "Boris", "email": "boris@example.com", "message": "Can I help with watering?" },
+                "createdAt": "2026-12-08T14:57:47.195Z" } ],
+  "activity": [ { "potId": "498901e4-…", "potName": "Basil", "id": 1, "ts": "2026-12-08T14:57:46.572Z",
+                  "type": "watered", "cause": "cmd", "ml": 20, "reason": null } ] }
+```
+
+#### `POST /alerts/{id}/resolve`
+
+Share requests can't be resolved here; approve or decline them.
+
+```http
+POST /alerts/7831655e-…/resolve
+
+204 No Content
+```
+
+### Development only
+
+These work without sign-in, and only with `DEV_ENDPOINTS=true` in `server/.env`. **Never turn this on on a public server.** `GET /test` also opens a local [test page](../server/backend/README.md#test-page), if you have the file.
+
+#### `GET /devices`
+
+```http
+GET /devices
+
+200 OK
+[ { "id": "PLANT_AAAAAA", "online": true, "last_seen": "2026-12-08T14:57:45.909Z", "firmware_version": "0.1.0" } ]
+```
+
+#### `GET /devices/{id}/readings`
+
+The last 50 readings.
+
+```http
+GET /devices/PLANT_AAAAAA/readings
+
+200 OK
+[ { "ts": "2026-12-08T14:57:45.904Z", "raw": 1886, "moisture": 55, "tank_ok": true, "rssi": -52 } ]
+```
 
 ---
 
-## 9. The real ESP32 talks to your PC
+## WebSocket `/live`
 
-1. **Same network.** The ESP32 and the PC must be on the same Wi-Fi. In the bench test the ESP32 uses the phone hotspot, so connect the PC to the same hotspot. (Some hotspots block devices from seeing each other; then use a home router.)
-2. **Your PC's IP:** `ipconfig` → "IPv4 Address" of the Wi-Fi adapter, e.g. `192.168.43.20`. It can change when you reconnect.
-3. **Windows Firewall:** allow port 1883 in PowerShell **as administrator**. Hotspots are often classified as a "Public" network, hence `-Profile Any`. Remove the rule when you no longer need it.
-   ```powershell
-   New-NetFirewallRule -DisplayName "PlantSignal MQTT dev" -Direction Inbound -Protocol TCP -LocalPort 1883 -Action Allow -Profile Any
-   ```
-4. **Arduino IDE:** Library Manager → install **PubSubClient** (Nick O'Leary).
-5. Create `prototypes/firmware/mqtt_telemetry_test/mqtt_telemetry_test.ino`. It joins the Wi-Fi already saved on the board by the BLE provisioning test. Keep the placeholders in Git and type your real values only locally:
+Connect to `ws://localhost:3000/live` and send the token within 10 seconds:
 
-```cpp
-#include <WiFi.h>
-#include <PubSubClient.h>
-
-const char* MQTT_HOST = "192.168.43.20";   // your PC's IPv4 from ipconfig
-const char* DEVICE_ID = "PLANT_4D43F0";
-const char* MQTT_PASS = "change-me";       // DEV_DEVICE_PASSWORD from server/.env
-
-WiFiClient net;
-PubSubClient mqtt(net);
-unsigned long lastSend = 0;
-
-String topic(const char* name) { return String("plantsignal/") + DEVICE_ID + "/" + name; }
-
-void connectMqtt() {
-  while (!mqtt.connected()) {
-    Serial.print("MQTT connecting... ");
-    // Last Will: the broker publishes "offline" (retained) if we disappear
-    if (mqtt.connect(DEVICE_ID, DEVICE_ID, MQTT_PASS, topic("status").c_str(), 1, true, "offline")) {
-      mqtt.publish(topic("status").c_str(), "online", true);
-      Serial.println("ok");
-    } else {
-      Serial.printf("failed, rc=%d\n", mqtt.state());   // 5 = wrong user/password
-      delay(3000);
-    }
-  }
-}
-
-void setup() {
-  Serial.begin(115200);
-  WiFi.mode(WIFI_STA);
-  WiFi.begin();                     // Wi-Fi saved by the provisioning test
-  // WiFi.begin("ssid", "password"); // or type it here (don't commit)
-  while (WiFi.status() != WL_CONNECTED) { delay(500); Serial.print("."); }
-  Serial.printf("\nWi-Fi OK, IP %s\n", WiFi.localIP().toString().c_str());
-  mqtt.setServer(MQTT_HOST, 1883);
-  mqtt.setBufferSize(512);          // default 256 B is too small for later messages
-}
-
-void loop() {
-  connectMqtt();
-  mqtt.loop();
-  if (millis() - lastSend > 10000) {   // every 10 s for testing (5 min in the real firmware)
-    lastSend = millis();
-    char msg[128];
-    snprintf(msg, sizeof msg, "{\"raw\":%d,\"rssi\":%d,\"fw\":\"mqtt-test-0.1\"}",
-             analogRead(34), WiFi.RSSI());
-    mqtt.publish(topic("telemetry").c_str(), msg);
-    Serial.println(msg);
-  }
-}
+```json
+{ "type": "auth", "token": "XE15C5fP…" }
 ```
 
-Use the same partition scheme as the BLE test only if you combine the two sketches; this one alone fits the default.
+The server answers `{"type":"ready"}` and then sends messages like these:
 
-Expected: Serial Monitor prints `MQTT connecting... ok` and a JSON line every 10 s; the backend prints the same messages; `/devices/PLANT_4D43F0/readings` shows real `raw` values. Unplug the ESP32 → `offline` after about 1–2 minutes. Write the results in [BENCH_TESTS.en.md](BENCH_TESTS.en.md) as the next step.
+```json
+{ "type": "reading", "ts": "2026-12-08T14:57:45.904Z", "raw": 1886, "moisture": 55, "tankOk": true, "rssi": -52, "potId": "498901e4-…" }
+{ "type": "status", "online": false, "potId": "498901e4-…" }
+{ "type": "config_pending", "version": 1796741867, "potId": "498901e4-…" }
+{ "type": "config", "version": 1796741867, "ok": true, "potId": "498901e4-…" }
+{ "type": "event", "event": { "type": "watered", "ml": 20, "cmd": "c-6ff1d93d-08af", "…": "…" }, "potId": "498901e4-…" }
+{ "type": "alert", "potId": "498901e4-…", "alert": { "id": "7831655e-…", "type": "tank_low", "data": {}, "createdAt": "2026-12-08T14:57:47.444Z" } }
+{ "type": "alert_resolved", "alertId": "7831655e-…", "potId": "498901e4-…" }
+{ "type": "share_request", "requestId": "515ebd41-…", "status": "approved" }
+{ "type": "pot_removed", "potId": "498901e4-…" }
+```
 
 ---
 
-## 10. Backend in its own container
+## Everyday commands
 
-`server/backend/Dockerfile`:
-
-```dockerfile
-FROM node:22-alpine
-WORKDIR /app
-COPY package*.json ./
-RUN npm ci --omit=dev
-COPY src ./src
-USER node
-CMD ["node", "src/index.js"]
-```
-
-`server/backend/.dockerignore`:
-
-```text
-node_modules
-npm-debug.log
-```
-
-Stop `npm run dev` first (two backends with the same MQTT client ID keep disconnecting each other), then in `server/`:
-
-```powershell
-docker compose --profile full up -d --build
-docker compose logs -f backend
-```
-
-Check <http://localhost:3000/health> again. From now on you can choose: everything in Docker, or database + broker in Docker and the backend with `npm run dev`.
-
----
-
-## 11. Everyday commands (in `server/`)
+In `server/`:
 
 | Command | What it does |
 |---|---|
 | `docker compose up -d` | Start database + broker |
-| `docker compose --profile full up -d --build` | Start everything, rebuild the backend |
 | `docker compose ps` | What is running |
-| `docker compose logs -f mosquitto` | Follow broker logs (also `backend`, `postgres`) |
+| `docker compose logs -f mosquitto` | Follow the logs (also `backend`, `postgres`) |
 | `docker compose stop` | Stop, keep data |
-| `docker compose --profile full down` | Remove containers, the backend included; keep data |
-| `docker compose down` | The same, but the backend container keeps running without a database and broker |
-| `docker compose down -v` | Remove containers **and all data** (accounts and pots too) |
+| `docker compose --profile full down` | Remove the containers, keep data |
+| `docker compose down -v` | Remove the containers **and all data** (accounts and pots too) |
 | `docker compose exec postgres psql -U plantsignal -d plantsignal` | SQL console |
-| `docker compose kill -s SIGHUP mosquitto` | Reload passwords/ACL after adding a device |
+| `docker compose kill -s SIGHUP mosquitto` | Reload MQTT users after adding a device |
+
+Backend commands and tests: [backend README](../server/backend/README.md#commands). To change the database, add a new file in `server/backend/migrations/`; never edit one that has already run.
 
 ## Troubleshooting
 
 | Problem | Cause / fix |
 |---|---|
-| `port is already allocated` on 5432 | A local PostgreSQL is running. Stop it, or map `"127.0.0.1:5433:5432"` and use port 5433 in `DATABASE_URL`. |
-| Mosquitto `Restarting (13)`, log says `Unable to open pwfile` | The `passwd` file is missing, in the wrong folder, or not readable — run the `chmod 0644` command from step 6. |
-| `Connection refused: Not authorized` | Wrong username/password, or the user is missing from `passwd` — reload after adding. |
-| Messages from a device never arrive | ACL: the topic must start with `plantsignal/<its own username>/`. |
-| ESP32 `rc=-2` | It can't reach the PC: wrong IP, different network, firewall, or hotspot client isolation. |
-| Backend: `password authentication failed` | `DB_PASSWORD` was changed after the database was created. The password is set only on first start: `docker compose down -v`. |
-| Schema change not applied | Migrations run when the backend starts: restart it. A file that has already run is never run again, so add a new one. |
-| Backend: `relation "device" does not exist` | The migrations did not run. Look for an error at the start of the backend log. |
-| `\dt` → *Did not find any relations* | The backend has not started yet. It creates the tables. |
+| `port is already allocated` on 5432 | A local PostgreSQL is running. Stop it, or map `"127.0.0.1:5433:5432"` and use port 5433 in `DATABASE_URL` |
+| Mosquitto `Restarting (13)`, `Unable to open pwfile` | `passwd` is missing or not readable. Run the `chmod 0644` command from step 3 |
+| `Not authorized` | Wrong username or password, or the user is missing from `passwd`. Reload after adding |
+| `Unknown device PLANT_…` in the backend log | Register it with `npm run add-device` |
+| `/devices` answers `404` | `DEV_ENDPOINTS=true` is missing in `server/.env`. Restart the backend |
+| Messages from a device never arrive | The topic must start with `plantsignal/<its own username>/` |
+| The ESP32 can't connect to MQTT | Wrong IP, different Wi-Fi, firewall, or the hotspot separates devices |
+| `password authentication failed` | `DB_PASSWORD` was changed after the database was created. Change it back, or delete all data with `docker compose down -v` |
+| `relation "device" does not exist` | The migrations did not run. Look for an error at the start of the backend log |
 
----
+## Later: public server
 
-## 12. Later: production server (outline)
+Planned: a VPS with a domain name, Mosquitto with TLS on 8883 (1883 closed), Caddy with HTTPS on 443, and a daily database backup. Details: [ARCHITECTURE → Deployment](ARCHITECTURE.en.md#deployment).
 
-When the local setup works, the same `server/` folder goes onto a VPS with a domain name:
-
-- add a `docker-compose.prod.yml` override: Mosquitto publishes **8883** with TLS (listener 8883 + certificates) and **stops publishing 1883**; the backend and Postgres publish no ports;
-- add a **Caddy** container for HTTPS on 443 in front of the backend;
-- Let's Encrypt certificate for the domain; Mosquitto must reload when it renews; the firmware switches to `WiFiClientSecure` with the ISRG Root X1 CA;
-- firewall: only 443 and 8883 open;
-- daily `pg_dump` backup.
-
-These steps are described in [ARCHITECTURE.en.md → Mosquitto setup](ARCHITECTURE.en.md#mosquitto-setup) and [Deployment](ARCHITECTURE.en.md#deployment).
-
-[Architecture](ARCHITECTURE.en.md) · [Bench tests](BENCH_TESTS.en.md) · [Electronics](ELECTRONICS.en.md)
+[Architecture](ARCHITECTURE.en.md) · [Backend](../server/backend/README.md) · [Firmware](../firmware/plantsignal/README.md) · [Hardware bench tests](HARDWARE_BENCH_TESTS.en.md)

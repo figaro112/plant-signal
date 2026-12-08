@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "05.D5 Implementation"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal concept 02: mobile plant care, connected sensors and automatic watering; not implemented."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,10 +73,10 @@ locale: "en"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "inprogress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -135,13 +135,22 @@ fm_reserved2: ""
 
 # D5 — implementation pending
 
-Implement in small verified stages: sensor/plant data, local dosing with limits, app/backend history and alerts, external photo advice, then complete integration. No runtime feature has been implemented by the documentation update.
+| Part | State on 8 December 2026 |
+|---|---|
+| Electronics on the breadboard | Each part works separately |
+| Firmware | Written, with simulated sensors and an LED instead of the pump; not yet run on the board |
+| Backend, database, MQTT broker | Run locally; tests pass |
+| Printed base unit | CAD ready, not printed |
+| Mobile app | Clickable design only |
+| Push notifications, care assistant | Not built |
+
+Details: [SDLC implementation](../../sdlc/04-Implementation/index.md).
 
 ## Current design references
 
 - [Current concept](../../../../../../../../docs/CONCEPT.en.md)
 - [Architecture](../../../../../../../../docs/ARCHITECTURE.en.md)
-- [App scope](../../../../../../../../docs/APP_FEATURES.en.md)
+- [App design](../../../../../../../../docs/APP_DESIGN.en.md)
 - [Watering policy](../../../../../../../../docs/WATERING_CONTROL.en.md)
 - [Electronics and parts](../../../../../../../../docs/ELECTRONICS.en.md)
 - [Change record](../../../../../../../../docs/SCOPE_CHANGELOG.en.md)

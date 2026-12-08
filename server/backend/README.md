@@ -1,6 +1,6 @@
 # PlantSignal backend
 
-Node.js 22, Fastify, PostgreSQL, MQTT. First setup: [SERVER_SETUP](../../docs/SERVER_SETUP.en.md). List of endpoints and the app screens that use them: [ARCHITECTURE](../../docs/ARCHITECTURE.en.md#app--backend-api).
+Node.js 22, Fastify, PostgreSQL, MQTT. First setup, and an example call and response for every endpoint: [SERVER_SETUP](../../docs/SERVER_SETUP.en.md). List of endpoints and the app screens that use them: [ARCHITECTURE](../../docs/ARCHITECTURE.en.md#app--backend-api).
 
 **Not built yet, only prepared:**
 

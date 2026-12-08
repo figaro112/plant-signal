@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "Required deliverables"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal student project: concept and documentation; physical verification pending."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,7 +73,7 @@ locale: "en"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-19 14:19"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
 status: "inprogress"
@@ -135,18 +135,18 @@ fm_reserved2: ""
 
 # Required deliverables
 
-This is the team's seven-section overview. It does not replace individual submissions or roster records if the teacher requests separate student repositories.
+This is the team's overview of the seven sections. It does not replace individual submissions if the teacher asks for them.
 
-| # | Section | Current evidence / state |
+| # | Section | State |
 |---|---|---|
 | 01 | [About Me](about-me/index.md) | Team identified; individual profiles pending |
 | 02 | [Knowledge Contribution](knowledge-contribution/index.md) | Two local KNIFE drafts |
-| 03 | [Project Summary](project-summary/index.md) | Concept prepared; review pending |
-| 04 | [Project Outcomes](project-outcomes/index.md) | Digital concept available; hardware pending |
-| 05 | [Pitch Presentation](pitch-presentation/index.md) | Draft outline |
+| 03 | [Project Summary](project-summary/index.md) | Updated 8 December 2026 |
+| 04 | [Project Outcomes](project-outcomes/index.md) | Tested hardware parts, firmware, backend, CAD and app design |
+| 05 | [Pitch Presentation](pitch-presentation/index.md) | Outline, no slides |
 | 06 | [Final Presentation](final-presentation/index.md) | Not started |
 | 07 | [Reflexia / Reflection](reflexia/index.md) | Not started |
 
-The concept and CAD files are actual digital outputs. A working sensor, printed assembly, completed presentation, measured soil results and individual reflections are not available yet.
+Still missing: an assembled device, automatic watering with the real pump, the mobile app, the presentations and the personal texts.
 
 [Project dashboard](../index.md)

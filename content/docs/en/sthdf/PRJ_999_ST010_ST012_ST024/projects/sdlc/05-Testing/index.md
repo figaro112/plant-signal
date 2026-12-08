@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "Testing — plan, not completed results"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "PlantSignal concept 02: mobile plant care, connected sensors and automatic watering; not implemented."
+description: "PlantSignal: automatic plant watering with an ESP32 base unit, a server and a mobile app; parts bench-tested, integration in progress."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -73,7 +73,7 @@ locale: "en"
 created: "2026-10-19 14:19"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26"
+modified: "2026-12-08"
 
 # Stav dokumentu – default "backlog"
 status: "inprogress"
@@ -135,13 +135,23 @@ fm_reserved2: ""
 
 # Verification plan — not completed results
 
-Test sensor calibration and freshness, dosing volume and settling, empty-tank stop, pump-off flow/leaks, sensor disconnect, blocked delivery, restart and duplicated messages. Test the app-to-device data path, profile association, history, push-permission/offline states and real/advice-API error responses. Only digital mesh and documentation checks exist so far.
+| Level | State |
+|---|---|
+| Hardware parts, one at a time | ✅ 4 of 4 passed |
+| Backend with a fake device | ✅ 5 of 5 passed |
+| Firmware logic on a PC | ✅ 39 scripted checks passed |
+| Firmware on the ESP32 | Not tested |
+| All parts together with the real pump | Not tested |
+| Printed base unit: fit, leaks, siphoning | Not tested |
+| Mobile app | Not built |
+
+[Results](test-results.md) · [Test cases](test-cases.md) · [QA checklist](qa-checklist.md)
 
 ## Current design references
 
 - [Current concept](../../../../../../../../docs/CONCEPT.en.md)
 - [Architecture](../../../../../../../../docs/ARCHITECTURE.en.md)
-- [App scope](../../../../../../../../docs/APP_FEATURES.en.md)
+- [App design](../../../../../../../../docs/APP_DESIGN.en.md)
 - [Watering policy](../../../../../../../../docs/WATERING_CONTROL.en.md)
 - [Electronics and parts](../../../../../../../../docs/ELECTRONICS.en.md)
 - [Change record](../../../../../../../../docs/SCOPE_CHANGELOG.en.md)
