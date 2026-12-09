@@ -1,13 +1,29 @@
-// Pretends to be the base unit DEV_DEVICE_ID: sends readings, confirms settings, answers commands.
-// Don't run it together with the real ESP32: the same ID makes them disconnect each other.
+// Pretends to be a base unit: sends readings, confirms settings, answers commands.
+// Development only. Runs next to the real ESP32 and other fake devices, each in its own terminal:
+//
+//   npm run fake-device           PLANT_FA0001, pairing code fake0001
+//   npm run fake-device -- 2      PLANT_FA0002, pairing code fake0002 (up to 99)
+//
+// It registers itself in the database and logs in as the "backend" MQTT user, so it needs no setup.
 //
 // Keys (then Enter): e = tank empty, f = tank full, d = dry soil reminder,
 //                    x = sensor fault, o = sensor OK, q = quit (goes offline),
 //                    b = Bluetooth setup done (after its pot was removed)
+import { execFileSync } from 'node:child_process';
+import { join } from 'node:path';
 import { createInterface } from 'node:readline';
 import mqtt from 'mqtt';
 
-const id = process.env.DEV_DEVICE_ID;
+const number = process.argv[2] ?? '1';
+if (!/^[1-9][0-9]?$/.test(number)) {
+  console.error('Usage: npm run fake-device -- [1-99]');
+  process.exit(1);
+}
+const digits = number.padStart(4, '0');
+const id = `PLANT_FA${digits}`;
+const pop = `fake${digits}`;
+execFileSync(process.execPath, [join(import.meta.dirname, 'add-device.js'), id, pop], { stdio: 'inherit' });
+
 const t = (name) => `plantsignal/${id}/${name}`;
 const boot = Date.now();
 let seq = 0;
@@ -18,8 +34,8 @@ let justSetUp = true;      // no settings message since the last Bluetooth setup
 let releasedVersion = 0;   // last "released" message handled
 
 const c = mqtt.connect(process.env.MQTT_URL, {
-  username: id,
-  password: process.env.DEV_DEVICE_PASSWORD,
+  username: 'backend',
+  password: process.env.MQTT_BACKEND_PASSWORD,
   clientId: id,
   will: { topic: t('status'), payload: 'offline', qos: 1, retain: true },
 });
@@ -40,7 +56,7 @@ const sendReading = () => publish('telemetry', {
 });
 
 c.on('connect', () => {
-  console.log(`connected as ${id}. Keys + Enter: e/f tank empty/full, d dry, x/o sensor fault/OK, b Bluetooth setup done, q quit`);
+  console.log(`connected as ${id}, pairing code ${pop}. Keys + Enter: e/f tank empty/full, d dry, x/o sensor fault/OK, b Bluetooth setup done, q quit`);
   c.subscribe([t('config'), t('cmd')], { qos: 1 });
   c.publish(t('status'), 'online', { qos: 1, retain: true });
   sendReading();

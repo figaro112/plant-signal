@@ -1,6 +1,6 @@
 # PlantSignal base unit firmware
 
-**v0.2.0, 8 December 2026: bench build.** It does everything the base unit is meant to do, but it runs **without sensors or a pump**:
+**v0.2.2, 9 December 2026: bench build.** It does everything the base unit is meant to do, but it runs **without sensors or a pump**:
 
 - Every sensor read is commented out and replaced by a simulated value. The real lines are marked `UNCOMMENT`, and the stand-ins are marked `SIMULATED`.
 - The pump is replaced by the **on-board blue LED (GPIO2)**. The real relay line is commented out next to it.
@@ -11,7 +11,7 @@ What it does ([architecture](../../docs/ARCHITECTURE.en.md), [watering policy](.
 - **Wi-Fi over Bluetooth LE** (ESP BLE Provisioning app + QR), the same flow as the bench-tested sketch.
 - **Bluetooth fallback:** after 5 minutes offline, Bluetooth setup turns on and the old Wi-Fi is kept. If no new Wi-Fi arrives within 10 minutes, the unit goes back to the old one and the cycle repeats. The same happens on BOOT held for 3 s or the `reset_wifi` command.
 - **Pot removed by its owner:** the unit stops the pump, deletes its watering settings and Wi-Fi, and stays in Bluetooth setup until it is added again.
-- **MQTT** with the topics from the architecture: telemetry every 5 min, events (QoS 1, unique ids), `online`/`offline` status with Last Will, settings with acknowledgement, and commands.
+- **MQTT** with the topics from the architecture: telemetry every 5 min and 10 s after each watering, events (QoS 1, unique ids), `online`/`offline` status with Last Will, settings with acknowledgement, and commands.
 - **Watering modes:** automatic (3 dry readings in a row, then one dose), schedule (once per day at the set time, optionally skipped when the soil is moist), and manual (only a `dry` reminder event).
 - **Limits** that nothing can bypass:
   - dose and maximum runtime
@@ -133,7 +133,7 @@ Telemetry (`…/telemetry`) contains:
 
 ## Known limits
 
-- **Not yet run on the board.** v0.2.0 compiles for the ESP32 (Arduino core 3.3.12, MQTT 2.6.0, ArduinoJson 7.4.3). The watering, settings, command, buffering and Wi-Fi fallback logic of v0.1.0 passed 39 scripted checks on a PC. Removing a pot (new in v0.2.0) has only been compiled.
+- **Only partly tested on the board.** v0.2.0 runs on the ESP32: Bluetooth setup from the PlantSignal app and the server connection work ([app TEST 1](../../docs/APP_BENCH_TESTS.md)). The extra reading 10 s after each dose (v0.2.1) works on the board. v0.2.2 (8 s instead of 3 s before the restart after a wrong Wi-Fi password) works on the board too. Built (Arduino core 3.3.12, MQTT 2.6.0, ArduinoJson 7.4.3). The watering, settings, command, buffering and Wi-Fi fallback logic of v0.1.0 passed 39 scripted checks on a PC. Removing a pot works: with the unit online, unplugged, or given a new Wi-Fi before the release arrives ([app TEST 2](../../docs/APP_BENCH_TESTS.md)).
 - **Old Wi-Fi during the Bluetooth window:** if the old Wi-Fi comes back while Bluetooth setup is open, the unit reconnects only when the 10-minute window ends, not immediately. Watering keeps working the whole time.
 - **No clock:** without a clock (no NTP yet), schedules don't run and commands are refused. Events sent before the clock is set have no `ts`; the server uses the time it receives them.
 - **TLS:** for production, set `MQTT_USE_TLS 1`, use port 8883 and paste the ISRG Root X1 certificate into `secrets.h`. This hasn't been tested yet.

@@ -1,6 +1,6 @@
 # Mobile app — plan and decisions
 
-**8 December 2026.** The app is not started. The backend and firmware changes below are done; the firmware part compiles but has not run on the board yet. Demo: in about a month (early January 2027). Screens and their rules: [APP_DESIGN](APP_DESIGN.en.md).
+**9 December 2026.** Step 1 is done: the app can set up the real ESP32 over Bluetooth ([app TEST 1](APP_BENCH_TESTS.md)). Step 2, removing a pot on the real ESP32, is done ([app TEST 2](APP_BENCH_TESTS.md)). Step 3 is done and checked on the emulator and the phone ([app TEST 3](APP_BENCH_TESTS.md)). Step 4 is done and checked on the emulator; *Water now* also works from the phone with the ESP32 ([app TEST 4](APP_BENCH_TESTS.md)). Step 5 is done and works with the real phone and ESP32 ([app TEST 5](APP_BENCH_TESTS.md)). Step 6 is done and works with the real phone and ESP32 ([app TEST 6](APP_BENCH_TESTS.md)). Step 7, the full test, is in progress: [checklist (app TEST 7)](APP_BENCH_TESTS.md#test-7--full-test-with-the-real-base-unit). The backend and firmware changes below are done. Demo: in about a month (early January 2027). Screens and their rules: [APP_DESIGN](APP_DESIGN.en.md).
 
 ## Decisions
 
@@ -64,7 +64,7 @@ Steps 3–6 can be developed with `npm run fake-device`. Bluetooth setup needs t
 
 Needed on the PC: Android Studio, Node.js 22, Docker, JDK 17, and the repository in a short path (for example `C:\dev\plant-signal`), because React Native builds on Windows can fail in long paths.
 
-**Bluetooth library:** `@orbital-systems/react-native-esp-idf-provisioning` was last updated in 2023. If it doesn't work, write a small module around Espressif's official Android library (and the iOS one later).
+**Bluetooth library:** `@orbital-systems/react-native-esp-idf-provisioning` is still maintained (0.8.0, December 2026) and works with the ESP32 firmware on Android ([app TEST 1](APP_BENCH_TESTS.md)). iOS is not tested.
 
 ## Public server later
 

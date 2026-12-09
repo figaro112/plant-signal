@@ -12,7 +12,15 @@ export async function devRoutes(app) {
   });
 
   app.get('/devices', async () => {
-    const { rows } = await db.query('SELECT id, online, last_seen, firmware_version FROM device ORDER BY id');
+    // pot and owner are null when nobody owns the device.
+    const { rows } = await db.query(
+      `SELECT d.id, d.online, d.last_seen, d.firmware_version, p.name AS pot, u.username AS owner
+       FROM device d
+       LEFT JOIN pot p ON p.device_id = d.id
+       LEFT JOIN pot_member m ON m.pot_id = p.id AND m.role = 'owner'
+       LEFT JOIN app_user u ON u.id = m.user_id
+       ORDER BY d.id`,
+    );
     return rows;
   });
 

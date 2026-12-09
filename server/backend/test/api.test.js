@@ -207,6 +207,8 @@ test('a pot from claim to delete', async () => {
   await friend(404, 'GET', url);
 
   // --- calibration and Water now
+  assert.deepEqual((await owner(200, 'PUT', url, { species: 'Monstera deliciosa' })).goodRange, { min: 30, max: 55 });
+  assert.deepEqual((await owner(200, 'PUT', url, { species: 'Ocimum basilicum' })).goodRange, { min: 45, max: 70 });
   await owner(400, 'PUT', url, { calibration: { dry: 1000, wet: 900 } });
   await owner(200, 'PUT', url, { calibration: { dry: 3000, wet: 900 }, location: 'Kitchen' });
   await until('calibration sent', () => esp.configs.at(-1).calib?.dry === 3000);
@@ -232,6 +234,7 @@ test('a pot from claim to delete', async () => {
   assert.equal(stats.waterMl, 45);
   assert.equal(stats.waterings, 2);
   assert.equal(stats.perDay.length, 7);
+  assert.equal(stats.doses.length, 2);
   assert.equal(stats.perDay.at(-1).ml, 45);
   assert.equal((await owner(200, 'GET', `${url}/stats?period=month`)).perDay.length, 30);
   await owner(400, 'GET', `${url}/stats?period=year`);
@@ -250,6 +253,7 @@ test('a pot from claim to delete', async () => {
   assert.equal((await owner(200, 'GET', '/alerts')).alerts.length, 0);   // a closed alert stays closed
   await esp.send('event', { id: 'e-1-5', type: 'tank_refilled' });
   await ws.wait('event', (m) => m.event.type === 'tank_refilled');
+  assert.equal((await owner(200, 'GET', url)).reading.tankOk, true, 'the event is newer than the reading');
   await owner(202, 'POST', `${url}/water`);                              // known before the next reading
   await telemetry({ raw: 2002 });
   await ws.wait('reading', (m) => m.raw === 2002);
@@ -275,6 +279,7 @@ test('a pot from claim to delete', async () => {
   assert.ok(JSON.stringify(esp.configs.at(-1)).length < 900);            // firmware buffer: 1024 with the topic
   const { config } = await owner(200, 'GET', url);
   assert.equal(config.status, 'confirmed');
+  assert.ok(config.confirmedAt);
   assert.equal(config.auto.waterBelow, 45);                              // the other modes keep their settings
 
   // --- the dry reminder closes itself
@@ -365,6 +370,16 @@ test('a pot from claim to delete', async () => {
   const lastVersion = back.configs.at(-1).version;
   const again = await friend(201, 'POST', '/devices/claim', claim);
   assert.ok(again.config.version > lastVersion);
+
+  // The ESP32 sends whole seconds: its first reading can look slightly older than the pot.
+  const { rows: [{ since }] } = await db.query('SELECT created_at AS since FROM pot WHERE id = $1', [again.id]);
+  const reading = (msBefore, raw) => back.send('telemetry', { ts: new Date(since - msBefore).toISOString(), raw, moisture: 40, tankOk: true });
+  await reading(60_000, 1111);
+  await reading(900, 2222);
+  await until('both saved', async () => (await db.query('SELECT 1 FROM reading WHERE device_id = $1', [A])).rowCount === 2);
+  assert.equal((await friend(200, 'GET', `/pots/${again.id}`)).reading.raw, 2222);
+  await db.query('DELETE FROM reading WHERE raw = 2222');
+  assert.equal((await friend(200, 'GET', `/pots/${again.id}`)).reading, null);
 });
 
 test('two people claiming the same unit: only one wins', async () => {

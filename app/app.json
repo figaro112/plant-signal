@@ -1,0 +1,69 @@
+{
+  "expo": {
+    "name": "PlantSignal",
+    "slug": "plantsignal",
+    "scheme": "plantsignal",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#fafbf7",
+    "platforms": ["android", "ios"],
+    "ios": {
+      "bundleIdentifier": "com.plantsignal.app"
+    },
+    "android": {
+      "package": "com.plantsignal.app",
+      "allowBackup": false,
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "./plugins/withShortObjectPaths",
+      [
+        "expo-camera",
+        { "cameraPermission": "PlantSignal reads the QR sticker on your base unit.", "microphonePermission": false, "recordAudioAndroid": false }
+      ],
+      ["expo-build-properties", { "android": { "usesCleartextTraffic": true } }],
+      [
+        "expo-font",
+        {
+          "android": {
+            "fonts": [
+              {
+                "fontFamily": "Inter",
+                "fontDefinitions": [
+                  { "path": "./node_modules/@expo-google-fonts/inter/400Regular/Inter_400Regular.ttf", "weight": 400 },
+                  { "path": "./node_modules/@expo-google-fonts/inter/600SemiBold/Inter_600SemiBold.ttf", "weight": 600 },
+                  { "path": "./node_modules/@expo-google-fonts/inter/700Bold/Inter_700Bold.ttf", "weight": 700 }
+                ]
+              }
+            ]
+          },
+          "ios": {
+            "fonts": [
+              "./node_modules/@expo-google-fonts/inter/400Regular/Inter_400Regular.ttf",
+              "./node_modules/@expo-google-fonts/inter/600SemiBold/Inter_600SemiBold.ttf",
+              "./node_modules/@expo-google-fonts/inter/700Bold/Inter_700Bold.ttf"
+            ]
+          }
+        }
+      ],
+      [
+        "expo-splash-screen",
+        { "image": "./assets/splash-icon.png", "imageWidth": 180, "backgroundColor": "#fafbf7", "dark": { "backgroundColor": "#111915" } }
+      ],
+      [
+        "@orbital-systems/react-native-esp-idf-provisioning",
+        { "transport": "ble", "neverForLocation": true }
+      ]
+    ],
+    "experiments": { "typedRoutes": true }
+  }
+}

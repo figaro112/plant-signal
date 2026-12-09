@@ -51,6 +51,16 @@ The float switch only opens or closes a connection between GPIO18 and GND. When 
 
 Do steps 1 and 2 together: with only one of them, the readings are reversed. After the fix a broken wire looks like an empty tank, so the pump stays off and the user gets a low-tank alert. A short circuit between the two wires would still read as "water present", but that is much less likely than a loose wire.
 
+## Known risk: power cut during a dose
+
+**Status: open.**
+
+The base unit keeps the number of today's waterings in flash, but `stopDose()` adds a dose only when it **ends**. If the power goes out or the ESP32 resets while the pump is running, that dose is missing from the daily limit and from the history in the app. The plant can then get one extra dose that day for every interrupted one.
+
+**What limits it now:** the pump is off after every start, the interrupted dose is not continued, and after a power cut automatic and scheduled watering wait for the settling time (30 minutes by default). *Water now* does not wait.
+
+**Possible fix:** call `countWatering()` in `startDose()`, before the pump turns on, instead of in `stopDose()`. An interrupted dose then counts as a whole one, which is the safe side. The history would still miss it.
+
 ## Planned tests
 
 | Scenario | Expected behavior to verify |

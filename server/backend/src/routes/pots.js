@@ -4,7 +4,7 @@ import { fail } from '../errors.js';
 import { notifyPot, notifyUsers, potUserIds } from '../live.js';
 import { publishConfig, sendCommand } from '../mqtt.js';
 import { potSummaries, requirePot } from '../pots.js';
-import { changeConfig, configSchema, doseMl, storeDeviceConfig, TIME_ZONE } from '../settings.js';
+import { changeConfig, configSchema, doseMl, goodRange as rangeFor, storeDeviceConfig, TIME_ZONE } from '../settings.js';
 
 const uuid = { type: 'string', format: 'uuid' };
 const params = { type: 'object', properties: { id: uuid, userId: uuid } };
@@ -56,7 +56,7 @@ export async function potRoutes(app) {
     return { ...summary, history: { moisture, waterings } };
   });
 
-  // Fields that aren't sent keep their values.
+  // Fields that aren't sent keep their values. A new species brings its own good range, unless one is sent.
   app.put('/pots/:id', {
     schema: {
       params,
@@ -70,7 +70,12 @@ export async function potRoutes(app) {
     },
   }, async (req) => {
     const pot = await requirePot(req.user.id, req.params.id, { owner: true });
-    const { name, species, location, goodRange, calibration } = req.body;
+    const { name, species, location, calibration } = req.body;
+    let { goodRange } = req.body;
+    if (!goodRange && species !== undefined && species !== pot.species) {
+      const [min, max] = rangeFor(species);
+      goodRange = { min, max };
+    }
     if (goodRange && goodRange.min >= goodRange.max) {
       throw fail(400, 'bad_range', 'The range minimum must be below its maximum.');
     }
@@ -85,6 +90,7 @@ export async function potRoutes(app) {
       [pot.id, name?.trim(), species, location, goodRange?.min, goodRange?.max, calibration?.dry, calibration?.wet],
     );
     if (calibration) await changeConfig(pot.id, {}, req.user.id);   // the device needs the new calibration
+    await notifyPot(pot.id, { type: 'pot_changed' });
     return (await potSummaries(req.user.id, pot.id))[0];
   });
 
@@ -167,11 +173,15 @@ export async function potRoutes(app) {
        FROM reading WHERE device_id = $1 AND ts >= $2 AND moisture IS NOT NULL GROUP BY 1 ORDER BY 1`,
       [pot.device_id, from, period === 'week' ? '3 hours' : '12 hours'],
     );
+    const { rows: doses } = await db.query(
+      `SELECT ts, ml, cause FROM watering_event WHERE device_id = $1 AND type = 'watered' AND ts >= $2 ORDER BY ts`,
+      [pot.device_id, from],
+    );
     const { rows: [{ avg }] } = await db.query(
       'SELECT round(avg(moisture)::numeric, 1)::real AS avg FROM reading WHERE device_id = $1 AND ts >= $2',
       [pot.device_id, from],
     );
-    return { period, ...totals, avgMoisture: avg, perDay, moisture };
+    return { period, ...totals, avgMoisture: avg, perDay, moisture, doses };
   });
 
   // Newest first, 50 at a time. For the next page, pass the last event's id as ?before=.

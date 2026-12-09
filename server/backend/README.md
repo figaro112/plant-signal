@@ -16,7 +16,8 @@ Node.js 22, Fastify, PostgreSQL, MQTT. First setup, and an example call and resp
 ```powershell
 npm run dev                                      # start, restart on every change
 npm run add-device -- PLANT_4D43F0 <pairing code>   # allow a base unit to be added in the app
-npm run fake-device                              # pretend base unit: answers settings and commands
+npm run fake-device                              # pretend base unit PLANT_FA0001, pairing code fake0001
+npm run fake-device -- 2                         # another one: PLANT_FA0002, fake0002 (up to 99)
 
 docker compose -f ../docker-compose.test.yaml up -d --wait   # throw-away database + broker
 npm test
@@ -27,7 +28,7 @@ The tests never touch the development data.
 
 ## Test page
 
-The page (`src/routes/test-page.html`) is a local file, not in Git. With `DEV_ENDPOINTS=true` in `server/.env`, open <http://localhost:3000/test>: a button for every endpoint and a live view of the WebSocket. It works on the **development** database. Keep `npm run fake-device` running in a second terminal (not together with the real ESP32). Sign-in, claim and share requests allow 10 tries a minute; after that they answer `429`.
+The page (`src/routes/test-page.html`) is a local file, not in Git. With `DEV_ENDPOINTS=true` in `server/.env`, open <http://localhost:3000/test>: a button for every endpoint and a live view of the WebSocket. It works on the **development** database. Keep `npm run fake-device` running in a second terminal (it can run together with the real ESP32). Sign-in, claim and share requests allow 10 tries a minute; after that they answer `429`.
 
 ## Requests
 
@@ -75,6 +76,7 @@ Connect, then send `{ "type": "auth", "token": "..." }` within 10 seconds. The s
 | `config_pending`, `config` | Settings sent · answered by the device (`ok`, `error`) |
 | `alert`, `alert_resolved` | New alert · alert closed |
 | `share_request` | Your request was `approved`, `declined` or `expired` |
+| `pot_changed` | Name, plant type, location, good range or calibration changed |
 | `pot_removed` | The pot was deleted, or your access was removed |
 
 ## Behaviour worth knowing

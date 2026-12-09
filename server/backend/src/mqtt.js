@@ -82,6 +82,13 @@ export async function setOnline(device, online, seenNow) {
   if (online !== device.online) await notifyPot(device.potId, { type: 'status', online });
 }
 
+// The ESP32 sends whole seconds, so its first message after a claim can look up to a second older than
+// the pot and would be hidden as a previous owner's. The 1 ms is for the microseconds a Date drops.
+function messageTime(device, ts) {
+  const early = ts && device.potSince ? device.potSince - new Date(ts) : -1;
+  return early >= 0 && early <= 2000 ? new Date(+device.potSince + 1) : ts ?? null;
+}
+
 async function onTelemetry(device, m) {
   // Without a calibration the device's moisture is only a guess, so only the raw value is kept.
   const moisture = m.calibrated === false ? null : m.moisture ?? null;
@@ -93,7 +100,7 @@ async function onTelemetry(device, m) {
   const { rows: [reading] } = await db.query(
     `INSERT INTO reading (device_id, ts, raw, moisture, tank_ok, rssi)
      VALUES ($1, COALESCE($2::timestamptz, now()), $3, $4, $5, $6) RETURNING ts`,
-    [device.id, m.ts ?? null, m.raw ?? null, moisture, tankOk, m.rssi ?? null],
+    [device.id, messageTime(device, m.ts), m.raw ?? null, moisture, tankOk, m.rssi ?? null],
   );
   await db.query('UPDATE device SET firmware_version = COALESCE($2, firmware_version) WHERE id = $1', [device.id, m.fw ?? null]);
   await setOnline(device, true, true);
@@ -118,7 +125,7 @@ async function onEvent(device, e) {
     `INSERT INTO watering_event (event_id, device_id, ts, type, cause, ml, reason, payload)
      VALUES ($1, $2, COALESCE($3::timestamptz, now()), $4, $5, $6, $7, $8)
      ON CONFLICT DO NOTHING RETURNING ts`,
-    [e.id, device.id, e.ts ?? null, e.type, e.cause ?? null, e.ml ?? null, e.reason ?? null, e],
+    [e.id, device.id, messageTime(device, e.ts), e.type, e.cause ?? null, e.ml ?? null, e.reason ?? null, e],
   );
   // A duplicate, or something that happened before this owner had the pot.
   if (!saved || !device.potId || saved.ts < device.potSince) return;

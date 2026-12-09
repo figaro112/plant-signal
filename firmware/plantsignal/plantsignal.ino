@@ -87,6 +87,7 @@ bool     ntpStarted       = false;
 uint32_t lastMqttTryMs   = 0;
 uint32_t lastTelemetryMs = 0;
 bool     sendTelemetryNow = false;
+bool     reportNextReading = false;   // a dose has just ended: send the next soil reading at once
 String   pendingConfig;
 bool     hasPendingConfig = false;
 String   cmdQueue[CMD_QUEUE_MAX];
@@ -936,8 +937,8 @@ void handleCredFailure() {
   else                      Serial.printf("[PROV] Connecting failed (reason %d).\n", failReason);
   if (dose.active) stopDose("restart");
   WiFi.disconnect();
-  Serial.println("[PROV] Restarting into setup in 3 s — then scan the QR code again.");
-  delay(3000);
+  Serial.println("[PROV] Restarting into setup in 8 s — then connect from the app again.");
+  delay(8000);                         // the app asks for the result every 5 s; let it hear the reason first
   prefs.putBool("reset", true);        // "fb" and the old Wi-Fi stay as they are
   prefs.putULong("settleMs", (int32_t)(settleUntilMs - millis()) > 0 ? settleUntilMs - millis() : 0);
   delay(100);
@@ -1129,10 +1130,19 @@ void loop() {
   // Watering runs whatever the network does
   checkBootButton();
   updateTank();
+  bool wasWatering = dose.active;
   updateDose();
+  if (wasWatering && !dose.active) {    // measure again in 10 s and show it in the app
+    lastSoilMs = now;
+    reportNextReading = true;
+  }
   if (!soil.haveReading || now - lastSoilMs >= SENSOR_INTERVAL_MS) {
     lastSoilMs = now;
     measureSoil();
+    if (reportNextReading) {
+      reportNextReading = false;
+      sendTelemetryNow = true;
+    }
     runAuto();
     runManual();
   }

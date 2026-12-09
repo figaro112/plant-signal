@@ -19,7 +19,9 @@ export async function potSummaries(userId, potId = null) {
   const { rows } = await db.query(
     `SELECT p.*, m.role, d.online, d.last_seen, d.firmware_version,
             s.config, s.version, s.confirmed_at, s.error,
-            r.ts AS reading_ts, r.raw, r.moisture, r.tank_ok, r.rssi,
+            r.ts AS reading_ts, r.raw, r.moisture, r.rssi,
+            -- a tank change arrives at once as an event; the next reading can be 5 minutes away
+            CASE WHEN t.ts > r.ts THEN t.type = 'tank_refilled' ELSE r.tank_ok END AS tank_ok,
             w.ts AS watered_ts, w.ml AS watered_ml, w.cause AS watered_cause,
             (SELECT COALESCE(sum(ml), 0)::int FROM watering_event
              WHERE device_id = p.device_id AND type = 'watered'
@@ -39,6 +41,9 @@ export async function potSummaries(userId, potId = null) {
                         ORDER BY ts DESC LIMIT 1) r ON true
      LEFT JOIN LATERAL (SELECT * FROM watering_event WHERE device_id = p.device_id AND type = 'watered'
                         AND ts >= p.created_at ORDER BY ts DESC LIMIT 1) w ON true
+     LEFT JOIN LATERAL (SELECT ts, type FROM watering_event WHERE device_id = p.device_id
+                        AND type IN ('tank_low', 'tank_refilled') AND ts >= p.created_at
+                        ORDER BY ts DESC, id DESC LIMIT 1) t ON true
      WHERE m.user_id = $1 AND ($2::uuid IS NULL OR p.id = $2)
      ORDER BY p.created_at`,
     [userId, potId],
@@ -58,9 +63,11 @@ export async function potSummaries(userId, potId = null) {
       version: p.version,
       status: p.confirmed_at ? 'confirmed' : p.error ? 'rejected' : 'pending',
       error: p.error,
+      confirmedAt: p.confirmed_at,
     },
     lastWatering: p.watered_ts && { ts: p.watered_ts, ml: p.watered_ml, cause: p.watered_cause },
     nextWatering: nextWatering(p),
+    moisturePerHour: p.slope === null ? null : p.slope * 3600,   // the app previews unsaved settings with it
     waterWeekMl: p.week_ml,
     openAlerts: p.open_alerts,
   }));

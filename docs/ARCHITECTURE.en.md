@@ -56,7 +56,7 @@ All topics start with `plantsignal/<deviceId>/`, e.g. `plantsignal/PLANT_4F2A9C/
 
 | Topic | Direction | QoS · retained | Content |
 |---|---|---|---|
-| `…/telemetry` | ESP32 → server | 0 · no | Every 5 minutes: time, raw and calibrated moisture, tank OK, Wi-Fi signal, firmware version |
+| `…/telemetry` | ESP32 → server | 0 · no | Every 5 minutes and 10 s after each watering: time, raw and calibrated moisture, tank OK, Wi-Fi signal, firmware version |
 | `…/event` | ESP32 → server | 1 · no | Watering done / blocked / skipped, tank low, tank refilled, sensor fault. Each event has a unique `id`, so the backend can ignore duplicates |
 | `…/status` | ESP32 → server | 1 · **yes** | `online` on connect; `offline` is the **Last Will**, published by Mosquitto |
 | `…/config` | server → ESP32 | 1 · **yes** | Full settings with a `version` number |

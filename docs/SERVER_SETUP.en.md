@@ -45,7 +45,7 @@ docker compose up -d
 docker compose ps        # both running, postgres "healthy"
 ```
 
-**5. Install the backend and register the base unit.** The ESP32 prints its pairing code (`PoP`) in the Serial Monitor at boot. Without an ESP32, use any code, e.g. `abcd2345`.
+**5. Install the backend and register the base unit.** The ESP32 prints its pairing code (`PoP`) in the Serial Monitor at boot. Use exactly that code, or adding the pot in the app fails. Without an ESP32, skip `add-device`: the pretend base unit registers itself.
 
 ```powershell
 cd backend
@@ -64,6 +64,8 @@ npm run dev              # "MQTT connected", "HTTP on http://localhost:3000"
 ```powershell
 npm run fake-device
 ```
+
+It is `PLANT_FA0001` with the pairing code `fake0001`. For more devices, open more terminals: `npm run fake-device -- 2` is `PLANT_FA0002` with `fake0002`, and so on.
 
 <http://localhost:3000/devices> now shows the device with `"online": true`.
 
@@ -96,7 +98,7 @@ docker compose --profile full up -d --build
    ```
 4. Put that address and the device's MQTT password into `firmware/plantsignal/secrets.h`, then upload: [firmware README](../firmware/plantsignal/README.md#setup-arduino-ide).
 
-Stop `fake-device` first. It uses the same device ID, so the two would keep disconnecting each other.
+`fake-device` can keep running: it has its own device ID.
 
 ---
 
@@ -345,10 +347,11 @@ GET /pots
     "schedule": { "days": [1, 3, 5], "time": "07:30", "doseMl": 40, "skipIfAbove": 70 },
     "manual": { "remindBelow": 45 },
     "limits": { "maxRuntimeS": 20, "settleMin": 30 },
-    "version": 1796741867, "status": "confirmed", "error": null
+    "version": 1796741867, "status": "confirmed", "error": null, "confirmedAt": "2026-12-08T14:57:46.101Z"
   },
   "lastWatering": { "ts": "2026-12-08T14:57:46.572Z", "ml": 20, "cause": "cmd" },
   "nextWatering": { "type": "unknown", "reason": "not_enough_data" },
+  "moisturePerHour": null,
   "waterWeekMl": 20,
   "openAlerts": 0
 } ]
@@ -357,6 +360,7 @@ GET /pots
 - `config.status`: `pending`, `confirmed` or `rejected` by the device.
 - `nextWatering.type`: `manual`, `schedule` (with `date`, `time`), `estimate` (with `at`), `paused` or `unknown` (with `reason`).
 - `calibration` starts as an estimate: 3090 in air, 900 in water.
+- `moisturePerHour`: the recent trend, negative while the soil dries; `null` without enough data.
 - `reading` and `lastWatering` are `null` until they exist.
 
 #### `GET /pots/{id}`
@@ -376,7 +380,7 @@ GET /pots/498901e4-…
 
 #### `PUT /pots/{id}`
 
-Owner only. Fields you leave out keep their values.
+Owner only. Fields you leave out keep their values. A new `species` also sets its good range, unless you send `goodRange`.
 
 ```http
 PUT /pots/498901e4-…
@@ -442,7 +446,7 @@ POST /pots/498901e4-…/reset-wifi
 
 #### `GET /pots/{id}/stats?period=week`
 
-`period` is `week` or `month`. `perDay` has one item for each day.
+`period` is `week` or `month`. `perDay` has one item for each day, `doses` one for each watering.
 
 ```http
 GET /pots/498901e4-…/stats?period=week
@@ -450,7 +454,8 @@ GET /pots/498901e4-…/stats?period=week
 200 OK
 { "period": "week", "waterMl": 20, "waterings": 1, "blocked": 0, "avgHoursBetween": null, "avgMoisture": 55,
   "perDay": [ …, { "date": "2026-12-07", "ml": 0, "waterings": 0 }, { "date": "2026-12-08", "ml": 20, "waterings": 1 } ],
-  "moisture": [ { "ts": "2026-12-08T12:00:00.000Z", "moisture": 55 } ] }
+  "moisture": [ { "ts": "2026-12-08T12:00:00.000Z", "moisture": 55 } ],
+  "doses": [ { "ts": "2026-12-08T14:57:46.572Z", "ml": 20, "cause": "cmd" } ] }
 ```
 
 #### `GET /pots/{id}/events`
@@ -593,8 +598,10 @@ These work without sign-in, and only with `DEV_ENDPOINTS=true` in `server/.env`.
 GET /devices
 
 200 OK
-[ { "id": "PLANT_AAAAAA", "online": true, "last_seen": "2026-12-08T14:57:45.909Z", "firmware_version": "0.1.0" } ]
+[ { "id": "PLANT_AAAAAA", "online": true, "last_seen": "2026-12-08T14:57:45.909Z", "firmware_version": "0.1.0", "pot": "Monstera", "owner": "anna" } ]
 ```
+
+`pot` and `owner` are `null` when nobody has added the device.
 
 #### `GET /devices/{id}/readings`
 

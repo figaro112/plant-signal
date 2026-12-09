@@ -2,7 +2,7 @@
 // PlantSignal base unit — fixed settings (pins, timing, hard safety limits).
 // Settings the app can change (mode, doses, thresholds) come over MQTT in .../config.
 
-#define FW_VERSION "0.2.0"
+#define FW_VERSION "0.2.2"
 
 // ---------------------------------------------------------------------------
 // Pins (docs/ELECTRONICS.en.md)

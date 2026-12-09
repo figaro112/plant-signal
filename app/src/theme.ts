@@ -1,0 +1,83 @@
+import { useColorScheme } from 'react-native';
+
+// Colours from prototypes/app/index.html.
+const light = {
+  background: '#fafbf7',
+  card: '#ffffff',
+  tint: '#eaf0de',
+  border: '#dfe7d5',
+  divider: '#edf0e8',
+  title: '#193d31',
+  text: '#325137',
+  muted: '#5e6e53',
+  link: '#48764d',
+  primary: '#204a34',
+  onPrimary: '#ffffff',
+  disabled: '#c4cfbd',
+  onDisabled: '#4f5e49',
+  secondary: '#f6f9f0',
+  onSecondary: '#49633d',
+  danger: '#a0543b',
+  warnBackground: '#fbf4e6',
+  warnBorder: '#eedcb8',
+  warnText: '#7a5a1f',
+  chip: '#eff3e9',
+  onChip: '#526b48',
+  offBackground: '#eceeea',
+  offText: '#5f685e',
+  badge: '#a8681a',
+  onBadge: '#ffffff',
+  track: '#e4e9df',
+  band: '#c6ddb4',
+  good: '#3f6e33',
+  dry: '#8a5c14',
+  wet: '#256c8c',
+  tank: '#aacdc4',
+  chartLine: '#618846',
+  chartWater: '#2b87c4',
+  chartBand: '#e9f1e4',
+};
+
+const dark: Theme = {
+  background: '#111915',
+  card: '#1a241f',
+  tint: '#1d2c22',
+  border: '#29362f',
+  divider: '#26332c',
+  title: '#eef4ea',
+  text: '#e3ebe0',
+  muted: '#a9b9a4',
+  link: '#a9d08f',
+  primary: '#7fb36a',
+  onPrimary: '#0f1a12',
+  disabled: '#2b362f',
+  onDisabled: '#93a18f',
+  secondary: '#1a241f',
+  onSecondary: '#bcd5b0',
+  danger: '#e08a6c',
+  warnBackground: '#2b2416',
+  warnBorder: '#4a3b1d',
+  warnText: '#eac27a',
+  chip: '#202d26',
+  onChip: '#b9d2ad',
+  offBackground: '#262b28',
+  offText: '#a3ada3',
+  badge: '#e0a94f',
+  onBadge: '#1a1206',
+  track: '#27342c',
+  band: '#35573f',
+  good: '#a9d08f',
+  dry: '#eac27a',
+  wet: '#6bbbe0',
+  tank: '#4f7f76',
+  chartLine: '#6fa658',
+  chartWater: '#4a9bd9',
+  chartBand: '#22332a',
+};
+
+export type Theme = typeof light;
+
+export function useTheme() {
+  const isDark = useColorScheme() === 'dark';
+  return { isDark, colors: isDark ? dark : light };
+}
