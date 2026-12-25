@@ -8,8 +8,8 @@ import {OrbitControls} from '../vendor/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from '../vendor/addons/environments/RoomEnvironment.js';
 
 const VIEWS = {
-  closed: {file: 'base-unit.glb', dir: [.75, .55, 1]},
-  opened: {file: 'base-unit-exploded.glb', dir: [.75, .6, 1]},
+  closed: {file: 'jar-unit.glb', dir: [.75, .55, 1]},
+  opened: {file: 'jar-unit-opened.glb', dir: [.75, .6, 1]},
   pot: {file: 'sensor-cap-on-pot.glb', dir: [.55, .75, 1]},
 };
 const EMBEDDED = window.PLANTSIGNAL_GLB || {};

@@ -140,7 +140,8 @@ fm_reserved2: ""
 | The ESP32 does not appear as a COM port | Charge-only USB cable. Use a data cable |
 | The Bluetooth sketch does not fit | Choose the partition scheme *Huge APP* |
 | Wi-Fi setup was stuck after a wrong password | Fixed: the device now restarts the setup |
-| No free holes next to the ESP32 pins | Place it across two separated breadboards |
+| No free holes next to the ESP32 pins | First: across two separated breadboards. Those did not fit in the box, so now one pin row goes in column f of one board, the body lies over a–e and the other row hangs free ([layout](../../../../../../../../../docs/ELECTRONICS.en.md#breadboard-layout)) |
+| The plugged-in USB cable does not fit in the box | Move the ESP32 down the board so the plug lies over empty rows instead of sticking out past the end, or use a right-angle USB-C cable |
 | Mosquitto keeps restarting | The `passwd` file is not readable; run the `chmod` command |
 
 More: [server troubleshooting](../../../../../../../../../docs/SERVER_SETUP.en.md#troubleshooting) · [bench-test findings](../../../../../../../../../docs/HARDWARE_BENCH_TESTS.en.md).

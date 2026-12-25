@@ -144,7 +144,7 @@ fm_reserved2: ""
 | Firmware 0.2.0 | [Source and description](../../../../../../../firmware/plantsignal/README.md) | Simulated sensors, LED instead of the pump; not yet run on the board |
 | Backend, database and MQTT broker | [API with examples](../../../../../../../docs/SERVER_SETUP.en.md) · [test results](../../projects/sdlc/05-Testing/test-results.md) | Runs locally; no push, care assistant or HTTPS |
 | System architecture | [Description and diagrams](../../../../../../../docs/ARCHITECTURE.en.md) | Public server not deployed |
-| Base unit CAD | [Four parts and source](../../../../../../../models/README.md) · [3D viewer](../../../../../../../prototypes/model/index.html) | Not printed; tank and sensor sizes are placeholders |
+| Base unit CAD (design 05) | [Three parts and source](../../../../../../../models/README.md) · [3D viewer](../../../../../../../prototypes/model/index.html) · [why it changed](../../../../../../../docs/SCOPE_CHANGELOG.en.md) | Not printed; jar and sensor sizes are placeholders |
 | App design | [Screens](../../../../../../../docs/APP_DESIGN.en.md) · [clickable prototype](../../../../../../../prototypes/app/index.html) | Sample data; no real mobile app |
 
 ![App screens](../../../../../../../assets/app/app-screens-v2.png)

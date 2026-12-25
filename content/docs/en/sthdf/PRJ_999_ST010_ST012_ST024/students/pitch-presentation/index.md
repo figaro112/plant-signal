@@ -142,7 +142,7 @@ Outline, not a finished slide deck. Confirm the teacher's current time limit.
 3. **How it works:** soil sensor → ESP32 → pump. The device decides by itself, so it needs no internet to water. Show the [components](../../../../../../../assets/architecture/components.png).
 4. **App:** several pots, three watering modes, statistics, alerts, sharing and plant advice with a photo. Show the [screens](../../../../../../../assets/app/app-screens-v2.png).
 5. **What works today:** every hardware part separately on the [breadboard](../../../../../../../assets/electronics/breadboard.png), and the server running locally.
-6. **What is next:** connect the real parts to the firmware, print the [base unit](../../../../../../../assets/product/base-unit.png), build the app.
+6. **What is next:** connect the real parts to the firmware, print the [jar unit](../../../../../../../assets/product/jar-unit.png) (a printed ring on a bought jar, design 05), build the app.
 7. **Feedback:** what would you want from it?
 
 Say clearly that the base unit image is a CAD render and the app screens are a design. We make no claims about market demand or curing plants.

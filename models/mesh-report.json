@@ -1,15 +1,46 @@
 {
+  "jar": {
+    "w": 100,
+    "d": 100,
+    "h": 123,
+    "corner_r": 10,
+    "wall": 2.5,
+    "mouth": 95,
+    "lid_top": 102,
+    "lid_top_h": 10,
+    "lid_plug": 92,
+    "lid_plug_h": 8
+  },
   "params": {
-    "tank_w": 110,
-    "tank_d": 110,
-    "tank_h": 120,
-    "tank_clearance": 3,
     "wall": 2.4,
-    "floor": 2.4,
-    "elec_bay_w": 44,
-    "corner_r": 12,
-    "hose_d": 9.5,
-    "float_hole": 8.5
+    "box_wall": 1.8,
+    "seal_gap": 1.5,
+    "plug_depth": 10,
+    "ring_out": 112,
+    "gallery_h": 18,
+    "seat_h": 9,
+    "box_gap": 7,
+    "box_w": 47,
+    "box_floor_z": 2,
+    "floor_fillet": 8,
+    "hose_hole": 7.8,
+    "hose_x": 38,
+    "pg7_hole": 12.5,
+    "pg9_hole": 15.2,
+    "gland_wall": 7.4,
+    "float_hole": 8.5,
+    "float_tab_z": 58,
+    "float_y": 20,
+    "screw_hole": 3.2,
+    "screw_clear": 3.5,
+    "nut_w": 5.8,
+    "nut_t": 2.7,
+    "usb_notch_w": 12,
+    "usb_notch_h": 10,
+    "usb_y": 24,
+    "cover_t": 3,
+    "skirt_h": 5,
+    "vent_d": 1.6
   },
   "sensor": {
     "board_w": 23.0,
@@ -28,37 +59,30 @@
     "cable_slot": 4.0
   },
   "envelope_mm": [
-    167.2,
-    120.8,
-    136.4
+    164.2,
+    119,
+    160
   ],
   "parts": {
-    "base-shell": {
+    "lower-ring": {
       "bounds_mm": [
-        167.2,
-        120.8,
-        130.4
+        160.0,
+        119.0,
+        148.0
       ],
-      "volume_cm3": 248.7,
-      "area_cm2": 2076.3
+      "volume_cm3": 221.5,
+      "solid_mass_g": 281.3,
+      "area_cm2": 1308.7
     },
-    "cover": {
+    "upper-cover": {
       "bounds_mm": [
-        167.2,
-        120.8,
-        86.0
+        164.2,
+        116.2,
+        8.0
       ],
-      "volume_cm3": 60.8,
-      "area_cm2": 433.2
-    },
-    "refill-lid": {
-      "bounds_mm": [
-        64.0,
-        78.0,
-        6.0
-      ],
-      "volume_cm3": 25.0,
-      "area_cm2": 108.7
+      "volume_cm3": 27.6,
+      "solid_mass_g": 35.1,
+      "area_cm2": 234.3
     },
     "sensor-cap": {
       "bounds_mm": [
@@ -67,6 +91,7 @@
         38.4
       ],
       "volume_cm3": 8.8,
+      "solid_mass_g": 11.2,
       "area_cm2": 78.5
     }
   }

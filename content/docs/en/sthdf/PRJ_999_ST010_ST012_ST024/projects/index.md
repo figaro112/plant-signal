@@ -139,7 +139,7 @@ fm_reserved2: ""
 - [SDLC — technical lifecycle](sdlc/index.md)
 - [Q12 — product and value perspectives](q12/index.md)
 - [Agreed-scope draft and milestones](../students/project-summary/index.md)
-- [Mechanical design 04](../../../../../../models/README.md)
+- [Mechanical design 05](../../../../../../models/README.md)
 
 Hardware bench tests, firmware, backend, CAD and app design have evidence. Sections that are still empty are marked as placeholders.
 

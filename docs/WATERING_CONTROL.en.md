@@ -25,17 +25,17 @@ Do not keep the pump running continuously while waiting for the probe to become 
 
 ## Hardware and calibration work
 
-The prototype uses a 3–5 V submersible pump switched by a 5 V relay module on GPIO26, with a 1N4148 flyback diode across the pump and a 470 µF capacitor on the 5 V supply ([wiring](ELECTRONICS.en.md)); the pump is never driven directly from a GPIO. Measure pump flow into a measuring vessel (ml per 10 s) and estimate delivered volume from the verified operating conditions. An M8 float switch on GPIO18, hung from the cover near the tank bottom, must inhibit pumping before dry running.
+The prototype uses a 3–5 V submersible pump switched by a 5 V relay module on GPIO26, with a 1N4148 flyback diode across the pump and a 470 µF capacitor on the 5 V supply ([wiring](ELECTRONICS.en.md)); the pump is never driven directly from a GPIO. Measure pump flow into a measuring vessel (ml per 10 s) and estimate delivered volume from the verified operating conditions. An M8 float switch on GPIO27, screwed into the float arm of the lower ring near the jar bottom, must inhibit pumping before dry running.
 
-The tank is a bought watertight container in the base unit's tank bay; the electronics sit behind a dividing wall, and cables cross only through a notch above the water line. Check hose retention on the pump spout and in the sensor cap, leaks and backflow. **Siphon rule:** the water level in the tank must stay below the hose end in the pot; otherwise water keeps flowing after the pump stops. If that can't be guaranteed, a ~1 mm hole at the hose's highest point breaks the siphon. Tank placement and hose height must be validated on the real assembly; the CAD is not a hydraulic design approval.
+The tank is a bought 0.85 L jar (design 05). The electronics box hangs beside it with a 7 mm gap, and cables cross only through cable glands above the water line. Check hose retention on the pump spout and in the sensor cap, leaks at the ring seal and the hose port, and backflow. **Siphon rule:** the water level in the tank must stay below the hose end in the pot; otherwise water keeps flowing after the pump stops. If that can't be guaranteed, a ~1 mm hole at the hose's highest point breaks the siphon; put it inside the jar, just under the ring, so it drips back into the water. Tank placement and hose height must be validated on the real assembly; the CAD is not a hydraulic design approval.
 
 ## Known risk: broken float-switch wire
 
 **Status: open. The firmware does not detect this.**
 
-The float switch only opens or closes a connection between GPIO18 and GND. When it is open, the ESP32's internal pull-up makes the pin read HIGH. A broken or loose wire is also an open connection, so the ESP32 can't tell the two apart:
+The float switch only opens or closes a connection between GPIO27 and GND. When it is open, the ESP32's internal pull-up makes the pin read HIGH. A broken or loose wire is also an open connection, so the ESP32 can't tell the two apart:
 
-| Situation | Connection | GPIO18 | Firmware understands |
+| Situation | Connection | GPIO27 | Firmware understands |
 |---|---|---|---|
 | Water in the tank (float up) | open | HIGH | Water present ✅ |
 | Tank empty (float down) | closed | LOW | Tank low, pump blocked ✅ |

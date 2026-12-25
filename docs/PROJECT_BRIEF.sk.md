@@ -1,8 +1,8 @@
 # PlantSignal — stručný opis projektu
 
-**Aktualizované 8. decembra 2026.** Tím: Marek Hužvar, Matuš Plško a Richard Sič. ID projektu: `PRJ_999_ST010_ST012_ST024`.
+**Aktualizované 15. decembra 2026.** Tím: Marek Hužvar, Matuš Plško a Richard Sič. ID projektu: `PRJ_999_ST010_ST012_ST024`.
 
-![Základná jednotka, dizajn 04](../assets/product/base-unit.png)
+![Základná jednotka, dizajn 05](../assets/product/jar-unit.png)
 
 ## Myšlienka
 
@@ -14,7 +14,7 @@ Všetko ostatné má v mobilnej aplikácii: stav rastliny, nastavenie zalievania
 
 | Časť | Na čo slúži |
 |---|---|
-| **Základná jednotka** | 3D tlačená krabička. Na jednej strane je nádržka s vodou (cca 1 l), čerpadlo a plavákový spínač, za priečkou elektronika |
+| **Základná jednotka** | Kúpená priehľadná dóza s dreveným vekom (0,85 l) ako nádržka s čerpadlom a plavákovým spínačom. Na nej dva 3D tlačené diely: spodný krúžok, ktorý sa zasunie do hrdla dózy a nesie krabičku s elektronikou vedľa dózy, a vrchný kryt priskrutkovaný štyrmi skrutkami. Káble prechádzajú cez vodotesné vývodky |
 | **Elektronika** | ESP32, snímač vlhkosti pôdy, plavákový spínač, relé a čerpadlo. Do kvetináča vedie iba hadička a kábel snímača |
 | **Firmvér v ESP32** | Sám rozhoduje o zalievaní a stráži limity. Funguje aj bez internetu |
 | **Server** | MQTT broker (Mosquitto), backend (Node.js) a databáza (PostgreSQL). Ukladá údaje a spája jednotku s aplikáciou |
@@ -38,7 +38,7 @@ Všetko ostatné má v mobilnej aplikácii: stav rastliny, nastavenie zalievania
 | 3. Server: databáza, MQTT broker a backend | ✅ Beží lokálne na PC |
 | 4. Firmvér so zalievaním | 🔧 Napísaný, zatiaľ so simulovanými snímačmi |
 | 5. Prepojenie firmvéru so skutočnými snímačmi a čerpadlom, meranie prietoku | ⏳ Nasleduje |
-| 6. Kúpa a zmeranie nádržky, úprava modelu a 3D tlač | ⏳ Čaká |
+| 6. Kúpa a zmeranie dózy, úprava modelu a 3D tlač (dizajn 05, 15. 12.) | 🔧 Dóza vybraná, model hotový, čaká na zmeranie a tlač |
 | 7. Mobilná aplikácia, notifikácie a asistent starostlivosti | ⏳ Čaká |
 | 8. Verejný server, test celého systému a prezentácia | ⏳ Čaká |
 

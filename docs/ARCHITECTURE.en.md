@@ -41,7 +41,7 @@ MQTT also gives the project four things it would otherwise have to build itself:
 
 | Component | Runs on | Responsibility |
 |---|---|---|
-| ESP32 firmware | Base unit | Reads the soil sensor (GPIO34) and float switch (GPIO18), switches the pump relay (GPIO26). **Decides watering locally** with the last confirmed settings, within dose / daily / low-water limits. Sends readings and events, applies settings, runs "Water now" commands. Pump off after every restart. |
+| ESP32 firmware | Base unit | Reads the soil sensor (GPIO34) and float switch (GPIO27), switches the pump relay (GPIO26). **Decides watering locally** with the last confirmed settings, within dose / daily / low-water limits. Sends readings and events, applies settings, runs "Water now" commands. Pump off after every restart. |
 | Mosquitto | Server (Docker) | MQTT broker on port 8883 with TLS. One username + password per device, ACL per device, retained settings, Last Will. |
 | Backend | Server (Docker) | REST API + WebSocket for the app, the only "admin" MQTT client, device claim, statistics and alerts; later also push notifications and plant-care API calls. Node.js 22 + Fastify. Keeps all secrets. |
 | Database | Server (Docker) | Users, pots, devices, settings versions, readings, watering events, alerts. PostgreSQL 17. |

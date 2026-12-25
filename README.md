@@ -2,9 +2,9 @@
 
 **Mobile-connected plant care with sensor readings, photo-based guidance and automatic watering.**
 
-**Design 04 — base unit beside the pot · parts delivered and bench-tested · status 8 December 2026.**
+**Design 05 — printed ring on a bought jar beside the pot · parts delivered and bench-tested · status 15 December 2026.**
 
-![PlantSignal design 04 base unit](assets/product/base-unit.png)
+![PlantSignal design 05 jar unit](assets/product/jar-unit.png)
 
 *Render of the actual CAD. [CAD, STL and GLB downloads](models/README.md) · [Electronics, wiring and shopping list](docs/ELECTRONICS.en.md).*
 
@@ -16,7 +16,7 @@ Main screens: **My pots, pot overview, watering mode, statistics, alerts**, a fo
 
 **Team:** Marek Hužvar · Matuš Plško · Richard Sič  
 **Project ID:** `PRJ_999_ST010_ST012_ST024`  
-**Status (8 December 2026):**
+**Status (15 December 2026):**
 
 | Part | State |
 |---|---|
@@ -24,11 +24,11 @@ Main screens: **My pots, pot overview, watering mode, statistics, alerts**, a fo
 | Watering control | Being implemented. The modes and safety limits are written in the [firmware](firmware/plantsignal/README.md), which still uses simulated sensors and an LED instead of the pump |
 | Backend | [Built for local development](server/backend/README.md): accounts, pots, watering, sharing, alerts, live updates. No public server, push notifications or care assistant yet |
 | Mobile app | Clickable design prototype only |
-| Base unit | CAD for four printed parts; final sizes wait for the measured tank and sensor |
+| Base unit | Design 05: a bought 0.85 L jar with three printed parts (lower ring with electronics box, upper cover, sensor cap). CAD done; sizes wait for the measured jar and sensor. [Why the design changed](docs/SCOPE_CHANGELOG.en.md) |
 
 **Repository:** [figaro112/plant-signal](https://github.com/figaro112/plant-signal), public at the last GitHub verification.
 
-This repository follows the [official STHDF class template](https://github.com/06-STH-Projects/2026_sthdf_class_template) referenced by [K000119 — class repository setup](https://knifes.systemthinking.sk/sk/knifes/K000119-klon-triedneho-repozitara/). PlantSignal's own history is retained; CAD has evolved into design 04, and earlier designs are kept in Git history. Upstream Git history is not imported.
+This repository follows the [official STHDF class template](https://github.com/06-STH-Projects/2026_sthdf_class_template) referenced by [K000119 — class repository setup](https://knifes.systemthinking.sk/sk/knifes/K000119-klon-triedneho-repozitara/). PlantSignal's own history is retained; CAD has evolved into design 05, and earlier designs are kept in Git history. Upstream Git history is not imported.
 
 **[English project dashboard →](content/docs/en/sthdf/PRJ_999_ST010_ST012_ST024/index.md)** · **[Slovenský rozcestník →](content/docs/sk/sthdf/PRJ_999_ST010_ST012_ST024/index.md)** · **[Slovenské zhrnutie →](docs/PROJECT_BRIEF.sk.md)**
 
@@ -50,12 +50,12 @@ This repository follows the [official STHDF class template](https://github.com/0
 - [SDLC — technical lifecycle](content/docs/en/sthdf/PRJ_999_ST010_ST012_ST024/projects/sdlc/index.md)
 - [Q12 — product and value perspectives](content/docs/en/sthdf/PRJ_999_ST010_ST012_ST024/projects/q12/index.md)
 - [Full concept and component list](docs/CONCEPT.en.md)
-- [Design 04 3D model and STL downloads](models/README.md)
+- [Design 05 3D model and STL downloads](models/README.md)
 - [Electronics, wiring and shopping list](docs/ELECTRONICS.en.md)
 - [Interactive 3D viewer](prototypes/model/index.html) · [App design](docs/APP_DESIGN.en.md)
-- [GLB base unit](models/base-unit.glb) · [Parametric CAD script](models/build_model.py)
+- [GLB jar unit](models/jar-unit.glb) · [Parametric CAD script](models/build_model.py)
 
-The target system is a printed base unit that stands next to any plant pot, linked to a mobile app. It holds a bought water tank, pump and float switch on one side and the electronics behind a dividing wall on the other; only a hose and the soil-sensor cable go into the pot, where a printed sensor cap holds the hose end. The device automatically doses water; the normal watering task for the owner is refilling the tank. The app stores a plant species/type profile, readings and history, sends notifications and accepts photos/questions for care guidance through an external API. There are no status LEDs; a window at the front shows the water level.
+The target system is a base unit that stands next to any plant pot, linked to a mobile app. It is a bought 0.85 L jar with a wooden lid that holds the water, pump and float switch; a printed lower ring plugs into the jar mouth and carries the electronics box beside the jar, and a printed cover screws onto it. Cables reach the electronics only through cable glands. Only a hose and the soil-sensor cable go into the pot, side by side, where a printed sensor cap holds the hose end. The device automatically doses water; the normal watering task for the owner is refilling the tank. The app stores a plant species/type profile, readings and history, sends notifications and accepts photos/questions for care guidance through an external API. There are no status LEDs; the clear jar shows the water level.
 
 Prototype hardware: an ESP32 DevKit V1 (Wi-Fi), a capacitive soil-moisture sensor, an M8 float switch for low water, and a 3–5 V pump switched by a 5 V relay, all powered from one USB charger and wired on a breadboard without soldering. The backend (Node.js, PostgreSQL) holds the data and will hold push and provider credentials. Watering is controlled locally with calibrated limits, independently of an open phone app or the photo service. Temperature sensing is not part of this build. Data path decided (30 November 2026): each base unit talks MQTT over TLS to a self-hosted Mosquitto broker, which runs on the same server as the backend; the app talks HTTPS + WebSocket to the backend; Bluetooth is used only to set up Wi-Fi. The app will use React Native (Expo) and TypeScript, Android first ([plan](docs/APP_PLAN.en.md)). Hosting, providers and dose parameters are still open.
 
@@ -89,7 +89,7 @@ content/docs/sk/sthdf/  Slovak entry point
 core/                  Official tools and source templates
 config/plant-signal/   Project-specific metadata and generator settings
 publishing/docusaurus/ Optional documentation renderer
-models/                Design 04 CAD script, four STL parts, GLB files, mesh report
+models/                Design 05 CAD script, three STL parts, GLB files, mesh report
 assets/                CAD renders and app screens
 prototypes/            Clickable app prototype, 3D viewer and bench-test sketches
 app/                   Mobile app (not started)
@@ -116,7 +116,7 @@ The optional configuration renders only this project's documentation and does no
 
 1. Complete personal profiles, agree responsibilities and review project scope.
 2. Finish watering control: run the firmware on the ESP32, replace the simulated sensors and LED with the real parts, measure the pump flow and make the [float switch fail-safe](docs/WATERING_CONTROL.en.md#known-risk-broken-float-switch-wire).
-3. Measure the tank and sensor, update `models/build_model.py` and print the four parts.
+3. Order the [design 05 parts](docs/ELECTRONICS.en.md#new-parts-for-design-05-second-order-about-250), measure the jar, its lid and the sensor, update `models/build_model.py` and print the three parts.
 4. Build the [mobile app](docs/APP_PLAN.en.md), choose the plant-care API provider, and move Mosquitto + backend to a public server ([architecture](docs/ARCHITECTURE.en.md)).
 5. Test the whole system; add real evidence and personal reflections as work progresses.
 6. Share the repository link as instructed. The teacher handles class-dashboard integration; this repository does not push to the template or class repository.

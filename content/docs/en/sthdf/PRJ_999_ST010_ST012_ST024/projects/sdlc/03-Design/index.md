@@ -135,7 +135,7 @@ fm_reserved2: ""
 
 # Design — base unit and app preview
 
-- **Base unit (design 04):** stands beside any pot. A bought tank with the pump and float switch on one side, electronics behind a wall on the other, and a printed cap on the soil sensor. Four printed parts come from one Python script.
+- **Base unit (design 05):** stands beside any pot. A bought 0.85 L jar holds the water, pump and float switch; a printed lower ring plugs into its mouth and carries the electronics box, a printed cover screws on, and a printed cap sits on the soil sensor. Cables cross only through cable glands. Three printed parts come from one Python script.
 - **App:** many pots, three watering modes, statistics, alerts and sharing, as a clickable prototype with sample data.
 - **System:** device ↔ MQTT broker ↔ backend ↔ app.
 

@@ -8,7 +8,7 @@
 // Pins (docs/ELECTRONICS.en.md)
 // ---------------------------------------------------------------------------
 const int PIN_SOIL  = 34;  // capacitive soil sensor AOUT (ADC1 — works with Wi-Fi on)
-const int PIN_FLOAT = 18;  // float switch to GND, INPUT_PULLUP: LOW = tank empty, HIGH = water
+const int PIN_FLOAT = 27;  // float switch to GND (D27, side A — one-breadboard layout), INPUT_PULLUP: LOW = tank empty, HIGH = water
 const int PIN_PUMP  = 26;  // relay IN, jumper on H: HIGH = relay on = pump on
 const int PIN_LED   = 2;   // on-board blue LED — stands in for the pump in this build
 const int PIN_BOOT  = 0;   // BOOT button: hold 3 s = set up Wi-Fi again

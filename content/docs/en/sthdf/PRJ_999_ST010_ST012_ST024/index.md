@@ -138,7 +138,7 @@ fm_reserved2: ""
 
 **Status on 8 December 2026.** Project ID: `PRJ_999_ST010_ST012_ST024`. Team: Marek Hužvar · Matuš Plško · Richard Sič.
 
-![Design 04 base unit](../../../../../assets/product/base-unit.png)
+![Design 05 jar unit](../../../../../assets/product/jar-unit.png)
 
 PlantSignal is a small base unit that stands beside any plant pot and waters the plant automatically. The owner only refills the tank. A mobile app will show readings, history and alerts, change the watering settings and answer questions about the plant with the help of a photo.
 

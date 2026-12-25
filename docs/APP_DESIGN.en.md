@@ -12,7 +12,7 @@
 6. **Care assistant:** send a photo and a question to an external API through the backend.
 7. **Account and sharing:** profile, password, sharing a pot with other people.
 
-The base unit has no status LEDs, only a water-level window. The app is where the user sees its state.
+The base unit has no status LEDs; the clear jar shows the water level. The app is where the user sees its state.
 
 ## Screens
 
@@ -27,7 +27,7 @@ The app is built around **many pots**. The bottom tabs are **Pots · Alerts · S
 | 03 | Pot · watering mode | [03-pot-watering.png](../assets/app/v2/03-pot-watering.png) | A compact tile with next and last watering at the top, then choose **Automatic / Schedule / Manual** as three tiles side by side — the settings panel stays collapsed until you change the mode or tap the selected tile, *Water now*, device-confirmation line at the bottom |
 | 04 | Pot · statistics | [04-pot-statistics.png](../assets/app/v2/04-pot-statistics.png) | Week/month: water used, number of waterings, average time between doses, average moisture, ml per day, moisture-and-watering chart, recent events |
 | 05 | Alerts | [05-alerts.png](../assets/app/v2/05-alerts.png) | Needs action (share requests with Approve/Decline, tank low, offline, dry soil in manual mode) and recent activity across all pots |
-| 06–09 | Add a pot | [scan](../assets/app/v2/06-add-scan.png) · [Wi-Fi](../assets/app/v2/07-add-wifi.png) · [plant](../assets/app/v2/08-add-plant.png) · [mode](../assets/app/v2/09-add-mode.png) | Scan the QR sticker under the refill lid → the app sends Wi-Fi details over Bluetooth (encrypted with the sticker's pairing code, as in `prototypes/firmware/ble_provisioning_test`) → name, species, location → watering mode; sensor calibration follows |
+| 06–09 | Add a pot | [scan](../assets/app/v2/06-add-scan.png) · [Wi-Fi](../assets/app/v2/07-add-wifi.png) · [plant](../assets/app/v2/08-add-plant.png) · [mode](../assets/app/v2/09-add-mode.png) | Scan the QR sticker on the electronics cover → the app sends Wi-Fi details over Bluetooth (encrypted with the sticker's pairing code, as in `prototypes/firmware/ble_provisioning_test`) → name, species, location → watering mode; sensor calibration follows |
 | 17–18 | Add a pot · already owned | [17](../assets/app/v2/17-add-already-owned.png) · [18](../assets/app/v2/18-request-sent.png) | The scanned unit belongs to another account: **Cancel** or **Send request to owner** (optional message); then *Request sent*, waiting for the owner, expires in 7 days, can be cancelled |
 | 19 | Pot settings · people with access | [19](../assets/app/v2/19-people-with-access.png) | The owner (one per pot) and people the pot is shared with; the owner can remove access |
 | 10 | Care assistant | [10-care.png](../assets/app/v2/10-care.png) | Photo + question for the selected pot, with species, moisture and mode as context |

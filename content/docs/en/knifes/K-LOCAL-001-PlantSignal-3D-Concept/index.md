@@ -134,9 +134,9 @@ fm_reserved1: ""
 fm_reserved2: ""
 ---
 
-# Preparing a measurable 3D pot concept — design 04
+# Preparing a measurable 3D pot concept — design 05
 
-**K-LOCAL-001, repository-local draft.** Updated 26 November 2026. No allocated global course number, physical fit test or working device is claimed.
+**K-LOCAL-001, repository-local draft.** Updated 15 December 2026. No allocated global course number, physical fit test or working device is claimed.
 
 ## Purpose
 
@@ -144,31 +144,31 @@ Turn a product idea into printable parts that can be refitted quickly once the r
 
 ## Principle
 
-Design around the parts you buy, not the other way round. Keep every size that depends on a bought part (tank, soil sensor, hose, float switch) in one parameter block, generate all parts from one script, and check each export automatically. Keep reference objects (tank, pump, electronics, pot) separate from the parts you print.
+Design around the parts you buy, not the other way round. Keep every size that depends on a bought part (jar, wooden lid, soil sensor, hose, float switch, cable glands) in one parameter block, generate all parts from one script, and check each export automatically. Keep reference objects (jar, pump, electronics, pot) separate from the parts you print.
 
-Design 04 also follows a build-risk rule: the integrated planter (design 03) needed about 40 h of printing with supports and put water and electronics in one enclosure, so the team moved the tank and electronics into a base unit beside the pot.
+The designs also follow a build-risk rule: print only what a bought part cannot do. The integrated planter (design 03) needed about 40 h of printing with supports and put water and electronics in one enclosure, so design 04 moved the tank and electronics into a base unit beside the pot. Design 04 still printed a 440 g shell around the tank (13–21 h), so design 05 uses a bought jar as the tank and prints only a ring on its mouth and a small electronics box (about 230–260 g). The [scope change record](../../../../../docs/SCOPE_CHANGELOG.en.md) lists each step and why.
 
 ## Application and quick guide
 
 1. Read the [model guide](../../../../../models/README.md) and open the [3D viewer](../../../../../prototypes/model/index.html).
-2. Buy the tank and sensor; measure them.
-3. Edit `PARAMS` (tank size, clearance, walls, bay width, hose and float holes) and `SENSOR` (board size, component heights, clearance, hose offset) in [build_model.py](../../../../../models/build_model.py).
-4. Run `python build_model.py`; it rebuilds the four STL files, the GLB files and `mesh-report.json`, and stops if any part is not a closed single solid.
-5. Print the sensor cap first (small, ~1 h) to check clearances before the 9–16 h base shell.
+2. Buy the jar and sensor; measure them and the wooden lid.
+3. Edit `JAR` (body, mouth and lid sizes), `PARAMS` (seal gap, gallery and lid-seat heights, box size and walls, hose, gland and float holes, screws) and `SENSOR` (board size, component heights, clearance, hose offset) in [build_model.py](../../../../../models/build_model.py).
+4. Run `python build_model.py`; it rebuilds the three STL files, the GLB files and `mesh-report.json`, and stops if any part is not a closed single solid.
+5. Print the sensor cap or a thin test slice of the ring first to check the fit in the jar mouth before the long print of the lower ring.
 
 ## Detailed article and observed digital results
 
-The base unit envelope is 167 × 121 × 136 mm for a placeholder 110 × 110 × 120 mm tank. It exports base shell, cover (with float-switch hanger), refill lid and sensor cap. The cover, lid and cap are exported upside down so they print without supports. There are no status LEDs; the front slot is a passive water-level window.
+The jar unit envelope is about 164 × 119 × 160 mm for a placeholder 100 × 100 × 123 mm jar body (label size 10 × 10 × 13.5 cm with the lid). The script exports the lower ring (plug, lid seat, cable gallery, hose port, vent, float arm, gland holes and the electronics box with its USB notch), the upper cover (a flat plate with a skirt: lid frame and box top) and the sensor cap. All three print upside down; only the float tab needs a small support. There are no status LEDs; the jar is clear.
 
-Rerunning the script reproduced the committed STL files byte-for-byte, and each part reloaded as a closed, positive-volume single solid. The GLB files loaded in the WebGL viewer in all three modes. See [the mesh report](../../../../../models/mesh-report.json).
+Rerunning the script reproduced the STL files byte-for-byte, and each part reloaded as a closed, positive-volume single solid. The GLB files loaded in the WebGL viewer in all three modes. See [the mesh report](../../../../../models/mesh-report.json).
 
 ## Tips and notes
 
-Sizes in the script are typical values, not measurements. Print clearance (0.3 mm per side for the sensor cap) depends on the printer; adjust after a test print. Leak, siphon and fit behaviour require physical experiments.
+Sizes in the script are typical values, not measurements. Print clearance (0.3 mm per side for the sensor cap, 1.5 mm per side for the seal strip) depends on the printer and the strip; adjust after a test print. Leak, siphon and fit behaviour require physical experiments.
 
 ## Value
 
-The team can change the tank or sensor without redrawing anything, and anyone can regenerate the exact files that were reviewed.
+The team can change the jar or sensor without redrawing anything, and anyone can regenerate the exact files that were reviewed.
 
 ## References
 

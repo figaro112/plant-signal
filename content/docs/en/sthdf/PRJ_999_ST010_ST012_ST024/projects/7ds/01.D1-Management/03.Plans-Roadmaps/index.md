@@ -140,7 +140,7 @@ Order of the remaining work (no fixed dates yet):
 1. Run the firmware on the ESP32 against the local server.
 2. Replace the simulated sensors and LED with the real sensor, float switch and pump. Make the float switch [fail-safe](../../../../../../../../../docs/WATERING_CONTROL.en.md#known-risk-broken-float-switch-wire).
 3. Measure the pump flow and calibrate the sensor in real soil.
-4. Buy and measure the tank, adjust the CAD and print the four parts.
+4. Measure the chosen jar (design 05), order the glands and screws, adjust the CAD and print the three parts.
 5. Build the mobile app; add notifications and the care assistant.
 6. Move the server to a public address with TLS.
 7. Test the whole system and prepare the final presentation.

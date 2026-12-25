@@ -137,7 +137,7 @@ fm_reserved2: ""
 
 Two KNIFE drafts. Their identifiers are local, not official course numbers.
 
-- [K-LOCAL-001 — measurable mechanical concept](../../../../knifes/K-LOCAL-001-PlantSignal-3D-Concept/index.md): four printed parts generated from one script and easy to refit after measuring the real tank and sensor.
+- [K-LOCAL-001 — measurable mechanical concept](../../../../knifes/K-LOCAL-001-PlantSignal-3D-Concept/index.md): printed parts generated from one script (three in design 05) and easy to refit after measuring the real jar and sensor.
 - [K-LOCAL-002 — course repository setup](../../../../knifes/K-LOCAL-002-STHDF-Repository-Setup/index.md): moving an existing project into the course template.
 
 Topics we already have material for:

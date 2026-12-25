@@ -1,6 +1,6 @@
 # PlantSignal — hardware bench tests
 
-Each part tested on the breadboard, one at a time. Wiring and layout: [ELECTRONICS.en.md](ELECTRONICS.en.md#breadboard-layout).
+Each part tested on the breadboard, one at a time, with the ESP32 across two separated boards. Current wiring (one board): [ELECTRONICS.en.md](ELECTRONICS.en.md#breadboard-layout).
 
 | Test | What was tested | Date | Result |
 | --- | --- | --- | --- |
@@ -71,6 +71,10 @@ int percent = constrain(map(raw, 3090, 900, 0, 100), 0, 100);
 ## TEST 3 — Float switch (29 Nov 2026) ✅
 
 Wiring: one wire → D18 (GPIO18), other wire → left − (GND), through a screw terminal. `INPUT_PULLUP`, no resistor.
+
+**Since 18 December 2026** the float switch is on **D27 (GPIO27)** for the [one-breadboard layout](ELECTRONICS.en.md#breadboard-layout); the test sketch uses GPIO27. Read GPIO18 below as GPIO27.
+
+**Re-test on GPIO27, 19 December 2026 ✅:** with the one-board wiring in the box, the float test sketch prints `float: 1 (switch OPEN)` and `float: 0 (switch CLOSED)` alternately as the float is moved up and down.
 
 Test sketch: [`prototypes/firmware/float_switch_test/float_switch_test.ino`](../prototypes/firmware/float_switch_test/float_switch_test.ino) (prints only when the state changes).
 

@@ -1,7 +1,8 @@
-// PlantSignal bench test: float switch on GPIO18 (other wire to GND).
+// PlantSignal bench test: float switch on GPIO27 (other wire to GND).
+// Tested 29 Nov 2026 on GPIO18; moved to GPIO27 on 18 Dec 2026 for the one-breadboard layout.
 // INPUT_PULLUP: switch open = HIGH (1), switch closed = LOW (0).
 
-const int FLOAT_PIN = 18;
+const int FLOAT_PIN = 27;
 int lastState = -1;
 
 void setup() {

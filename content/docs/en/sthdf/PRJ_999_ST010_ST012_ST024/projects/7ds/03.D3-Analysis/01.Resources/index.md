@@ -137,9 +137,9 @@ fm_reserved2: ""
 
 | Resource | State |
 |---|---|
-| Electronics ([parts list](../../../../../../../../../docs/ELECTRONICS.en.md)) | Delivered and tested separately |
-| Water tank, about 1 L | To choose and measure |
-| 3D printing: about 440 g PETG, 13–21 h, roughly €55–80 at SmartLab Bratislava (estimate) | Not started |
+| Electronics ([parts list](../../../../../../../../../docs/ELECTRONICS.en.md)) | Delivered and tested separately; glands, screws and nuts for design 05 to order |
+| Water tank: storage jar with wooden lid, 0.85 L | Chosen 13 December 2026; to measure |
+| 3D printing (design 05): about 230–260 g PETG, 5–15 h depending on nozzle and settings, roughly €25–55 at SmartLab Bratislava (estimate; design 04 was 440 g, 13–21 h, €55–80) | Not started |
 | Server | Runs locally on a PC; public hosting not chosen |
 | Software | Arduino IDE, Node.js, PostgreSQL, Mosquitto, Docker, Python for CAD |
 | Plant-care API | Provider and cost not chosen |
